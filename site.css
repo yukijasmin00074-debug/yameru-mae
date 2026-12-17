@@ -231,6 +231,30 @@ svg.obj{display:block;width:100%;max-width:240px;height:auto;margin:0 0 12px -8p
 @media (prefers-reduced-motion:reduce){.upd-toast{animation:none}}
 .nw{display:inline-block}
 
+/* トップから移した区切り（お金のページ・次の道・このサイトについて） */
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
+.fl li{background:var(--bg);border-radius:var(--r-l);padding:18px 20px;display:grid;gap:8px;border-top:4px solid var(--oak)}
+.fl .fk{font:700 16px/1.4 var(--gothic);color:var(--deep)}
+.fl h3{font-size:22px}
+.fl .cond{font-size:16px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line);padding-top:8px}
+.fl a{font-size:16px;justify-self:start;padding-block:4px}
+.nojob{margin-top:18px;font-size:16px;line-height:1.8;color:var(--ink);background:var(--leaf);border-radius:var(--r-s);padding:12px 16px}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ml li{background:var(--paper);border-radius:var(--r-l);overflow:hidden}
+.ml .say{padding:12px 18px;background:var(--leaf);font:700 16px/1.6 var(--mincho);color:var(--sub);position:relative}
+.ml .say::before{content:"よく言われる";display:block;font:700 14px/1.4 var(--gothic);color:var(--sub);margin-bottom:2px}
+.ml .real{padding:12px 18px 16px;line-height:1.85}
+.ml .real::before{content:"実際は";display:block;font:700 14px/1.4 var(--gothic);color:var(--deep);margin-bottom:4px}
+.honest{margin-top:16px;font-size:16px;color:var(--sub);line-height:1.85}
+@supports (word-break:auto-phrase){.when span{word-break:auto-phrase}}
+.letter{display:grid;gap:20px;max-width:var(--read)}
+.letter h2{margin-bottom:4px}
+.when{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.when li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.when svg{width:22px;height:22px;margin-top:.45em}
+.more h2,.myth h2{margin-bottom:20px}
+.when li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:start}
+
 /* ===== デザインの土台（2026-12） =====
    文字：12.5 / 14 / 16 / 18 / 22 / 28 / 34、大きな数字は44以上
    ボタン：メイン（.btn）、サブ（.btn.ghost）、文字リンク（.link など）の3種類

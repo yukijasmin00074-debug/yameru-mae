@@ -76,20 +76,6 @@
 .first .small{margin-top:12px}
 .facts{background:var(--paper)}
 .facts h2,.myth h2,.route h2{font-size:22px;margin-bottom:20px}
-.fl{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
-.fl li{background:var(--bg);border-radius:var(--r-l);padding:18px 20px;display:grid;gap:8px;border-top:4px solid var(--oak)}
-.fl .fk{font:700 16px/1.4 var(--gothic);color:var(--deep)}
-.fl h3{font-size:22px}
-.fl .cond{font-size:16px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line);padding-top:8px}
-.fl a{font-size:16px;justify-self:start;padding-block:4px}
-.nojob{margin-top:18px;font-size:16px;line-height:1.8;color:var(--ink);background:var(--leaf);border-radius:var(--r-s);padding:12px 16px}
-.ml{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ml li{background:var(--paper);border-radius:var(--r-l);overflow:hidden}
-.ml .say{padding:12px 18px;background:var(--leaf);font:700 16px/1.6 var(--mincho);color:var(--sub);position:relative}
-.ml .say::before{content:"よく言われる";display:block;font:700 14px/1.4 var(--gothic);color:var(--sub);margin-bottom:2px}
-.ml .real{padding:12px 18px 16px;line-height:1.85}
-.ml .real::before{content:"実際は";display:block;font:700 14px/1.4 var(--gothic);color:var(--deep);margin-bottom:4px}
-.honest{margin-top:16px;font-size:16px;color:var(--sub);line-height:1.85}
 .route{background:var(--paper)}
 .rs{color:var(--sub);margin:-8px 0 18px}
 .rt{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:18px}
@@ -181,51 +167,29 @@
 .wcards .m{font-size:16px;color:var(--sub);line-height:1.7}
 .wcards .go{font-size:16px;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;margin-top:4px}
 .wcards li.main a{background:var(--leaf)}
-@supports (word-break:auto-phrase){.when span{word-break:auto-phrase}}
 .done:focus{outline:none}
 
-.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,23.4px,96px);align-items:start}
-.who h2,.pillars h2,.notify h2{font-size:22px}
-.letter{display:grid;gap:20px;max-width:var(--read)}
-.letter h2{margin-bottom:4px}
-.when{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.when li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
-.when svg{width:22px;height:22px;margin-top:.45em}
 
 .pillars{background:var(--paper)}
 .pillars .head{margin-bottom:28px}
 .pillars .list{display:grid;gap:20px}
 .pillar{display:grid;gap:10px;min-height:0;align-content:start;padding:24px 22px 20px;border-radius:18px;text-decoration:none;color:#fff;position:relative}
-.pillar.c1{background:#3D5A73}.pillar.c2{background:#5C7468}.pillar.c3{background:#85673D}.pillar.c4{background:#7E6A5C}
-.pillar .pi{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.9);margin-bottom:6px}
-.pillar .hic{stroke:#3D5A73}
+.pillar{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.pillar .pi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--deep);margin-bottom:4px}
+.pillar .hic{stroke:var(--on-deep)}
 .pillar h3{color:inherit;font-size:22px;letter-spacing:.03em}
-.pillar p{color:inherit;opacity:.92;font-size:16px;line-height:1.9}
+.pillar p{color:var(--sub);font-size:16px;line-height:1.9}
 .pillar .pgo{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto;padding-top:14px;font-weight:700;font-size:16px}
 .pillar:active{transform:scale(.99)}
+.pillars .pillar .pgo{color:var(--deep);justify-content:flex-start}
+.pillars .list{gap:12px}
+.pshare{margin-top:18px}
 .pillar:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
 
-.entry h2{font-size:22px;margin-bottom:clamp(20px,11.7px,32px)}
-.ecards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.ecards a{display:grid;gap:8px;height:100%;align-content:start;background:var(--paper);border-radius:var(--r-l);padding:22px 24px;color:var(--ink);text-decoration:none;border:1px solid transparent}
-.ecards a:hover{border-color:var(--sage)}
-.ecards .t{font:700 18px/1.5 var(--mincho);word-break:auto-phrase}
-.ecards .m{font-size:16px;line-height:1.8;color:var(--sub)}
-.ecards a{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
-.ecards .go{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:16px;font-weight:700;color:var(--ink)}
-.ecards .go::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M10 7l5 5-5 5%27 fill=%27none%27 stroke=%27%23253140%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/20px no-repeat}
-.notify{background:var(--leaf)}
-.notify .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,19.5px,80px);align-items:center}
-.notify .txt{display:grid;gap:16px;max-width:var(--read)}
-.notify form{display:grid;gap:10px}
-.notify .row{display:flex;flex-wrap:wrap;gap:10px}
-.notify .row input{flex:1 1 220px}
-.notify .err{color:light-dark(#8A3B2E,#F0B4A8);font-size:16px;min-height:1.6em}
 .done{background:var(--paper);border-radius:var(--r-l);padding:24px;display:grid;gap:8px}
 .done h3{font-size:22px}
 
 @media all{
-  .who .wrap,.notify .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media all{
 }
@@ -296,52 +260,10 @@
     <button type="button" class="btn ghost fmore" id="fmore">もっと見る</button>
   </div>
 </section>
-<section class="facts band" aria-labelledby="facts-title">
-  <div class="wrap">
-    <h2 id="facts-title" class="h-i">お金のほかに、<br>知っておきたいこと</h2>
-    <ol class="fl">
-      
-      <li><p class="fk">体調で辞めるなら</p><h3>辞める前に、<br>受診しておく</h3><p>働けない状態で辞めると、健康保険の傷病手当金を、辞めたあとも受け取れることがあります。給料のおよそ3分の2が目安です。</p><p class="cond">健康保険に続けて1年以上入っていて、辞める日に働いていないことなどが条件です。辞める前に、加入している健康保険に確かめてください。</p><a href="before.html">会社にいるうちに、やることを見る</a></li>
-      <li><p class="fk">辞めた次の年も</p><h3>住民税は、<br>あとから届く</h3><p>住民税は前の年の収入にかかります。収入がなくなっても、辞めた年と次の年の分は払います。</p><p class="cond">払うのが難しいときは、市区町村の窓口で分割や減免を相談できます（条件は市区町村ごとに違います）。</p><a href="money.html">住民税の目安を計算する</a></li>
-    </ol>
-    <p class="nojob">このサイトは、求人を紹介しません。転職サービスや学校から紹介料を受け取って、おすすめを変えることもしません。</p>
-  </div>
-</section>
-
-<section class="myth band" aria-labelledby="myth-title">
-  <div class="wrap">
-    <h2 id="myth-title" class="h-i">よく言われること、実際は</h2>
-    <ul class="ml">
-      <li><p class="say">次を決めてから辞めないと、損をする</p><p class="real">自分の都合で辞めても、失業保険は出ます。2025年4月から、受け取りを待つ期間は原則1か月になりました。</p></li>
-      <li><p class="say">空白の期間があると、不利になる</p><p class="real">療養、家族の事情、学び直しなど、理由とその間にしたことを説明できれば、それだけで不利になるとは限りません。</p></li>
-      <li><p class="say">未経験の業種には、移れない</p><p class="real">人が足りない業種では、未経験からの採用もあります。仕事の中身を先に知っておくと、選びやすくなります。</p></li>
-      <li><p class="say">辞めるのは、逃げ</p><p class="real">合わない場所を離れて学び直すのは、次を選び直すための準備です。体調がつらいときは、決める前にまず休むことが先です。</p></li>
-    </ul>
-    <p class="honest">ただし、貯金が少ないときや、雇用保険に入っていた期間が短いときは、働きながら探すほうが安全なこともあります。<a href="sim.html">貯金で何か月もつか</a>を先に確かめてください。</p>
-  </div>
-</section>
-
-<section class="who band" aria-labelledby="who-title">
-  <div class="wrap">
-    <div class="letter">
-      <h2 id="who-title" class="h-i">こんな人のための場所です</h2>
-      <p>今の仕事がつらい。辞めようか考えている。でも、辞めたあとに生活できるのか、何をしないといけないのか、次に何をするのかが見えなくて、決めきれない。</p>
-      <p>このサイトは、辞めることを勧めるサイトではありません。辞める、辞めない、少し休む。どれを選んでも後悔しないように、判断の材料をそろえる場所です。</p>
-    </div>
-    <ul class="when" aria-label="たとえば、こんなとき">
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>辞めたら、貯金で何か月暮らせるのか分からない</span></li>
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>辞めたあと、何をしないといけないのか知らない</span></li>
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>転職のほかに、どんな道があるのか知りたい</span></li>
-      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>次の職場でも、また同じことになりそうで不安</span></li>
-    </ul>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="dot"><path d="M11 19C5 16 4 9 9 4c5 3 6 10 2 15z" fill="var(--sage)"/><path d="M11 19c-1-5 0-10-2-15" fill="none" stroke="var(--leaf)" stroke-width="1.2"/></g></defs></svg>
-  </div>
-</section>
-
 <section class="pillars band" aria-labelledby="pillars-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="pillars-title" class="h-i">決める前に、見ておけること</h2>
+      <h2 id="pillars-title" class="h-i">決める前に、<br>見ておけること</h2>
       <p class="small">どこから読んでも大丈夫です。順番は自由です。</p>
     </div>
     <div class="list">
@@ -350,37 +272,10 @@
       <a class="pillar c3" href="learn.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2.5"/><path d="M12 3v16M4 11h16M3 21h18"/></svg></span><h3>学ぶ（働きながらでも）</h3><p>次の仕事の中身が分かる動画、自己分析、AIやデータの基本。1本5〜10分で、働きながらでも見られます。</p><span class="pgo"><span>講座の一覧を見る</span><span class="go-c" aria-hidden="true"></span></span></a>
       <a class="pillar c4" href="voices.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>みんなの声</h3><p>辞める前に迷ったこと、もっと準備しておけばよかったこと。先に辞めた人たちの体験談と、匿名で相談し合える相談ひろば。</p><span class="pgo"><span>みんなの声を開く</span><span class="go-c" aria-hidden="true"></span></span></a>
     </div>
+    <p class="small pshare">迷っている友だちに、<a href="share.html">このサイトをそっと送る</a>こともできます。</p>
   </div>
 </section>
 
-<section class="entry band" aria-labelledby="entry-title">
-  <div class="wrap">
-    <h2 id="entry-title" class="h-i">会社にいるうちに</h2>
-    <ul class="ecards">
-      <li><a href="before.html"><span class="t">辞める日の決め方と、準備</span><span class="m">月末に辞めるか月の途中か、有給休暇、会社から受け取る書類。会社にいるうちにやっておくこと。</span><span class="go">準備を見る</span></a></li>
-      <li><a href="money.html"><span class="t">もらえるお金の目安</span><span class="m">失業保険がいくら、いつから出るか。保険料と税金がいくらかかるか。計算の根拠もあります。</span><span class="go">目安を計算する</span></a></li>
-    </ul>
-    <p class="small" style="margin-top:16px">もう辞めた方のための、辞めたあとの手続きのサイトも準備しています。迷っている友だちに<a href="share.html">そっと送る</a>こともできます。</p>
-  </div>
-</section>
-<section class="notify band" aria-labelledby="notify-title">
-  <div class="wrap">
-    <div class="txt">
-      <h2 id="notify-title">公開したら、お知らせします</h2>
-      <p>このサイトは今、公開に向けて準備をしています。登録はメールアドレスだけ。公開のお知らせ以外のメールは送らず、いつでも解除できます。</p>
-    </div>
-    <div id="slot">
-      <form id="nf" novalidate>
-        <label for="mail">メールアドレス</label>
-        <div class="row">
-          <input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="例：name@example.com" aria-describedby="mail-err">
-          <button class="btn" type="submit">お知らせを受け取る</button>
-        </div>
-        <p id="mail-err" class="err" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
 <div class="wrap helpw">
 <aside class="help" id="help" aria-labelledby="help-h">
   <h2 id="help-h">つらさが強いときは、先に相談を</h2>
@@ -541,25 +436,6 @@
     document.getElementById('welcome').hidden=false;
 
   }
-}
-{
-  const f=document.getElementById('nf');
-  const m=document.getElementById('mail');
-  const e=document.getElementById('mail-err');
-  f.addEventListener('submit',ev=>{
-    ev.preventDefault();
-    const v=m.value.trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
-      e.textContent=v?'メールアドレスの形を確かめてください。「@」のあとに「example.com」のような部分が入ります。':'メールアドレスを入力してください。';
-      m.setAttribute('aria-invalid','true');m.focus();return;
-    }
-    const d=document.createElement('div');
-    d.className='done';d.setAttribute('role','status');d.tabIndex=-1;
-    d.innerHTML='<h3>登録しました</h3><p></p><p class="sample">見本のため、実際には送信されません。</p>';
-    d.querySelector('p').textContent=v+' あてに、公開の準備ができたらお知らせします。';
-    const s=document.getElementById('slot');s.replaceChildren(d);d.focus();
-  });
-  m.addEventListener('input',()=>{if(e.textContent){e.textContent='';m.removeAttribute('aria-invalid')}});
 }
 </script>
 <script>
