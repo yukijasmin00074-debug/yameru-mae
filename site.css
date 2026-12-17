@@ -286,3 +286,21 @@ svg.obj{display:block;width:100%;max-width:240px;height:auto;margin:0 0 12px -8p
 .bl li{background:none!important;border-radius:0!important;border-top:1px solid var(--line);padding:16px 2px!important}
 .bl li:last-child{border-bottom:1px solid var(--line)}
 .bl li.on b{color:var(--sub)}td small,td small a{font-size:12.5px}
+
+/* 崩れの修理 */
+.vs>li.near{display:block;padding-block:14px}
+.vs>li.near a{display:inline;padding:0;color:var(--deep);text-decoration:underline;text-underline-offset:.25em}
+.which .ans:empty{display:none}
+.cmp tbody th a{display:inline-block;padding-block:10px;margin-block:-10px}
+
+/* 箱を減らす（学ぶ・職業訓練・みんなの声） */
+main .why{background:none;border-radius:0;padding:18px 0 0;border-top:1px solid var(--line)}
+main .kyufu{background:none;border-radius:0;padding:2px 0 2px 14px;border-left:3px solid var(--sage)}
+main .road a{background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 2px}
+main .which{background:none;border-radius:0;padding:0}
+main .next{background:none;border-radius:0;padding:20px 0 0;border-top:1px solid var(--line)}
+main .vs .num div{background:none;border-radius:0;padding:0 0 0 10px;border-left:2px solid var(--line)}
+main .vs .near{background:none;border-radius:0;padding:0;color:var(--sub)}
+/* いつの情報か */
+.asof{font-size:14px;line-height:1.7;color:var(--sub);margin:4px 0 0}
+.asof a{color:var(--sub)}

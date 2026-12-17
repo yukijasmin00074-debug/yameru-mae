@@ -83,7 +83,9 @@
 .next b{font:700 18px/1.5 var(--mincho)}
 .next span{font-size:16px;color:var(--sub);line-height:1.7}
 .caution{font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
-.empty{background:var(--paper);border-radius:var(--r-l);padding:24px;color:var(--sub)}
+.empty{background:var(--paper);border-radius:var(--r-l);padding:24px;color:var(--sub);display:grid;gap:14px;justify-items:start}
+.exw{display:grid;gap:6px;justify-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.exn{font-size:14px;line-height:1.7;color:var(--sub);border-left:2px solid var(--oak);padding-left:10px;margin:2px 0 6px}
 @media all{.sim>.wrap{grid-template-columns:minmax(0,1fr)}.inp{position:static}}
 @media all{.kv{grid-template-columns:minmax(0,1fr)}.kv div{grid-template-columns:auto 1fr;align-items:baseline;gap:10px}.kv b{text-align:end}}
 .res:focus{outline:none}
@@ -141,6 +143,7 @@
     <div>
       <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(118 20)"><rect width="50" height="45" rx="4" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.75 10h48.5" stroke="var(--oak)" stroke-width="4"/><circle cx="8" cy="18" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="18" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="18" r="1.6" fill="var(--sage)"/><circle cx="42" cy="18" r="1.6" fill="var(--sage)"/><circle cx="8" cy="26" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="26" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="26" r="1.6" fill="var(--oak)"/><circle cx="42" cy="26" r="1.6" fill="var(--sage)"/><circle cx="8" cy="34" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="34" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="34" r="1.6" fill="var(--sage)"/><circle cx="42" cy="34" r="1.6" fill="var(--sage)"/></g><g transform="translate(64 30)"><rect width="36" height="46" rx="5" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="6" width="24" height="9" rx="2" fill="var(--leaf)"/><g fill="var(--sage)"><circle cx="10" cy="23" r="2"/><circle cx="18" cy="23" r="2"/><circle cx="26" cy="23" r="2"/><circle cx="10" cy="31" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="26" cy="31" r="2"/><circle cx="10" cy="39" r="2"/><circle cx="18" cy="39" r="2"/><circle cx="26" cy="39" r="2" fill="var(--oak)"/></g></g><g transform="translate(168 44) scale(1.2)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
       <h1>辞めたあとの、お金の見通し</h1>
+      <p class="asof">2026年12月時点の制度で書いています。<a href="money.html#about">出典と確認の状況</a></p>
       <div class="concl"><p class="ak">結論</p><ul><li>辞めたあとは、生活費のほかに<b>健康保険・国民年金・住民税で月3〜6万円ほど</b>かかります。</li><li>自分の都合で辞めると、失業保険の最初の振り込みは<b>辞めてから2か月半ほど先</b>です。</li><li>その間をまかなえる貯金があるか、何か月暮らせるかを、ここで確かめます。</li></ul></div>
       <p>辞めたら、何をしないといけないのか。お金はいくら入って、いくら出ていくのか。貯金で何か月暮らせるのか。辞めると決める前に、先に見ておけます。入れた内容は、この端末の中にだけ残ります。</p>
     </div>
@@ -151,6 +154,7 @@
   <div class="wrap">
     <form class="inp" id="inp" novalidate>
       <h2>あなたのこと</h2>
+      <div class="exw"><button type="button" class="btn ghost ex" id="ex">例の数字で見てみる</button><span class="small">28歳・年収360万円・貯金150万円・生活費13万円で、先に結果を見られます。</span></div>
       <div class="f"><label for="day">辞める予定の日</label><input type="date" id="day"></div>
       <div class="two">
         <div class="f"><label for="age">年齢</label><div class="u"><input type="number" id="age" inputmode="numeric" min="18" max="64" placeholder="28"><span>歳</span></div></div>
@@ -219,7 +223,7 @@
         <a href="index.html">トップ</a>
         <a href="sim.html">お金の見通し</a>
         <a href="money.html">お金の目安</a>
-        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="before.html">辞める準備</a>
         <a href="paths.html">次の道を比べる</a>
         <a href="jobs.html">業種を変える道</a>
         <a href="learn.html">学ぶ</a>
@@ -380,7 +384,7 @@
     shown.forEach(b=>$(b.id).setAttribute('aria-invalid','true'));
     fe.hidden=!shown.length;fe.textContent=shown.map(b=>b.msg).join('　');
     const o=bad.length?{ok:false}:simulate(v);
-    if(!o.ok){$('peekt').textContent='';res.innerHTML=`<div class="empty">${bad.length?esc(bad[0].msg)+'<br>':''}すべて入れると、ここに辞めたあとの見通しが出ます。だいたいの数字で大丈夫です。</div>`;return}
+    if(!o.ok){$('peekt').textContent='';res.innerHTML=`<div class="empty">${bad.length?esc(bad[0].msg)+'<br>':''}すべて入れると、ここに辞めたあとの見通しが出ます。だいたいの数字で大丈夫です。<button type="button" class="btn ghost ex">例の数字で見てみる</button></div>`;return}
     const {d,r,months:ms,last}=o;
     const tin=ms.reduce((a,x)=>a+x.inn,0),tout=ms.reduce((a,x)=>a+x.out,0),fix=r.health+r.pen+r.jumin/12;
     const big=last===null
@@ -424,7 +428,7 @@
       ...(v.path!=='rest'&&r.days&&pay1?[{d:pay1,t:'失業保険の最初の振り込み（見込み）',s:'実際の日は、ハローワークの認定日で決まります。'}]:[]),
       ...(skPay?[{d:skPay,t:'傷病手当金の最初の振り込み（見込み）',s:'実際の日は、申請した日と健康保険の確認で決まります。'}]:[])];
     res.innerHTML=`
-      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p><p class="big">${big}</p><p>${sub}</p>
+      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?'<p class="exn">例の数字での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>':''}<p class="big">${big}</p><p>${sub}</p>
         <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div></div>
       ${v.path==='rest'?sickHint:cmp}
       <section class="blk" aria-labelledby="h-ch"><h2 id="h-ch">月の終わりの、貯金の残り</h2><p class="s">${v.path==='rest'?(sk?'傷病手当金を受けながら休む場合です。振り込まれる月は、減り方がゆるやかになります。':'失業保険を延長して休む場合です。傷病手当金を受け取れると、これより楽になります。'):'失業保険が振り込まれる月は、減り方がゆるやかになります。'}${last!==null?'斜線の月は、貯金が足りなくなる月です。':''}</p>
@@ -452,7 +456,13 @@
       tip.hidden=false;tip.style.left=Math.min(Math.max((b.left-c.left+b.width/2)/z,70),cw-70)+'px';tip.style.top=((b.top-c.top)/z+20)+'px'};
     ch.querySelectorAll('.bar').forEach(g=>{g.addEventListener('mouseenter',()=>show(g));g.addEventListener('focus',()=>show(g));g.addEventListener('mouseleave',()=>tip.hidden=true);g.addEventListener('blur',()=>tip.hidden=true)});
   }
-  f.addEventListener('input',()=>draw(true));f.addEventListener('change',()=>draw(true));
+  /* 例の数字で見てみる（空いている欄だけ埋める） */
+  let exOn=false;const EX={age:28,inc:360,sav:150,liv:13};
+  const useEx=()=>{let n=0;for(const k in EX){if($(k).value===''){$(k).value=EX[k];n++}}exOn=n>0||exOn;$('ferr').hidden=true;
+    f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));draw(false);
+    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});res.focus({preventScroll:true})};
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ex'))useEx()});
+  f.addEventListener('input',()=>{exOn=false;draw(true)});f.addEventListener('change',()=>{exOn=false;draw(true)});
   f.addEventListener('submit',e=>{e.preventDefault();draw(true);const bad=check(read());
     if(bad.length){bad.forEach(b=>$(b.id).setAttribute('aria-invalid','true'));const fe=$('ferr');fe.hidden=false;fe.textContent=bad.map(b=>b.msg).join('　');$(bad[0].id).focus();return}
     res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});res.focus({preventScroll:true})});
