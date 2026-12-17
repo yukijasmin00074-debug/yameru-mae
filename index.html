@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辞める前に見るサイト 辞めたあとが、先に見える</title>
+<meta name="description" content="会社を辞めようか考えている人のためのサイト。辞めたあとにやること、お金がいくら入っていくら出ていくか、貯金で何か月暮らせるかを、決める前に確かめられます。転職・休職・働きながら学ぶなどの道の比べ方と、働きながら学べるAIとデータのeラーニングも。登録不要。">
+<meta name="claude:search" content="会社を辞めるか考えている人が、辞めたあとを先に見るためのサイトの試作デザイン。窓辺と植物の線画、縦書きの見出し「辞めたあとが、先に見える。」、やさしい緑の配色。まだ働いている人ともう辞めた人の2つの入口、辞めたあとシミュレーション、次の道を比べる、働きながら学ぶ、みんなの声。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+/* トップ */
+.hero{padding-block:44px 64px}
+.hero .wrap{display:grid;gap:0}
+.hero .kick{font-size:15px;color:var(--sub);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.hero .kick::before{content:"";width:24px;height:2px;background:var(--oak);border-radius:1px}
+.hero h1{font-size:44px;line-height:1.4;letter-spacing:.02em;margin-bottom:36px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1{margin-bottom:24px!important}
+.hero .stance{font:700 20px/1.65 var(--mincho);margin-bottom:16px}
+.hero .hl{font-size:16.5px;line-height:1.95;color:var(--sub);margin-bottom:32px}
+.hcta{display:grid;gap:10px;margin-bottom:14px}
+.btn.big{min-height:56px;font-size:17px;width:100%}
+.hero .note{font-size:14px;color:var(--sub)}
+.find h2{font-size:28px;margin-bottom:18px}
+.fsearch input{font:16px/1.4 var(--gothic);color:var(--ink);background:var(--paper);border:1.5px solid var(--sage);border-radius:999px;min-height:52px;padding:12px 20px 12px 46px;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FA3B4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%;background-size:20px}
+.fchips{margin:14px 0 10px;flex-wrap:wrap;gap:8px}
+.fchips button{flex:none;padding:8px 14px;min-height:40px}
+.fcount{font-size:14px;color:var(--sub);margin-bottom:10px}
+.fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid a{display:grid;grid-template-rows:auto auto 1fr;gap:6px;height:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 14px 16px;color:var(--ink);text-decoration:none}
+.fgrid a:active{background:var(--leaf)}
+.fgrid .fc{font-size:13.5px;color:var(--deep);font-weight:700}
+.fgrid .fn{font:700 24px/1.2 var(--gothic);font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.01em}
+.fgrid .fn small{font-size:14px;font-weight:700;margin-left:2px}
+.fgrid .ft{font:700 16px/1.5 var(--mincho)}
+@supports (word-break:auto-phrase){.fgrid .ft,.fgrid .fd{word-break:auto-phrase}}
+.fgrid .fd{font-size:14px;line-height:1.65;color:var(--sub)}
+.fgrid .empty{grid-column:1/-1;color:var(--sub);padding:20px 0}
+.fmore{width:100%;margin-top:14px;min-height:52px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.q3 .fig{font:700 44px/1.1 var(--gothic);color:var(--deep);font-variant-numeric:tabular-nums;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.q3 .fig small{font-size:20px;margin-left:2px}
+.q3 .fig span{font-size:17px;color:var(--sub);font-weight:700}
+.q3 .fig span small{font-size:14px}
+.first{background:var(--paper)}
+.first h2{font-size:25px;margin-bottom:16px}
+.q3{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:q}
+.q3>li{background:var(--bg);border-radius:var(--r-l);padding:18px 18px 20px;display:grid;gap:10px;justify-items:start;counter-increment:q}
+.q3 .qn{font:700 21px/1.4 var(--mincho);display:flex;gap:10px;align-items:baseline}
+.q3 .qn::before{content:counter(q);font:700 15px/1 var(--gothic);color:var(--paper);background:var(--deep);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none;transform:translateY(-2px)}
+.q3 .qa{font-size:17px;line-height:1.8}
+.q3 .qx{font-size:15px;line-height:1.8;color:var(--sub);background:var(--paper);border-radius:var(--r-s);padding:8px 12px}
+.q3 .dl{list-style:none;margin:0;padding:0;display:grid;gap:0;width:100%;border-top:1px solid var(--line)}
+.q3 .dl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7}
+.q3 .dl b{color:var(--deep)}
+.first .small{margin-top:12px}
+.facts{background:var(--paper)}
+.facts h2,.myth h2,.route h2{font-size:25px;margin-bottom:20px}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
+.fl li{background:var(--bg);border-radius:var(--r-l);padding:18px 20px;display:grid;gap:8px;border-top:4px solid var(--oak)}
+.fl .fk{font:700 15px/1.4 var(--gothic);color:var(--deep)}
+.fl h3{font-size:21px}
+.fl .cond{font-size:15px;color:var(--sub);line-height:1.75;border-top:1px solid var(--line);padding-top:8px}
+.fl a{font-size:16px;justify-self:start;padding-block:4px}
+.nojob{margin-top:18px;font-size:15.5px;line-height:1.8;color:var(--ink);background:var(--leaf);border-radius:var(--r-s);padding:12px 16px}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ml li{background:var(--paper);border-radius:var(--r-l);overflow:hidden}
+.ml .say{padding:12px 18px;background:var(--leaf);font:700 17px/1.6 var(--mincho);color:var(--sub);position:relative}
+.ml .say::before{content:"よく言われる";display:block;font:700 13.5px/1.4 var(--gothic);color:var(--sub);margin-bottom:2px}
+.ml .real{padding:12px 18px 16px;line-height:1.85}
+.ml .real::before{content:"実際は";display:block;font:700 13.5px/1.4 var(--gothic);color:var(--deep);margin-bottom:4px}
+.honest{margin-top:16px;font-size:15.5px;color:var(--sub);line-height:1.85}
+.route{background:var(--paper)}
+.rs{color:var(--sub);margin:-8px 0 18px}
+.rt{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:18px}
+.rt::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
+.rt li{position:relative;display:grid;gap:4px}
+.rt li::before{content:"";position:absolute;left:-26px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--paper);border:3px solid var(--sage);box-sizing:border-box}
+.rt li.goal::before{background:var(--oak);border-color:var(--oak)}
+.rt .rw{font:700 14px/1.4 var(--gothic);color:var(--deep)}
+.rt b{font:700 18px/1.5 var(--mincho)}
+.rt span{font-size:15.5px;line-height:1.8;color:var(--sub)}
+.rt .money{color:var(--ink);font-size:14.5px;background:var(--oak-soft);border-radius:var(--r-s);padding:3px 10px;justify-self:start}
+.ra{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.welcome{padding-block:clamp(20px,11.7px,40px) clamp(28px,15.6px,48px);border-bottom:1px solid var(--line)}
+.welcome h2{font-size:22px}
+/* 辞める日までの日数（2回目以降、いちばん上） */
+.cd{padding:16px 16px 4px}
+.cd .in{position:relative;overflow:hidden;background:var(--leaf);border-radius:var(--r-l);padding:22px 22px 20px;display:grid;gap:6px}
+.cd .sun{position:absolute;right:-18px;top:-18px;width:120px;height:120px;pointer-events:none}
+.cd .k{font-size:15px;color:var(--sub);position:relative}
+.cd .n{font:700 22px/1.2 var(--mincho);color:var(--ink);position:relative;display:flex;align-items:baseline;gap:6px;margin:2px 0 4px}
+.cd .n b{font-size:76px;line-height:1;color:var(--deep);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd .n.word{font-size:30px}
+.cd .c1{font:700 18px/1.6 var(--mincho);color:var(--ink);position:relative}
+.cd .c2{font-size:15.5px;line-height:1.8;color:var(--sub);position:relative}
+.cd .go{position:relative;justify-self:start;margin-top:8px;font-size:15px;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;min-height:44px;display:inline-flex;align-items:center}
+
+.welcome .again{font-size:15px;margin-top:18px}
+.welcome .wsub{color:var(--sub);margin-top:6px}
+.wcards{list-style:none;margin:clamp(20px,11.7px,28px) 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.wcards a{display:grid;gap:6px;height:100%;background:var(--paper);border-radius:var(--r-l);padding:20px 22px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.wcards a:hover{border-color:var(--sage)}
+.wcards .k{font-size:15px;color:var(--deep)}
+.wcards .t{font:700 19px/1.55 var(--mincho);word-break:auto-phrase}
+.wcards .m{font-size:15px;color:var(--sub);line-height:1.7}
+.wcards .go{font-size:15px;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;margin-top:4px}
+.wcards li.main a{background:var(--leaf)}
+@supports (word-break:auto-phrase){.when span{word-break:auto-phrase}}
+.done:focus{outline:none}
+
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,23.4px,96px);align-items:start}
+.who h2,.pillars h2,.notify h2{font-size:clamp(24px,10.1px,32px)}
+.letter{display:grid;gap:20px;max-width:var(--read)}
+.letter h2{margin-bottom:4px}
+.when{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.when li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.when svg{width:22px;height:22px;margin-top:.45em}
+
+.pillars{background:var(--paper)}
+.pillars .head{margin-bottom:28px}
+.pillars .list{display:grid;gap:20px}
+.pillar{display:grid;gap:10px;min-height:0;align-content:start;padding:24px 22px 20px;border-radius:18px;text-decoration:none;color:#fff;position:relative}
+.pillar.c1{background:#3D5A73}.pillar.c2{background:#5C7468}.pillar.c3{background:#85673D}.pillar.c4{background:#7E6A5C}
+.pillar .pi{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.9);margin-bottom:6px}
+.pillar .hic{stroke:#3D5A73}
+.pillar h3{color:inherit;font-size:21px;letter-spacing:.03em}
+.pillar p{color:inherit;opacity:.92;font-size:15.5px;line-height:1.9}
+.pillar .pgo{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto;padding-top:14px;font-weight:700;font-size:15px}
+.pillar:active{transform:scale(.99)}
+.pillar:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+
+.entry h2{font-size:clamp(24px,10.1px,32px);margin-bottom:clamp(20px,11.7px,32px)}
+.ecards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.ecards a{display:grid;gap:8px;height:100%;align-content:start;background:var(--paper);border-radius:var(--r-l);padding:22px 24px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.ecards a:hover{border-color:var(--sage)}
+.ecards .t{font:700 20px/1.5 var(--mincho);word-break:auto-phrase}
+.ecards .m{font-size:15px;line-height:1.8;color:var(--sub)}
+.ecards a{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ecards .go{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:15px;font-weight:700;color:var(--ink)}
+.ecards .go::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M10 7l5 5-5 5%27 fill=%27none%27 stroke=%27%23253140%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/20px no-repeat}
+.notify{background:var(--leaf)}
+.notify .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,19.5px,80px);align-items:center}
+.notify .txt{display:grid;gap:16px;max-width:var(--read)}
+.notify form{display:grid;gap:10px}
+.notify .row{display:flex;flex-wrap:wrap;gap:10px}
+.notify .row input{flex:1 1 220px}
+.notify .err{color:light-dark(#8A3B2E,#F0B4A8);font-size:15px;min-height:1.6em}
+.done{background:var(--paper);border-radius:var(--r-l);padding:24px;display:grid;gap:8px}
+.done h3{font-size:21px}
+
+@media all{
+  .who .wrap,.notify .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media all{
+}
+@media all{
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="cd" id="cd" aria-label="辞める日まで" hidden></section>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <svg class="hill" viewBox="0 0 335 190" role="img" aria-label="朝の光が入る窓辺。窓のそばに植物とマグカップ、壁にカレンダー。"><path d="M150 124L96 176h176l-10-52z" fill="var(--c-light)"/><g transform="translate(150 10)"><rect width="116" height="114" rx="6" fill="var(--sky2)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78.88" cy="41.04" r="15.08" fill="var(--c-sun)"/><path d="M58 0.75v112.5M0.75 59.28h114.5" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 100q29 -14 58 -6t46 -2v14h-104z" fill="var(--hill1)"/></g><path d="M140 126h136" stroke="var(--wood-sh)" stroke-width="5" stroke-linecap="round"/><g transform="translate(236 88) scale(1.05)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g><g transform="translate(186 100)"><rect x="0" y="8" width="18" height="18" rx="4" fill="var(--oak-soft)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h3a4 4 0 0 1 0 8h-3" fill="none" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 4q2-2 0-4M11 4q2-2 0-4" fill="none" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(40 34)"><rect width="54" height="48.6" rx="4" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.75 10h52.5" stroke="var(--oak)" stroke-width="4"/><circle cx="8" cy="18" r="1.6" fill="var(--sage)"/><circle cx="20.6666666666667" cy="18" r="1.6" fill="var(--sage)"/><circle cx="33.3333333333333" cy="18" r="1.6" fill="var(--sage)"/><circle cx="46" cy="18" r="1.6" fill="var(--sage)"/><circle cx="8" cy="26" r="1.6" fill="var(--sage)"/><circle cx="20.6666666666667" cy="26" r="1.6" fill="var(--sage)"/><circle cx="33.3333333333333" cy="26" r="1.6" fill="var(--oak)"/><circle cx="46" cy="26" r="1.6" fill="var(--sage)"/><circle cx="8" cy="34" r="1.6" fill="var(--sage)"/><circle cx="20.6666666666667" cy="34" r="1.6" fill="var(--sage)"/><circle cx="33.3333333333333" cy="34" r="1.6" fill="var(--sage)"/><circle cx="46" cy="34" r="1.6" fill="var(--sage)"/></g><path d="M0 1h335" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 176)"/></svg>
+    <p class="kick">辞めようか、考えているあなたへ</p>
+    <h1 id="hero-title"><span>辞めたあとが、</span><span>先に見える。</span></h1>
+    <p class="stance">次の仕事を決めてから辞める。<br>それだけが、正解ではありません。</p>
+    <p class="hl">失業保険はいくらで、いつ入るのか。貯金で何か月暮らせるのか。何をいつまでにやるのか。決める前に、数字で確かめられます。</p>
+    <div class="hcta">
+      <a class="btn big" href="sim.html">辞めたあとを見てみる</a>
+      <a class="btn ghost big" href="#find">知りたいことから探す</a>
+    </div>
+    <p class="note">登録はいりません。入れた内容は、この端末の中にだけ残ります。</p>
+  </div>
+</section>
+<section class="welcome" id="welcome" aria-labelledby="wh" hidden>
+  <div class="wrap">
+    <h2 id="wh">前回の続き</h2>
+    <p class="wsub">この端末に残っている、あなたの入力から出しています。</p>
+    <ul class="wcards" id="wcards"></ul>
+  </div>
+</section>
+
+<section class="first band" aria-labelledby="first-title">
+  <div class="wrap">
+    <h2 id="first-title" class="h-i">辞める前に、まずこの3つ</h2>
+    <ol class="q3">
+      <li><p class="qn">いくら、もらえる？</p><p class="fig">5〜8<small>割</small><span>× 90〜150<small>日分</small></span></p><p class="qa">失業保険は、辞める前の給料のおよそ<b>5〜8割</b>を、自分の都合なら<b>90〜150日分</b>。</p><p class="qx">例：28歳・月給25万円・勤続3年なら、1日約5,800円 × 90日 ＝ <b>約52万円</b></p><a class="btn" href="money.html">自分の金額を計算する</a></li>
+      <li><p class="qn">貯金で、いつまで持つ？</p><p class="fig">約2.5<small>か月</small><span>最初の振り込みまで</span></p><p class="qa">自分の都合で辞めると、最初の振り込みは<b>辞めてから約2か月半後</b>。それまでは貯金だけで暮らします。</p><p class="qx">生活費のほかに、保険料・年金・住民税で<b>月3〜6万円</b>。例：生活費が月13万円なら、振り込みまでに<b>約45万円</b>が出ていきます。</p><a class="btn" href="sim.html">何か月暮らせるか見る</a></li>
+      <li><p class="qn">何を、いつまでに？</p><p class="fig">14<small>日以内</small><span>保険と年金の切り替え</span></p><ul class="dl"><li><b>辞める前</b>辞める日（月末か途中か）、有給休暇、受け取る書類</li><li><b>14日以内</b>国民健康保険と国民年金に切り替え</li><li><b>20日以内</b>任意継続にするなら申し込み</li><li><b>離職票が届いたら</b>ハローワークで失業保険の手続き</li><li><b>6月ごろ</b>住民税の納付書（前の年の収入の分）</li></ul><a class="btn ghost" href="before.html">やることを順に見る</a></li>
+    </ol>
+    <p class="small">2026年12月時点の制度をもとにした目安です。専門家の確認はまだで、要確認の数字があります。<a href="money.html#check">数字の根拠と確認の状況</a></p>
+  </div>
+</section>
+<section class="find band" id="find" aria-labelledby="find-title">
+  <div class="wrap">
+    <h2 id="find-title" class="h-i">知りたいことから、<br>さがす</h2>
+    <div class="fsearch"><label for="fq" class="vh">キーワードでさがす</label><input type="search" id="fq" placeholder="例：住民税、任意継続、離職票" autocomplete="off" enterkeyhint="search"></div>
+    <div class="sub fchips" role="group" aria-label="種類で絞り込む" id="fcat"></div>
+    <p class="fcount" id="fcount" role="status"></p>
+    <ul class="fgrid" id="fgrid"></ul>
+    <button type="button" class="btn ghost fmore" id="fmore">もっと見る</button>
+  </div>
+</section>
+<section class="facts band" aria-labelledby="facts-title">
+  <div class="wrap">
+    <h2 id="facts-title" class="h-i">お金のほかに、<br>知っておきたいこと</h2>
+    <ol class="fl">
+      
+      <li><p class="fk">体調で辞めるなら</p><h3>辞める前に、<br>受診しておく</h3><p>働けない状態で辞めると、健康保険の傷病手当金を、辞めたあとも受け取れることがあります。給料のおよそ3分の2が目安です。</p><p class="cond">健康保険に続けて1年以上入っていて、辞める日に働いていないことなどが条件です。辞める前に、加入している健康保険に確かめてください。</p><a href="before.html">会社にいるうちに、やることを見る</a></li>
+      <li><p class="fk">辞めた次の年も</p><h3>住民税は、<br>あとから届く</h3><p>住民税は前の年の収入にかかります。収入がなくなっても、辞めた年と次の年の分は払います。</p><p class="cond">払うのが難しいときは、市区町村の窓口で分割や減免を相談できます（条件は市区町村ごとに違います）。</p><a href="money.html">住民税の目安を計算する</a></li>
+    </ol>
+    <p class="nojob">このサイトは、求人を紹介しません。転職サービスや学校から紹介料を受け取って、おすすめを変えることもしません。</p>
+  </div>
+</section>
+
+<section class="myth band" aria-labelledby="myth-title">
+  <div class="wrap">
+    <h2 id="myth-title" class="h-i">よく言われること、実際は</h2>
+    <ul class="ml">
+      <li><p class="say">次を決めてから辞めないと、損をする</p><p class="real">自分の都合で辞めても、失業保険は出ます。2025年4月から、受け取りを待つ期間は原則1か月になりました。</p></li>
+      <li><p class="say">空白の期間があると、不利になる</p><p class="real">療養、家族の事情、学び直しなど、理由とその間にしたことを説明できれば、それだけで不利になるとは限りません。</p></li>
+      <li><p class="say">未経験の業種には、移れない</p><p class="real">人が足りない業種では、未経験からの採用もあります。仕事の中身を先に知っておくと、選びやすくなります。</p></li>
+      <li><p class="say">辞めるのは、逃げ</p><p class="real">合わない場所を離れて学び直すのは、次を選び直すための準備です。体調がつらいときは、決める前にまず休むことが先です。</p></li>
+    </ul>
+    <p class="honest">ただし、貯金が少ないときや、雇用保険に入っていた期間が短いときは、働きながら探すほうが安全なこともあります。<a href="sim.html">貯金で何か月もつか</a>を先に確かめてください。</p>
+  </div>
+</section>
+
+<section class="who band" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="letter">
+      <h2 id="who-title" class="h-i">こんな人のための場所です</h2>
+      <p>今の仕事がつらい。辞めようか考えている。でも、辞めたあとに生活できるのか、何をしないといけないのか、次に何をするのかが見えなくて、決めきれない。</p>
+      <p>このサイトは、辞めることを勧めるサイトではありません。辞める、辞めない、少し休む。どれを選んでも後悔しないように、判断の材料をそろえる場所です。</p>
+    </div>
+    <ul class="when" aria-label="たとえば、こんなとき">
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>辞めたら、貯金で何か月暮らせるのか分からない</span></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>辞めたあと、何をしないといけないのか知らない</span></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>転職のほかに、どんな道があるのか知りたい</span></li>
+      <li><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#dot"/></svg><span>次の職場でも、また同じことになりそうで不安</span></li>
+    </ul>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="dot"><path d="M11 19C5 16 4 9 9 4c5 3 6 10 2 15z" fill="var(--sage)"/><path d="M11 19c-1-5 0-10-2-15" fill="none" stroke="var(--leaf)" stroke-width="1.2"/></g></defs></svg>
+  </div>
+</section>
+
+<section class="pillars band" aria-labelledby="pillars-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="pillars-title" class="h-i">決める前に、見ておけること</h2>
+      <p class="small">どこから読んでも大丈夫です。順番は自由です。</p>
+    </div>
+    <div class="list">
+      <a class="pillar c1" href="sim.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><h3>お金の見通し</h3><p>辞める予定の日、年収、貯金、生活費を入れると、月ごとのお金の出入りと、貯金で何か月暮らせるか、辞めたあとにやることの順番が分かります。</p><span class="pgo"><span>シミュレーションする</span><span class="go-c" aria-hidden="true"></span></span></a>
+      <a class="pillar c2" href="paths.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M11 21l2-6-3-3 1-4 4 3 3 1M10 12l-3 2"/></svg></span><h3>次の道を比べる</h3><p>転職だけが道ではありません。働きながら学ぶ、職業訓練、休職、辞めないで働き方を変える。お金と期間と条件を、同じ形で並べて比べます。</p><span class="pgo"><span>次の道を比べる</span><span class="go-c" aria-hidden="true"></span></span></a>
+      <a class="pillar c3" href="learn.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2.5"/><path d="M12 3v16M4 11h16M3 21h18"/></svg></span><h3>学ぶ（働きながらでも）</h3><p>次の仕事の中身が分かる動画、自己分析、AIやデータの基本。1本5〜10分で、働きながらでも見られます。</p><span class="pgo"><span>講座の一覧を見る</span><span class="go-c" aria-hidden="true"></span></span></a>
+      <a class="pillar c4" href="voices.html"><span class="pi"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>みんなの声</h3><p>辞める前に迷ったこと、もっと準備しておけばよかったこと。先に辞めた人たちの体験談と、匿名で相談し合える相談ひろば。</p><span class="pgo"><span>みんなの声を開く</span><span class="go-c" aria-hidden="true"></span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="entry band" aria-labelledby="entry-title">
+  <div class="wrap">
+    <h2 id="entry-title" class="h-i">会社にいるうちに</h2>
+    <ul class="ecards">
+      <li><a href="before.html"><span class="t">辞める日の決め方と、準備</span><span class="m">月末に辞めるか月の途中か、有給休暇、会社から受け取る書類。会社にいるうちにやっておくこと。</span><span class="go">準備を見る</span></a></li>
+      <li><a href="money.html"><span class="t">もらえるお金の目安</span><span class="m">失業保険がいくら、いつから出るか。保険料と税金がいくらかかるか。計算の根拠もあります。</span><span class="go">目安を計算する</span></a></li>
+    </ul>
+    <p class="small" style="margin-top:16px">もう辞めた方のための、辞めたあとの手続きのサイトも準備しています。迷っている友だちに<a href="share.html">そっと送る</a>こともできます。</p>
+  </div>
+</section>
+<section class="notify band" aria-labelledby="notify-title">
+  <div class="wrap">
+    <div class="txt">
+      <h2 id="notify-title">公開したら、お知らせします</h2>
+      <p>このサイトは今、公開に向けて準備をしています。登録はメールアドレスだけ。公開のお知らせ以外のメールは送らず、いつでも解除できます。</p>
+    </div>
+    <div id="slot">
+      <form id="nf" novalidate>
+        <label for="mail">メールアドレス</label>
+        <div class="row">
+          <input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="例：name@example.com" aria-describedby="mail-err">
+          <button class="btn" type="submit">お知らせを受け取る</button>
+        </div>
+        <p id="mail-err" class="err" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* おかえりなさい：2回目以降は、その人の続きを出す */
+{
+  const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const h=get('madobe-home')||{},board=get('madobe-board');
+  const cards=[];
+  const today=new Date();today.setHours(0,0,0,0);
+  const sim=get('madobe-sim')||{},realSim=sim.age!==undefined&&sim.age!==''&&sim.sav!==undefined&&sim.sav!=='';
+  const day=(get('madobe-before')||{}).day||(realSim?sim.day:'')||'';
+  const qd=/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+'T00:00:00'):null;
+  const before=qd&&qd>today;
+  const wd='日月火水木金土',md=qd?`${qd.getMonth()+1}月${qd.getDate()}日（${wd[qd.getDay()]}）`:'';
+  const sun='<svg class="sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="var(--c-sun)"/><g stroke="var(--c-sun)" stroke-width="3" stroke-linecap="round"><path d="M60 8v10M60 102v10M8 60h10M102 60h10M23 23l7 7M90 90l7 7M23 97l7-7M90 30l7-7"/></g></svg>';
+  const words=n=>n>60?['ここまで、よく続けてきました。','準備はひとつずつで大丈夫です。あせらず、自分のペースで。']:n>14?['ゴールが見えてきました。','毎日、本当におつかれさまです。今日できることを1つだけ進めてみませんか。']:n>1?['もうひと踏ん張りです。','ここまで来たあなたなら大丈夫。会社で受け取るものだけ、確かめておきましょう。']:['いよいよ明日です。','ここまで本当におつかれさまでした。今夜は、ゆっくり休んでください。'];
+  const cd=document.getElementById('cd');
+  if(qd&&+qd===+today){cd.innerHTML=`<div class="in">${sun}<p class="k">${md}</p><p class="n word">今日で、最後の日です</p><p class="c1">本当に、おつかれさまでした。</p><p class="c2">よく頑張りました。辞めたあとの手続きは、明日から順番に進めれば間に合います。</p><a class="go" href="sim.html">辞めたあとにやることを見る</a></div>`;cd.hidden=false}
+  else if(before){const n=Math.round((qd-today)/864e5),[c1,c2]=words(n);cd.innerHTML=`<div class="in">${sun}<p class="k">${md}に辞める日まで</p><p class="n">あと<b>${n}</b>日</p><p class="c1">${c1}</p><p class="c2">${c2}</p><a class="go" href="before.html">今日やっておくことを見る</a></div>`;cd.hidden=false}
+  if(h.sim&&realSim)cards.push(`<li><a href="sim.html"><span class="k">お金の見通し</span><span class="t">${esc(h.sim.t)}</span><span class="m">数字を変えて、もう一度見てみることもできます。</span><span class="go">お金の見通しを開く</span></a></li>`);
+  if(h.learn&&h.learn.started)cards.push(`<li><a href="${esc(h.learn.href)}"><span class="k">学ぶの続き</span><span class="t">${esc(h.learn.t)}</span><span class="m">${esc(h.learn.c)}　${h.learn.m}分</span><span class="go">続きを読む</span></a></li>`);
+  const mine=board&&board.posts?board.posts.filter(p=>p.prof==='あなた'):[];
+  if(mine.length){
+    const fresh=mine.filter(p=>p.reps.some(r=>r.prof!=='あなた'&&!r.seen));
+    cards.push(fresh.length
+      ?`<li><a href="voices.html#board"><span class="k">相談ひろば</span><span class="t">あなたの相談に、返信が届いています</span><span class="m">「${esc(fresh[0].body.slice(0,24))}${fresh[0].body.length>24?'…':''}」に返信があります。</span><span class="go">返信を読む</span></a></li>`
+      :mine.some(p=>p.reps.some(r=>r.prof!=='あなた'))
+      ?`<li><a href="voices.html#board"><span class="k">相談ひろば</span><span class="t">あなたの相談</span><span class="m">届いた返信は、すべて読みました。新しい返信が届いたら、ここでお知らせします。</span><span class="go">相談ひろばを見る</span></a></li>`
+      :`<li><a href="voices.html#board"><span class="k">相談ひろば</span><span class="t">あなたの相談は、返信を待っています</span><span class="m">返信が届いたら、ここでお知らせします。</span><span class="go">相談ひろばを見る</span></a></li>`);
+  }
+  if(cards.length){
+    document.getElementById('wcards').innerHTML=cards.join('');
+    document.getElementById('welcome').hidden=false;
+
+  }
+}
+{
+  const f=document.getElementById('nf');
+  const m=document.getElementById('mail');
+  const e=document.getElementById('mail-err');
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const v=m.value.trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      e.textContent=v?'メールアドレスの形を確かめてください。「@」のあとに「example.com」のような部分が入ります。':'メールアドレスを入力してください。';
+      m.setAttribute('aria-invalid','true');m.focus();return;
+    }
+    const d=document.createElement('div');
+    d.className='done';d.setAttribute('role','status');d.tabIndex=-1;
+    d.innerHTML='<h3>登録しました</h3><p></p><p class="sample">見本のため、実際には送信されません。</p>';
+    d.querySelector('p').textContent=v+' あてに、公開の準備ができたらお知らせします。';
+    const s=document.getElementById('slot');s.replaceChildren(d);d.focus();
+  });
+  m.addEventListener('input',()=>{if(e.textContent){e.textContent='';m.removeAttribute('aria-invalid')}});
+}
+</script>
+<script>
+{
+  /* 知りたいことから、さがす */
+  const F=[
+    ['お金','5〜8|割','失業保険はいくら？','辞める前の給料（1日あたり）の割合。年齢ごとに上限あり','money.html','失業手当 基本手当 金額'],
+    ['お金','約2.5|か月','最初の振り込みはいつ？','自分の都合で辞めた場合。会社の都合なら約1.5か月','sim.html','失業保険 振込 給付制限 待期'],
+    ['お金','何か月|','貯金で何か月暮らせる？','月ごとの貯金の残りをグラフで','sim.html','シミュレーション 生活費 貯金'],
+    ['お金','月3〜6|万円','辞めたあとにかかるお金','健康保険・国民年金・住民税。生活費とは別に','money.html','保険料 税金 出ていく'],
+    ['お金','約1.8|万円','国民年金の保険料','月額の目安（2026年度・要確認）。払えないときは免除の申請も','money.html','年金 免除 特例'],
+    ['お金','1か月|→0','給付制限をなくす方法','辞める前1年以内に教育訓練を受けると解除','learn.html','給付制限 教育訓練 解除 自己都合'],
+    ['お金','60〜70|%','再就職手当','早く決まると、残りの日数分の一部が一度に','money.html#check','再就職 手当 早期'],
+    ['手続き','月末|','辞める日の決め方','月末か途中かで、その月の保険料が変わる','before.html','退職日 月末 保険料'],
+    ['手続き','有給|','有給休暇を使い切る','最終出社日と退職日を分けて考える','before.html','有給 休暇 最終出社'],
+    ['手続き','離職票|','会社から受け取る書類','離職票、源泉徴収票、年金手帳など','before.html','書類 離職票 源泉徴収票'],
+    ['手続き','14|日以内','国民健康保険と国民年金','辞めた翌日から14日以内に市区町村で','before.html','国保 切り替え 役所'],
+    ['手続き','20|日以内','任意継続の申し込み','会社の健康保険を最長2年続けられる','before.html','任意継続 健康保険 2年'],
+    ['手続き','離職票が|届いたら','ハローワークで手続き','失業保険の受給資格を決めてもらう','sim.html','ハローワーク 求職 申し込み'],
+    ['手続き','6月|ごろ','住民税の納付書','前の年の収入の分。辞めた月で払い方が変わる','money.html','住民税 納付書 一括'],
+    ['手続き','30|日〜','受給期間を延ばす','体調ですぐ働けないとき。最大3年延長','sim.html#rest','延長 病気 体調'],
+    ['次の道','給料は|そのまま','働きながら学ぶ','辞めるかどうか決める前に、AIやデータを','paths.html#work-learn','在職 学び直し'],
+    ['次の道','給料は|そのまま','働きながら転職先を探す','お金の心配がいちばん少ない道','paths.html#work-job','転職活動 在職中'],
+    ['次の道','貯金が|必要','辞めてから探す','心身がもたないときの道','paths.html#quit-job','退職 転職'],
+    ['次の道','3〜6|か月','辞めて職業訓練を受ける','受講料は原則無料。訓練中は給付が延びることも','paths.html#train','職業訓練 ハロートレーニング'],
+    ['次の道','約3分の2|','休職する','傷病手当金は給料のおよそ3分の2','paths.html#leave','休職 傷病手当金 体調'],
+    ['次の道','異動|時短','辞めずに働き方を変える','部署や働く時間を変える相談','paths.html#stay','異動 時短 相談'],
+    ['次の道','いま|求められる','データアナリスト','数字から次の一手を提案する仕事','jobs.html#data','データ 分析 業種'],
+    ['次の道','いま|求められる','AIを使う事務・企画','今の職場のまま始められることも','jobs.html#aiwork','AI 事務 企画'],
+    ['学ぶ','1日|15分','AIの使い方：はじめの一歩','頼み方と、答えの確かめ方','learn.html#c-ai','生成AI ChatGPT'],
+    ['学ぶ','5|レッスン','今の仕事で、AIを使ってみる','議事録、メール、表の整理','learn.html#c-aiw','業務 効率化'],
+    ['学ぶ','5|レッスン','データを読む力','平均、グラフ、Pythonの最初の1行','learn.html#c-data','統計 Python'],
+    ['学ぶ','5|レッスン','データサイエンス入門','pandas、相関と因果、予測','learn.html#c-ds','データサイエンス 機械学習'],
+    ['学ぶ','8|本','仕事の中身が分かる動画','事務、経理、Web、介護、データ、AI','learn.html#c-jobs','職種 動画 仕事内容'],
+    ['体験談','90→64|万円','4か月で次が決まった','28歳・営業事務・自分の都合','voice.html','体験談 自己都合'],
+    ['体験談','60→15|万円','2か月目に足りなくなりかけた','29歳・保育士・貯金少なめ','voices.html','体験談 貯金 少ない'],
+    ['体験談','40|万円','辞めずに探した','26歳・販売職・3か月で内定','voices.html','体験談 在職'],
+    ['体験談','200→110|万円','職業訓練で業種を変えた','33歳・営業からWeb制作へ','voices.html','体験談 訓練 Web'],
+    ['体験談','120→95|万円','講座を終えてから辞めた','30歳・給付制限なしで受給','voices.html','体験談 AI データ'],
+    ['体験談','150→60|万円','体調で辞めて、延長してから動いた','35歳・経理職','voices.html','体験談 体調'],
+    ['体験談','80→70|万円','辞めずに休職を選んだ','34歳・傷病手当金で4か月','voices.html','体験談 休職']
+  ];
+  const cats=['すべて','お金','手続き','次の道','学ぶ','体験談'];
+  const g=document.getElementById('fgrid'),q=document.getElementById('fq'),cb=document.getElementById('fcat'),cnt=document.getElementById('fcount'),more=document.getElementById('fmore');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let cat='すべて',open=false;const LIM=8;
+  function draw(){
+    const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const list=F.filter(x=>(cat==='すべて'||x[0]===cat)&&w.every(k=>(x[2]+x[3]+x[5]+x[0]).toLowerCase().includes(k)));
+    const show=open||w.length?list:list.slice(0,LIM);
+    cb.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+    cnt.textContent=`${list.length}件`;
+    g.innerHTML=show.map(x=>{const [n,u]=x[1].split('|');return `<li><a href="${x[4]}"><span class="fc">${x[0]}</span><span class="fn">${esc(n)}${u?`<small>${esc(u)}</small>`:''}</span><span class="ft">${esc(x[2])}</span><span class="fd">${esc(x[3])}</span></a></li>`}).join('')||'<li class="empty">見つかりませんでした。ことばを短くしてみてください。</li>';
+    more.hidden=open||w.length>0||list.length<=LIM;
+  }
+  cb.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;open=false;draw();cb.querySelector(`[data-c="${cat}"]`).focus()});
+  q.addEventListener('input',draw);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur()}});
+  more.addEventListener('click',()=>{open=true;draw()});
+  draw();
+}
+</script></body>
+</html>

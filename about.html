@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて・入力した情報の扱い 辞める前に見るサイト</title>
+<meta name="description" content="辞める前に見るサイトを作っている人と、作った理由。シミュレーションやお金の目安で入力した情報は、あなたの端末の外に出ません。情報の扱いとプライバシーポリシー。">
+<meta name="claude:search" content="「辞める前に見るサイト」の運営者情報と、入力した情報の扱いを図で説明するページ、プライバシーポリシーの試作デザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.doc{padding-bottom:clamp(64px,31.2px,104px)}
+.doc .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,19.5px,72px);align-items:start}
+.toc{position:sticky;top:20px;display:grid;gap:2px;font-size:15px}
+.toc a{display:block;padding:8px 0;color:var(--sub);text-decoration:none;border-left:2px solid var(--line);padding-left:14px}
+.toc a:hover{color:var(--deep);border-color:var(--sage)}
+.body{display:grid;gap:clamp(48px,27.3px,80px);max-width:var(--read)}
+.body section{display:grid;gap:16px;scroll-margin-top:20px}
+.body h2{font-size:clamp(24px,10.9px,30px)}
+.body h3{font-size:19px;margin-top:8px}
+.body p,.body li{line-height:1.95}
+.body ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.op{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,26px);margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px 20px}
+.op dt{color:var(--sub);font-size:15px}
+.op dd{margin:0}
+.op .tbd{color:var(--sub)}
+.flow{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,28px)}
+.fd{display:grid;grid-template-columns:minmax(0,1fr) 7.5em minmax(0,1fr);gap:12px;align-items:center}
+.fd .box{border-radius:var(--r-l);padding:16px;align-self:stretch}
+.fd .dev{background:var(--leaf)}
+.fd .srv{border:2px dashed var(--sage);display:grid;align-content:center}
+.fd .bh{font-weight:700;margin-bottom:10px;text-align:center}
+.fd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fd li{background:var(--paper);border-radius:var(--r-s);padding:8px 10px;font-size:15px;line-height:1.5;text-align:center}
+.fd li.sv{box-shadow:inset 0 0 0 1px var(--sage)}
+.fd .arr{display:grid;gap:18px;font-size:14px;line-height:1.5;text-align:center}
+.fd .no{color:var(--sub)}
+.fd .yes{color:var(--deep);font-weight:700}
+.fd .ic{display:block;font-size:24px;line-height:1.2}
+@media all{.fd{grid-template-columns:minmax(0,1fr)}.fd .arr{grid-template-columns:1fr 1fr}.fd .yes .ic{transform:rotate(90deg)}}
+.flow .cap{font-size:15px;color:var(--sub);margin-top:10px}
+.kinds{display:grid;gap:10px}
+.kind{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.kind b{font-weight:700}
+.kind .where{font-size:15px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.kind .where.dev{background:var(--leaf)}
+.kind .where.srv{border:1px solid var(--sage);color:var(--deep)}
+.kind p{grid-column:1/-1;font-size:15px;color:var(--sub);line-height:1.8}
+.erase{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--leaf);border-radius:var(--r-l);padding:18px 22px}
+.erase p{flex:1 1 18em}
+@media all{
+  .doc .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+}
+@media all{.op{grid-template-columns:minmax(0,1fr);gap:2px}.op dd{margin-bottom:10px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(110 4)"><rect width="64" height="72" rx="6" fill="var(--sky2)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.52" cy="25.92" r="8.32" fill="var(--c-sun)"/><path d="M32 0.75v70.5M0.75 37.44h62.5" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 58q16 -14 32 -6t20 -2v14h-52z" fill="var(--hill1)"/></g><path d="M104 78h76" stroke="var(--wood-sh)" stroke-width="4" stroke-linecap="round"/><g transform="translate(150 46) scale(0.9)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g></svg>
+      <h1>このサイトについて</h1>
+      <p>誰が、なぜ、このサイトを作っているのか。あなたが入力した情報を、どう扱うのか。安心して使っていただくために、ここにまとめています。</p>
+    </div>
+  </div>
+</section>
+
+<div class="doc">
+  <div class="wrap">
+    <nav class="toc" aria-label="このページの中">
+      <a href="#why">作った理由</a>
+      <a href="#who">運営者</a>
+      <a href="#data">入力した情報の扱い</a>
+      <a href="#policy">プライバシーポリシー</a>
+      <a href="#money">お金の目安の考え方</a>
+    </nav>
+
+    <div class="body">
+      <section id="why" aria-labelledby="why-h">
+        <h2 id="why-h">作った理由</h2>
+        <p>辞めようか迷っているとき、いちばん怖いのは「辞めたあとが見えないこと」です。お金はいくら入っていくら出ていくのか、何をしないといけないのか、ほかにどんな道があるのか。調べようとすると、制度ごとに窓口もページもばらばらで、決める前に全体を見渡せる場所がありません。</p>
+        <p>このサイトは、辞めるかどうかを決める前に、辞めたあとを先に見ておくための場所です。辞めることを勧めないこと、休む道や辞めない道も同じ重さで並べること、分からないことを分からないままにしないこと。この3つを大事にしています。</p>
+      </section>
+
+      <section id="who" aria-labelledby="who-h">
+        <h2 id="who-h">運営者</h2>
+        <dl class="op">
+          <dt>運営</dt><dd class="tbd">本番で掲載します</dd>
+          <dt>所在地</dt><dd class="tbd">本番で掲載します</dd>
+          <dt>監修</dt><dd class="tbd">社会保険労務士（氏名と所属を本番で掲載します）</dd>
+          <dt>お問い合わせ</dt><dd class="tbd">本番で、問い合わせの窓口を掲載します</dd>
+          <dt>お金の流れ</dt><dd>このサイトは、職業訓練の学校や転職サービスから紹介料を受け取って、おすすめの順番を変えることはしません。<span class="tbd">（収益の仕組みは本番で掲載します）</span></dd>
+        </dl>
+        <p class="sample">見本のため、運営者の情報は空けてあります。本番では、ここが埋まっていない状態では公開しません。</p>
+      </section>
+
+      <section id="data" aria-labelledby="data-h">
+        <h2 id="data-h">入力した情報の扱い</h2>
+        <p>シミュレーションに入れた年収や貯金は、<strong>あなたの端末（スマホやパソコン）の中にだけ</strong>保存されます。このサイトのサーバーには送られません。運営者も、見ることはできません。</p>
+        <figure class="flow">
+          <div class="fd" role="img" aria-label="入力した年収や貯金は、あなたの端末の中に保存され、このサイトのサーバーには届きません。相談ひろばの投稿だけが、名前を伏せてサーバーに送られます。">
+            <div class="box dev"><p class="bh">あなたの端末</p><ul><li>辞める予定の日・準備の印</li><li>年齢・年収・貯金</li><li>学ぶの記録・ワーク</li><li class="sv">相談ひろばに書いた文章</li></ul></div>
+            <div class="arr"><p class="no"><span class="ic" aria-hidden="true">✕</span>年収や答えは<br>送らない</p><p class="yes"><span class="ic" aria-hidden="true">→</span>投稿だけ<br>送る</p></div>
+            <div class="box srv"><p class="bh">このサイトのサーバー</p><ul><li class="sv">相談ひろばの投稿（匿名）</li></ul></div>
+          </div>
+          <figcaption class="cap">サーバーに届くのは、相談ひろばに自分で投稿した文章だけです。名前は自動でつく呼び名に置きかわります。</figcaption>
+        </figure>
+        <div class="kinds">
+          <div class="kind"><b>辞める予定の日と、準備の印</b><span class="where dev">端末の中だけ</span><p>期限の計算と、準備のチェックに使い、外には送りません。</p></div>
+          <div class="kind"><b>年齢、年収、貯金、生活費</b><span class="where dev">端末の中だけ</span><p>お金の見通しの計算に使います。計算もすべて端末の中で行います。</p></div>
+          <div class="kind"><b>学ぶの記録と、自己分析のワーク</b><span class="where dev">端末の中だけ</span><p>書いた内容を運営者が読むことはありません。</p></div>
+          <div class="kind"><b>相談ひろばの投稿と返信</b><span class="where srv">サーバーに保存</span><p>ほかの人に読んでもらうため、サーバーに保存します。投稿する前に、名前や会社名が入っていないか確かめる仕組みがあります。</p></div>
+          <div class="kind"><b>お知らせのメールアドレス</b><span class="where srv">サーバーに保存</span><p>公開のお知らせを送るためだけに使います。いつでも配信を止めて、消すことができます。</p></div>
+        </div>
+        <div class="erase">
+          <p>この端末に残っている、このサイトの記録をすべて消せます。消したあとは元に戻せません。</p>
+          <button type="button" class="btn ghost" id="erase">この端末の記録を消す</button>
+        </div>
+        <p id="erase-msg" class="small" role="status"></p>
+      </section>
+
+      <section id="policy" aria-labelledby="policy-h">
+        <h2 id="policy-h">プライバシーポリシー</h2>
+        <p>本番の公開までに、専門家の確認を受けた全文を掲載します。ここでは、その骨組みを示します。</p>
+        <h3>集める情報</h3>
+        <ul><li>相談ひろばに投稿した文章と、自動でつく呼び名</li><li>お知らせを希望した方のメールアドレス、またはLINEの通知先</li><li>サイトの使われ方の統計（どのページが読まれたか。個人は特定しません）</li></ul>
+        <h3>使う目的</h3>
+        <ul><li>相談ひろばを運営し、安全に保つため</li><li>手続きの期限をお知らせするため</li><li>サイトを分かりやすく直すため</li></ul>
+        <h3>しないこと</h3>
+        <ul><li>集めた情報を、本人の同意なく第三者に渡すこと</li><li>体調や退職の理由をもとに、広告を出し分けること</li><li>転職サービスや学校に、あなたの情報を売ること</li></ul>
+        <h3>消してほしいとき</h3>
+        <p>投稿やメールアドレスは、いつでも消すよう求めることができます。窓口は本番で掲載します。</p>
+        <p class="sample">見本のため、ポリシーは骨組みだけです。</p>
+      </section>
+
+      <section id="money" aria-labelledby="money-h">
+        <h2 id="money-h">お金の目安の考え方</h2>
+        <p>お金の目安は、公的な制度の計算式をもとにした概算です。実際の金額は、ハローワークや市区町村の窓口で決まります。計算の根拠、数値の基準年度、出典は<a href="money.html#about">お金の目安のページ</a>にまとめています。</p>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const b=document.getElementById('erase'),msg=document.getElementById('erase-msg');
+  const keys=['madobe-navi','madobe-sim','madobe-before','madobe-claim','madobe-calc','madobe-learn','madobe-work','madobe-board','madobe-home'];
+  b.addEventListener('click',()=>{
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='本当に消す';msg.textContent='もう一度押すと、手続きの印、計算に入れた年収、学ぶの記録、ワーク、この端末での投稿がすべて消えます。';return}
+    keys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    b.dataset.c='';b.textContent='この端末の記録を消す';msg.textContent='この端末の、このサイトの記録をすべて消しました。';
+  });
+}
+</script>
+</body>
+</html>

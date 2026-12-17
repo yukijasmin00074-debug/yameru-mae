@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学ぶ（働きながら、AIの使い方とデータサイエンス）eラーニング 辞める前に見るサイト</title>
+<meta name="description" content="1回5〜10分のオンライン講座。PCの基本、統計とプログラミング、AIの使い方、自己分析と仕事選び、体と生活を整えるコースを、休みながら少しずつ。登録不要。">
+<meta name="claude:search" content="退職後の人が自分のペースで学べるeラーニングの試作デザイン。PCの基本スキル、統計とプログラミング、AIの使い方、自己分析と仕事選び、体と生活を整えるのコースがあり、1回5〜10分のレッスンを読んで小さな確認問題に答え、終えたレッスンに印がついて進み具合が分かる。連続記録やノルマのない、やさしい緑のオンライン講座。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+#app{padding-bottom:clamp(64px,31.2px,104px)}
+.resume{background:var(--paper);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin-bottom:12px}
+.resume .lbl{font-size:15px;color:var(--sub)}
+.resume h2{font-size:clamp(20px,8.6px,24px)}
+.resume .meta{font-size:15px;color:var(--sub)}
+.tally{font-size:15px;color:var(--sub);margin-bottom:clamp(32px,19.5px,56px)}
+.cat{margin-top:clamp(32px,19.5px,56px)}
+.cat>h2{font-size:clamp(22px,9.4px,27px);margin-bottom:6px}
+.cat>p{font-size:15px;color:var(--sub);margin-bottom:16px;max-width:var(--read)}
+.cs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cs li{border-bottom:1px solid var(--line)}
+.cs a{display:grid;grid-template-columns:72px minmax(0,1fr) 180px;gap:6px clamp(16px,11.7px,32px);align-items:center;padding:clamp(18px,9.4px,26px) 4px;color:var(--ink);text-decoration:none}
+.cs svg{width:72px;height:72px}
+.cs h3{font-size:clamp(19px,7.8px,22px)}
+.cs a:hover h3{color:var(--deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.cs .d{font-size:15px;color:var(--sub);line-height:1.75}
+.cs .meta{font-size:15px;color:var(--sub);margin-top:2px}
+.pg{display:grid;gap:6px}
+.pg .tr{height:8px;background:var(--leaf);border-radius:999px;overflow:hidden}
+.pg .fill{height:100%;background:var(--sage);border-radius:999px;transition:width .6s}
+.pg span{font-size:15px;color:var(--sub)}
+
+.back{font-size:15px;display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px}
+.chead{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px clamp(20px,11.7px,32px);align-items:start;margin-bottom:clamp(28px,15.6px,44px)}
+.chead svg{width:96px;height:96px}
+.chead h1{font-size:clamp(28px,14px,40px);margin-bottom:10px}
+.chead .meta{font-size:15px;color:var(--sub);margin-top:8px}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,19.5px,64px);align-items:start}
+.goals{background:var(--paper);border-radius:var(--r-l);padding:22px;display:grid;gap:10px}
+.goals h2{font-size:19px}
+.goals ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.85;display:grid;gap:4px}
+.path{list-style:none;margin:0;padding:0}
+.path li{position:relative;padding:0 0 14px 56px}
+.path li::before{content:"";position:absolute;left:19px;top:44px;bottom:0;width:2px;background:var(--line)}
+.path li:last-child::before{display:none}
+.path .n{position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--sage);background:var(--bg);display:grid;place-items:center;font:700 17px/1 var(--mincho);color:var(--deep)}
+.path li.done .n{background:var(--sage);color:var(--paper);border-color:var(--sage)}
+.path a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--paper);border-radius:var(--r-l);padding:16px 20px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.path li.next a{border-color:var(--sage)}
+.path a:hover b{color:var(--deep)}
+.path b{font-weight:700;font-size:17px;line-height:1.6}
+.path .st{font-size:15px;color:var(--sub);white-space:nowrap}
+
+.les{max-width:680px}
+.les .crumb{font-size:15px;color:var(--sub);margin-bottom:6px}
+.les h1{font-size:clamp(27px,14px,36px);margin-bottom:8px}
+.les .meta{font-size:15px;color:var(--sub);margin-bottom:clamp(24px,15.6px,36px);padding-bottom:20px;border-bottom:1px solid var(--line)}
+.les .txt{font-size:18px;line-height:2}
+.vid{margin:0 0 clamp(24px,15.6px,32px)}
+.vid .frame{aspect-ratio:16/9;border-radius:var(--r-l);background:linear-gradient(160deg,var(--leaf),var(--sage));position:relative;display:grid;place-items:center}
+.vid .play{width:72px;height:72px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.vid .play::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--deep);margin-left:6px}
+.vid .vt{position:absolute;right:12px;bottom:10px;background:rgba(37,49,64,.8);color:#fff;font-size:14px;padding:2px 8px;border-radius:4px}
+.vid figcaption{font-size:15px;color:var(--sub);margin-top:8px}
+.les h2.tr{font-size:18px;color:var(--deep);margin-bottom:10px}
+.kyufu{background:var(--paper);border-left:4px solid var(--sage);border-radius:var(--r-s);padding:14px 18px;font-size:15px;line-height:1.85;margin-bottom:12px}
+.kyufu b{font-weight:700}
+.why{background:var(--leaf);border-radius:var(--r-l);padding:18px 20px;margin-bottom:14px}
+.why h2,.road h2{font-size:21px;margin-bottom:10px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why li{font-size:15.5px;line-height:1.75;color:var(--sub)}
+.why li b{display:block;color:var(--ink);font-size:16.5px}
+.road{margin-bottom:14px}
+.road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.road a{display:grid;gap:2px;background:var(--paper);border-radius:var(--r-l);padding:12px 14px;text-decoration:none;color:var(--ink);border-top:3px solid var(--sage);height:100%}
+.road li:last-child a{border-top-color:var(--oak)}
+.road .sn{font:700 14px/1 var(--gothic);color:var(--deep)}
+.road b{font:700 17px/1.5 var(--mincho)}
+.road a span:last-child{font-size:14px;color:var(--sub);line-height:1.5}
+.road .small{margin-top:8px}
+.cat.ft>h2::after{content:"特に力を入れています";display:inline-block;vertical-align:middle;margin-left:8px;font:700 13.5px/1 var(--gothic);color:var(--ink);background:var(--oak-soft);border-radius:999px;padding:5px 10px}
+.les .txt p+p{margin-top:1.4em}
+.les pre{background:light-dark(#253140,#121820);color:#E6EBF0;border-radius:var(--r-s);padding:16px 18px;font:15px/1.7 ui-monospace,Consolas,monospace;margin:1.4em 0;overflow-x:auto}
+.quiz{margin-top:clamp(32px,19.5px,48px);background:var(--leaf);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;gap:14px}
+.quiz h2{font-size:20px}
+.quiz .os{display:grid;gap:8px}
+.quiz button.o{font:16px/1.6 var(--gothic);text-align:start;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 16px;min-height:48px;cursor:pointer}
+.quiz button.o[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.quiz .fb{background:var(--paper);border-radius:var(--r-s);padding:14px 16px;font-size:16px;line-height:1.85}
+.quiz .fb b{font-weight:700;color:var(--deep)}
+.fin{margin-top:clamp(28px,15.6px,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fin .done{color:var(--deep);font-weight:700}
+
+/* ワーク */
+.work{margin-top:clamp(28px,15.6px,40px);display:grid;gap:clamp(24px,11.7px,32px)}
+.step{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,26px);display:grid;gap:12px}
+.step h2{font-size:clamp(19px,8.2px,22px)}
+.step .hint{font-size:15px;color:var(--sub);line-height:1.8}
+.step .rows{display:grid;gap:8px}
+.step .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:start}
+.step .pair .from{font-size:15px;line-height:1.7;padding:12px 0 0;color:var(--sub)}
+.step .pair .from:empty::before{content:"（1で書いたことが、ここに出ます）";font-size:15px}
+.step .chips{display:flex;flex-wrap:wrap;gap:8px}
+.step .chips label{display:flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg);font-size:15px;min-height:44px}
+.step .chips input{accent-color:var(--deep);width:18px;height:18px;margin:0}
+.saved{font-size:15px;color:var(--sub)}
+.sheet{border:2px solid var(--sage);border-radius:var(--r-l);padding:clamp(22px,15.6px,36px);display:grid;gap:22px;background:var(--paper)}
+.sheet h2{font-size:clamp(22px,10.1px,28px)}
+.sheet h3{font-size:17px;color:var(--deep);margin-bottom:6px}
+.sheet ul{margin:0;padding-left:1.2em;display:grid;gap:4px;line-height:1.85}
+.sheet .none{color:var(--sub);font-size:15px}
+.sheet .stamp{font-size:14px;color:var(--sub)}
+.hint-card{background:var(--leaf);border-radius:var(--r-l);padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px}
+.hint-card p{flex:1 1 18em}
+@media print{
+  header.top,footer.foot,.back,.fin,.work .step,.saved,.sample,.les .txt,.les .meta,.les .crumb{display:none!important}
+  .les h1{font-size:20px}
+  .sheet{border:1px solid #888}
+}
+@media all{.step .pair{grid-template-columns:minmax(0,1fr)}.step .pair .from{padding:6px 0 0}}
+
+@media all{.cbody{grid-template-columns:minmax(0,1fr)}.goals{order:-1}}
+@media all{
+  .cs a{grid-template-columns:56px minmax(0,1fr)}
+  .cs svg{width:56px;height:56px}
+  .cs .pg{grid-column:2}
+  .chead{grid-template-columns:64px minmax(0,1fr)}
+  .chead svg{width:64px;height:64px}
+  .resume{grid-template-columns:minmax(0,1fr)}
+  .resume .btn{justify-self:start}
+  .les .txt{font-size:17px;line-height:1.95}
+  .path li{padding-left:50px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const ic={
+    pc:'<rect x="16" y="22" width="56" height="36" rx="3" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><rect x="22" y="28" width="44" height="24" fill="var(--leaf)"/><path d="M10 66h68" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/><path d="M28 36h20M28 44h30" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/>',
+    data:'<path d="M18 68V22M18 68h54" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/><rect x="26" y="46" width="9" height="20" fill="var(--sage)"/><rect x="40" y="36" width="9" height="30" fill="var(--sage)"/><rect x="54" y="28" width="9" height="38" fill="var(--oak)"/><path d="M26 40l14-10 14 6 12-12" fill="none" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    ai:'<rect x="16" y="22" width="44" height="30" rx="8" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><path d="M26 52l-4 10 12-10" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5" stroke-linejoin="round"/><rect x="40" y="38" width="34" height="24" rx="8" fill="var(--leaf)" stroke="var(--sage)" stroke-width="2.5"/><circle cx="30" cy="37" r="2.5" fill="var(--deep)"/><circle cx="38" cy="37" r="2.5" fill="var(--deep)"/><circle cx="46" cy="37" r="2.5" fill="var(--deep)"/>',
+    self:'<rect x="20" y="16" width="44" height="56" rx="3" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><path d="M28 30h28M28 40h28M28 50h16" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="60" r="10" fill="var(--leaf)" stroke="var(--deep)" stroke-width="2.5"/><path d="M69 67l7 7" stroke="var(--deep)" stroke-width="3" stroke-linecap="round"/>',
+    jobs:'<rect x="14" y="24" width="60" height="40" rx="5" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><path d="M38 34v20l17-10z" fill="var(--sage)"/><path d="M24 72h40" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/>',
+    aiw:'<rect x="14" y="26" width="40" height="36" rx="3" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><path d="M22 36h24M22 44h24M22 52h14" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="34" r="12" fill="var(--leaf)" stroke="var(--deep)" stroke-width="2.5"/><path d="M57 34h10M62 29v10" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/>',
+    ds:'<circle cx="26" cy="56" r="4" fill="var(--sage)"/><circle cx="36" cy="48" r="4" fill="var(--sage)"/><circle cx="46" cy="50" r="4" fill="var(--sage)"/><circle cx="56" cy="38" r="4" fill="var(--sage)"/><circle cx="64" cy="30" r="4" fill="var(--sage)"/><path d="M20 62L70 24" stroke="var(--oak)" stroke-width="3" stroke-linecap="round"/><path d="M16 70V18M16 70h58" stroke="var(--deep)" stroke-width="2.5" stroke-linecap="round"/>',
+    care:'<path d="M28 44h30v12a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="var(--paper)" stroke="var(--deep)" stroke-width="2.5"/><path d="M58 48h4a6 6 0 0 1 0 12h-4" fill="none" stroke="var(--deep)" stroke-width="2.5"/><path d="M38 36c-3-4 3-7 0-12M48 36c-3-4 3-7 0-12" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+  const svg=k=>`<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="var(--leaf)"/>${ic[k]}</svg>`;
+
+  const cats=[
+    {t:'いま求められるスキル：AIとデータ',s:'どの業種でも、AIを使いこなす力と、データから判断する力が求められています。働きながら学ぶと、今の仕事の課題やデータで練習できます。',c:['ai','aiw','data','ds'],ft:true},
+    {t:'次の仕事を知る',s:'ミスマッチを減らすために。仕事の1日、向いている人、つらいところを、実際に働く人の話で見られます。',c:['jobs']},
+    {t:'仕事の基本スキル',s:'表計算や文書作成など、どの仕事でも土台になる技術です。',c:['pc']},
+    {t:'次の一歩の準備',s:'仕事を探し始める前に、自分のことを整理しておくためのコースです。',c:['self']},
+    {t:'体と生活を整える',s:'学ぶ元気が出ない日は、まずここから。',c:['care']}
+  ];
+  const courses={
+    jobs:{t:'仕事の中身が分かる動画',d:'事務、Web制作、介護、プログラマー、経理、データアナリスト、AIを使う仕事。求人票では分からない、1日の流れ・向いている人・つらいところを、働いている人に聞きました。',lv:'動画　だれでも',g:['仕事の1日の流れが想像できる','自分に向いていそうか、確かめる手がかりがある','その仕事に就くための学び方が分かる','面接で何を確かめればいいか分かる'],l:[
+      {t:'一般事務の1日',m:8,v:true,b:['朝はメールの確認から始まり、データの入力、書類の作成、電話や来客の対応が続きます。決まった手順をきちんとこなす仕事が中心です。','向いているのは、正確さが苦にならない人、同じ作業を丁寧に続けられる人です。つらいところは、月末や年度末に仕事が集中すること、頼まれごとが重なりやすいこと。','必要なのは、表計算ソフトと文書作成の基本。職業訓練の事務コースや、学ぶの「PCの基本スキル」で準備できます。'],q:{q:'一般事務に向いているのは、どんな人？',o:['正確さが苦にならない人','毎日ちがうことをしたい人','人前で話すのが好きな人'],a:0,ex:'決まった手順を正確にこなすことが、事務の仕事の土台です。'}},
+      {t:'Web制作の仕事',m:9,v:true,b:['お客さんの要望を聞いて、Webサイトのデザインを作り、コードで形にしていきます。パソコンに向かう時間が長く、ひとりで集中する作業が多い仕事です。','向いているのは、細かい調整が苦にならない人、作ったものが形になるのが好きな人。つらいところは、修正の依頼が続くこと、締め切り前に忙しくなることです。','まずはeラーニングで基礎を試して、合いそうなら専門の講座や職業訓練に進む方法があります。'],q:{q:'Web制作の仕事で、よくある大変さは？',o:['修正の依頼と締め切り','体力を使う力仕事','夜勤があること'],a:0,ex:'作ったものに修正が入るのは日常です。それを前向きに受け止められるかが、向き不向きの分かれ目です。'}},
+      {t:'介護の仕事',m:9,v:true,b:['食事や入浴、着替えの手伝いなど、利用者さんの生活を支える仕事です。施設によって、日勤だけのところと、夜勤があるところがあります。','向いているのは、人の役に立っている実感がほしい人、相手のペースに合わせられる人。つらいところは、体力を使うこと、夜勤があると生活のリズムが変わることです。','「介護職員初任者研修」という資格から始めるのが一般的で、職業訓練でも取れます。'],q:{q:'介護の仕事を探すとき、先に確かめたいことは？',o:['夜勤があるかどうか','服装が自由かどうか','パソコンを使うかどうか'],a:0,ex:'夜勤の有無で、生活のリズムが大きく変わります。面接で確かめましょう。'}},
+      {t:'プログラマーの仕事',m:10,v:true,b:['仕様書をもとにプログラムを書き、動かして確かめ、間違いを直します。チームでの打ち合わせと、ひとりで集中する時間の両方があります。','向いているのは、うまくいかない原因を探すのが苦にならない人、新しいことを学び続けられる人。つらいところは、思うように動かない時間が長いことと、学ぶことが多いことです。','学ぶの「統計とプログラミングのはじめの一歩」で、合いそうかを先に試せます。'],q:{q:'プログラマーに向いているのは？',o:['原因を探すのが苦にならない人','間違いが許せない人','毎日同じ作業をしたい人'],a:0,ex:'プログラムは、まず動かないものです。原因を探すことを楽しめると続きます。'}},
+      {t:'経理の仕事',m:8,v:true,b:['お金の出入りを記録し、請求書や支払いを確かめ、月ごと・年ごとに数字をまとめます。会社のお金の流れを支える仕事です。','向いているのは、数字の細かいずれに気づける人、締め切りを守ってこつこつ進められる人。つらいところは、月末と決算の時期に忙しくなることです。','簿記の資格があると有利です。簿記の講座には、教育訓練給付の対象になるものもあります。'],q:{q:'経理の仕事が忙しくなるのは、いつ？',o:['月末と決算の時期','夏休みの時期','毎週月曜日だけ'],a:0,ex:'月ごと、年ごとの締めに向けて、仕事が集中します。'}},
+      {t:'データアナリストの仕事',m:9,v:true,b:['売上や利用者の数字を集めて整理し、グラフや表にして「次に何をするとよいか」を提案します。営業、マーケティング、企画の人と話しながら進める仕事です。','向いているのは、数字の変化に「なぜ？」と思える人、分かりやすく説明するのが好きな人。つらいところは、データが汚れていて整える作業が長いこと、結果がはっきり出ないこともあることです。','表計算とSQL、Pythonの基本があると始めやすい仕事です。今の会社の数字で小さな分析をしてみると、社内でそのまま役立つこともあります。'],q:{q:'データアナリストの仕事で、いちばん時間がかかりやすいのは？',o:['データを整える作業','グラフの色を選ぶこと','会議室の予約'],a:0,ex:'集めたデータは抜けや表記ゆれだらけです。整える作業が仕事の大きな部分を占めます。'}},
+      {t:'AIを使いこなす、事務・企画の仕事',m:8,v:true,b:['いま増えているのは、AIそのものを作る仕事より、AIを使って仕事を速く、正確にする人です。議事録の要約、資料の下書き、問い合わせの整理などを、AIと一緒に進めます。','向いているのは、今のやり方を「もっと楽にできないか」と考えるのが好きな人。つらいところは、AIの間違いを見つけて直す責任が自分にあることです。','特別な資格よりも、「この作業をAIでこう変えた」という実例が評価されます。働きながら試せるので、辞める前に始めるのがいちばんの近道です。'],q:{q:'AIを使う仕事で評価されやすいのは？',o:['AIで仕事をこう変えた、という実例','AIの資格の数','AIを使わないこと'],a:0,ex:'具体的に何がどれだけ楽になったかが、次の職場でも伝わる強みになります。'}},
+      {t:'ミスマッチを減らす、3つの確かめ方',m:7,v:true,b:['ひとつめは、1日の流れを具体的に聞くこと。「入社したら、最初の1か月はどう過ごしますか」と聞くと、仕事の実際が見えてきます。','ふたつめは、つらいところを先に知ること。この学ぶの動画のように、その仕事の大変さを知ってから選ぶと、入ってからの「こんなはずじゃなかった」が減ります。','みっつめは、試してみること。職場見学、短期のアルバイト、講座の体験などで、合うかどうかを確かめてから決める方法もあります。']}
+    ]},
+    pc:{t:'PCの基本スキル',d:'タイピング、ファイルの整理、表計算と文書作成。事務の仕事で最初に求められることを、ひとつずつ。',lv:'はじめての人向け',g:['落ち着いて正確にタイピングできる','ファイルを探しやすく整理できる','表計算ソフトで簡単な集計ができる','読みやすいビジネス文書とメールが書ける'],l:[
+      {t:'タイピングは「正確さ」から',m:8,b:['速く打とうとすると、打ち間違いを直す時間が増えて、かえって遅くなります。最初は、ゆっくりでも正確に打つことを目指しましょう。','指の置き場所（ホームポジション）を覚えると、手元を見る回数が減っていきます。1日5分でも、続けるうちに自然と速くなります。'],q:{q:'タイピングの練習で、最初に大事にしたいことは？',o:['正確に打つこと','とにかく速く打つこと','毎日1時間練習すること'],a:0,ex:'正確さが身につくと、速さはあとからついてきます。'}},
+      {t:'ファイルとフォルダを整理する',m:7,b:['ファイル名に日付と内容を入れておくと、あとから探しやすくなります。たとえば「2026-01-15_見積書_A社」のような形です。','フォルダは、細かく分けすぎないのがコツです。3階層くらいまでにしておくと、迷子になりにくくなります。'],q:{q:'探しやすいファイル名にするには、何を入れるとよい？',o:['自分の名前だけ','日付と内容','番号だけ'],a:1,ex:'日付と内容があれば、並べたときにも見分けやすくなります。'}},
+      {t:'表計算ソフトの基本：セルと数式',m:10,b:['表計算ソフトでは、ひとつひとつのマス目を「セル」と呼びます。A1、B2のように、列の英字と行の数字で場所を表します。','数式は「=」から始めます。たとえば「=SUM(A1:A5)」と入れると、A1からA5までの合計が出ます。'],code:'=SUM(A1:A5)    合計\n=AVERAGE(A1:A5)  平均',q:{q:'「=SUM(A1:A5)」は何を計算する？',o:['A1からA5の平均','A1からA5の合計','A1からA5の個数'],a:1,ex:'SUMは合計、AVERAGEは平均です。'}},
+      {t:'読みやすいビジネス文書',m:8,b:['ビジネス文書は、最初に結論を書くと読む人の負担が減ります。「何のための文書か」が1行目で分かるようにしましょう。','1文は短めに。60字を超えたら、2つに分けられないか考えてみます。'],q:{q:'読みやすいビジネス文書のコツは？',o:['結論を最初に書く','前置きを丁寧に長く書く','1文をできるだけ長くする'],a:0,ex:'結論が先にあると、相手はその後の説明を読みやすくなります。'}},
+      {t:'メールとチャットの基本',m:6,b:['メールの件名は、中身が分かる具体的な言葉にします。「ご相談」より「1月20日の打ち合わせ日程のご相談」のほうが、相手が整理しやすくなります。','チャットは、短く区切って送るのが基本です。返事を急がないときは、そのひとことを添えると親切です。']}
+    ]},
+    data:{t:'データを読む力',d:'平均と中央値、グラフの読み方、そしてPythonで最初の1行を書くところまで。数学が苦手でも大丈夫です。',lv:'ステップ3　基礎',g:['平均と中央値の違いが説明できる','目的に合ったグラフを選べる','プログラミングの考え方が分かる','Pythonで簡単な計算ができる'],l:[
+      {t:'平均と中央値のちがい',m:8,b:['平均は、全部を足して人数で割った値です。一部にとても大きな値があると、平均はそれに引っぱられます。','中央値は、小さい順に並べたときの真ん中の値です。年収のように差が大きいデータでは、中央値のほうが「ふつうの人」に近くなります。'],q:{q:'一部のとても高い値に引っぱられにくいのは？',o:['平均','中央値','合計'],a:1,ex:'中央値は真ん中の値なので、端の大きな値の影響を受けにくいのです。'}},
+      {t:'グラフの選び方',m:7,b:['時間による変化を見たいときは折れ線グラフ、項目どうしを比べたいときは棒グラフが向いています。','円グラフは、全体の中の割合を見せたいときだけに使います。項目が多いと読みにくくなります。'],q:{q:'月ごとの変化を見るのに向いているのは？',o:['折れ線グラフ','円グラフ','表だけ'],a:0,ex:'折れ線は、時間の流れに沿った上がり下がりが一目で分かります。'}},
+      {t:'プログラミングは「手順を書くこと」',m:6,b:['プログラミングは、コンピューターにやってほしいことを、順番に書いていく作業です。料理のレシピに少し似ています。','最初から全部を理解しなくて大丈夫です。動かしながら、少しずつ分かっていくものです。']},
+      {t:'Pythonで最初の1行',m:10,b:['Pythonは、読みやすさを大事にしたプログラミング言語です。データの集計やAIの分野でもよく使われています。','下の1行を実行すると、画面に「こんにちは」と表示されます。これが最初の一歩です。'],code:'print("こんにちは")\nprint(3 + 4)   # 7と表示されます',q:{q:'print("こんにちは") を実行すると、どうなる？',o:['画面に「こんにちは」と表示される','ファイルが保存される','何も起きない'],a:0,ex:'printは、カッコの中身を画面に表示する命令です。'}},
+      {t:'表のデータを集計してみる',m:10,b:['Pythonでは、表のデータを読み込んで、合計や平均を一度に計算できます。表計算ソフトで手作業していたことが、数行で済むようになります。','このレッスンでは、売上の表から月ごとの合計を出す例を見ていきます。'],code:'sales = [120, 98, 143]\nprint(sum(sales))        # 合計\nprint(sum(sales) / 3)    # 平均'}
+    ]},
+    ai:{t:'AIの使い方：はじめの一歩',d:'文章の下書き、調べもの、考えの整理。生成AIと上手につきあうための、基本と注意点を学びます。',lv:'ステップ1　はじめての人向け',g:['生成AIでできることと苦手なことが分かる','伝わる頼み方ができる','AIの答えを確かめる習慣がつく','個人情報を守りながら使える'],l:[
+      {t:'生成AIで何ができるか',m:6,b:['生成AIは、文章の下書き、要約、アイデア出し、言いかえなどが得意です。話しかけるように頼むだけで使えます。','一方で、もっともらしい間違いを言うことがあります。便利な相棒として、最後は自分で確かめる前提で使いましょう。']},
+      {t:'伝わる頼み方のコツ',m:8,b:['頼むときは、目的、相手、条件を具体的に書くと、答えがぐっと良くなります。','たとえば「メールを書いて」より、「取引先に、打ち合わせの日程変更をお願いする丁寧なメールを、200字くらいで」と頼むほうが伝わります。'],q:{q:'良い答えを引き出しやすい頼み方は？',o:['一言だけで頼む','目的や条件を具体的に書く','英語でしか頼めない'],a:1,ex:'目的、相手、長さなどの条件を添えると、ねらいに近い答えが返ってきます。'}},
+      {t:'AIの答えを確かめる習慣',m:7,b:['数字、日付、制度の内容などの事実は、AIが間違えやすいところです。大事なことは、公的機関のページなど元の情報で確かめましょう。','「出典を教えて」と頼むのも一つの方法ですが、出典そのものが間違っていることもあります。'],q:{q:'AIの答えで、特に確かめたいのは？',o:['数字や制度などの事実','文章の長さ','句読点の位置'],a:0,ex:'事実に関わる部分は、元の情報で確かめる習慣をつけましょう。'}},
+      {t:'個人情報を入れないために',m:5,b:['名前、住所、電話番号、会社の内部情報などは、AIに入力しないのが基本です。','どうしても具体例が必要なときは、「Aさん」「B社」のように置きかえて使いましょう。']},
+      {t:'仕事探しでAIを使う',m:9,b:['職務経歴の下書きや、自己PRの言いかえに、AIは役立ちます。自分で書いたメモを渡して、整えてもらうのがおすすめです。','ただし、できないことを盛ってしまわないように。最後は自分の言葉で話せる内容になっているか、読み直しましょう。'],q:{q:'職務経歴書づくりでAIを使うとき、気をつけたいのは？',o:['できないことも書き足してもらう','自分の言葉で話せる内容か読み直す','AIの文章をそのまま使う'],a:1,ex:'面接で話すのは自分です。自分の言葉で説明できる内容にしておきましょう。'}}
+    ]},
+    aiw:{t:'今の仕事で、AIを使ってみる',d:'会議のメモ、メール、資料、表の整理。今の仕事の作業を1つ選んで、AIで楽にしてみます。会社のルールを守りながら。',lv:'ステップ2　働きながら',g:['どの作業をAIに任せられるか見分けられる','議事録や資料の下書きをAIで速くできる','会社のルールと情報の守り方が分かる','「AIでこう変えた」を実例として説明できる'],l:[
+      {t:'まず、会社のルールを確かめる',m:5,b:['AIを仕事で使う前に、会社でどのAIなら使ってよいか、何を入力してはいけないかを確かめます。ルールがない会社も多いので、上司に一言相談しておくと安心です。','お客さんの名前や社外秘の数字は、入力しないのが基本です。置きかえた例で練習しましょう。'],q:{q:'仕事でAIを使う前に、まずやることは？',o:['会社のルールを確かめる','社内の資料を全部入れてみる','黙ってこっそり使う'],a:0,ex:'ルールを確かめておけば、安心して試せます。上司に相談すると、使い方を広げるきっかけにもなります。'}},
+      {t:'AIに任せられる作業を見つける',m:8,b:['1週間の仕事を書き出して、「毎回同じ形」「下書きでいい」「まとめるだけ」の作業に印をつけます。そこがAIに任せやすいところです。','逆に、判断や責任が伴うところ、相手との関係づくりは、人がやるところとして残します。'],q:{q:'AIに任せやすい作業は？',o:['毎回同じ形の下書き','最終的な判断','お客さんへのお詫びの電話'],a:0,ex:'形の決まった下書きやまとめは、AIが得意な作業です。最終の判断は人が持ちます。'}},
+      {t:'会議のメモを、要約と次の行動にする',m:8,b:['会議のメモを渡して、「決まったこと」「次に誰が何をするか」「決まっていないこと」に分けてもらいます。','要約を共有する前に、名前や数字が合っているか、元のメモと見比べるのを忘れずに。'],code:'次の会議メモを、\n1. 決まったこと\n2. 次に誰が何をするか（期限つき）\n3. まだ決まっていないこと\nに分けて、箇条書きでまとめてください。',q:{q:'AIの要約を共有する前にやることは？',o:['名前や数字を元のメモと見比べる','そのまま全員に送る','要約を長くしてもらう'],a:0,ex:'AIは、もっともらしく数字や名前を間違えることがあります。'}},
+      {t:'表のデータを、AIと一緒に整える',m:9,b:['表記ゆれ（「株式会社」と「(株)」など）をそろえる、空いているところを見つける、関数の書き方を聞く。表計算の困りごとは、AIに相談すると早く片づきます。','「この表で、月ごとの合計を出す式を教えて」のように、やりたいことを言葉で伝えるのがコツです。'],q:{q:'表計算でAIに頼むときのコツは？',o:['やりたいことを言葉で具体的に伝える','「なんとかして」とだけ伝える','表を見せずに頼む'],a:0,ex:'何をしたいかがはっきりすると、使える式や手順が返ってきます。'}},
+      {t:'変えたことを、記録しておく',m:6,b:['「週2時間かかっていた報告書の下書きが、30分になった」のように、何をどれだけ変えたかを記録しておきます。','この記録は、社内で新しい仕事を任されるきっかけにも、転職するときの職務経歴にもなります。辞めるかどうかを決める前に、自分の仕事の幅が見えてきます。']}
+    ]},
+    ds:{t:'データサイエンス入門',d:'Pythonで表を読み込み、グラフにして、予測の考え方まで。最後に、自分で小さな分析をして見せられる形にします。',lv:'ステップ4　少しずつ',g:['Pythonで表のデータを集計・グラフにできる','相関と因果のちがいを説明できる','予測と機械学習の考え方が分かる','小さな分析を、見せられる形にまとめられる'],l:[
+      {t:'表のデータを読み込む（pandas）',m:10,b:['pandasは、Pythonで表のデータを扱うための道具です。表計算ソフトのファイルやCSVを読み込んで、並べ替えや集計ができます。','最初は「読み込んで、最初の5行を見る」だけで十分です。'],code:'import pandas as pd\ndf = pd.read_csv("sales.csv")\nprint(df.head())   # 最初の5行',q:{q:'df.head() は何をする？',o:['最初の数行を表示する','表を削除する','グラフを描く'],a:0,ex:'まず中身を見て、どんなデータかを確かめるのが分析の第一歩です。'}},
+      {t:'集計して、グラフで見せる',m:10,b:['月ごと、商品ごとなど、まとまりごとに集計するのがgroupbyです。集計した結果は、そのままグラフにできます。','グラフは「何を伝えたいか」から選びます。変化なら折れ線、比べるなら棒グラフです。'],code:'m = df.groupby("month")["amount"].sum()\nm.plot(kind="line")   # 月ごとの売上の変化'},
+      {t:'相関と因果は、ちがう',m:8,b:['アイスが売れる日に、水の事故も増えます。でも、アイスが事故の原因ではありません。どちらも「暑い日」に増えているだけです。','データで2つが一緒に動いていても、原因とは限りません。この見分けが、データを仕事に使うときにいちばん大事な考え方です。'],q:{q:'2つの数字が一緒に増えているとき、言えることは？',o:['関係がありそう、までは言える','片方がもう片方の原因だと言える','何も言えない'],a:0,ex:'原因かどうかは、ほかの理由（暑さなど）がないかを確かめてから考えます。'}},
+      {t:'予測の考え方と、機械学習',m:9,b:['過去のデータから「この条件なら、だいたいこのくらい」と予測するのが回帰の考え方です。機械学習は、この予測のルールをデータからコンピューターに見つけさせる方法です。','大事なのは、作った予測がどれくらい当たるかを、使っていないデータで確かめることです。']},
+      {t:'小さな分析を、見せられる形にする',m:12,b:['公開されているデータや、自分の家計簿など、身近なデータで1つ分析をしてみます。「問い → 集計 → グラフ → 分かったこと」の4つを1枚にまとめます。','この1枚は、社内での提案にも、転職するときの「やったこと」にもなります。会社の数字を使うときは、社外に出さないように気をつけましょう。']}
+    ]},
+    self:{t:'自己分析と仕事選び',d:'辞めた理由を、次の職場を選ぶ手がかりに変えるコースです。急いで答えを出す必要はありません。',lv:'じっくり',g:['自分が疲れにくい働き方が分かる','辞めた理由を、次の条件に言いかえられる','働き方の選択肢を知る','ブランクを落ち着いて説明できる'],l:[
+      {t:'「できること」より「疲れなかったこと」から',m:8,b:['自己分析というと、強みや得意なことを探しがちです。でも今は、「どんなときに疲れなかったか」から考えるほうが近道かもしれません。','これまでの仕事で、時間を忘れて取り組めたこと、苦にならなかったことを、小さなことでいいので書き出してみましょう。']},
+      {t:'辞めた理由を、次の条件に言いかえる',m:10,b:['「上司が怖かった」は、「相談しやすい雰囲気の職場で働きたい」と言いかえられます。','つらかったことの裏には、次に大事にしたい条件が隠れています。書き出した理由を、ひとつずつ言いかえてみましょう。'],q:{q:'「残業が多すぎた」を次の条件に言いかえると？',o:['働かなくていい職場','月の残業時間が少なめの職場','給料が高い職場'],a:1,ex:'つらかったことを裏返すと、次に確かめたい条件が見えてきます。'}},
+      {t:'ワーク：次の職場で確かめたいことシート',m:15,work:true,b:['ここまでのレッスンを、実際に書いて形にするワークです。書いた内容は、最後に1枚のシートにまとまります。','全部を埋めなくて大丈夫です。書けるところだけ、思いついたときに。書いた内容はこの端末の中にだけ残るので、途中でやめても続きから書けます。']},
+      {t:'働き方の選択肢を知る',m:7,b:['正社員だけが働き方ではありません。契約社員、派遣、短時間勤務、在宅勤務など、体調や生活に合わせて選べる形があります。','まずは週に数日の仕事から始めて、少しずつ慣らしていく人もいます。']},
+      {t:'ブランクの伝え方',m:8,b:['ブランクは、正直に、短く伝えるのが基本です。「体調を整えるために休んでいました。今は回復し、働ける状態です」のように、今の状態を添えます。','休んでいた間に学んだことがあれば、ひとこと加えると前向きに伝わります。'],q:{q:'面接でブランクを伝えるときに大事なのは？',o:['理由を細かく全部話す','正直に短く、今の状態を添える','なかったことにする'],a:1,ex:'長く説明するより、今は働ける状態であることが伝わるほうが大切です。'}},
+      {t:'面接で、職場の雰囲気を確かめる',m:7,b:['面接は、自分が選ばれる場であると同時に、職場を確かめる場でもあります。','「入社した方は、最初の1か月どんなふうに過ごしていますか」のように聞くと、教え方や雰囲気が見えてきます。']}
+    ]},
+    care:{t:'体と生活を整える',d:'眠る、起きる、食べる。学ぶ前の土台を、少しずつ整えるためのコースです。',lv:'いつでも',g:['自分を責めずに生活リズムを戻せる','眠れない夜のやり過ごし方が分かる','自分を責める声に気づける'],l:[
+      {t:'朝、カーテンを開けるだけ',m:5,b:['起きる時間を決めようとすると、守れなかった日に自分を責めてしまいがちです。まずは、目が覚めたらカーテンを開ける。それだけで十分です。','光を浴びると、体は少しずつ朝を思い出していきます。']},
+      {t:'眠れない夜の過ごし方',m:8,b:['眠れない夜に「早く寝なきゃ」と思うほど、目は冴えていきます。一度布団から出て、明かりを落とした部屋で温かい飲みものを飲むのも一つの方法です。','眠れない日が長く続くときは、医療機関に相談してみてください。']},
+      {t:'1日1回、温かいものを',m:6,b:['作る元気がない日は、買ってきたものを温めるだけでかまいません。','1日に1回、温かいものをお腹に入れる。それを目安にすると、食事のことで自分を責めずに済みます。']},
+      {t:'自分を責める声に気づく',m:8,b:['頭の中で「自分はだめだ」という声が聞こえたら、まずはそれに気づくだけで十分です。','打ち消そうとしなくてかまいません。「今、責める声がしているな」と、少し離れて眺めてみましょう。']}
+    ]}
+  };
+
+  const K='madobe-learn';
+  let st={done:[],last:''};
+  try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+  const app=document.getElementById('app');
+  const ids=k=>courses[k].l.map((_,i)=>`${k}-${i+1}`);
+  const doneIn=k=>ids(k).filter(x=>st.done.includes(x)).length;
+  const sumMin=k=>courses[k].l.reduce((a,l)=>a+l.m,0);
+  const nextOf=k=>ids(k).find(x=>!st.done.includes(x));
+
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* トップの「おかえりなさい」に渡す、学ぶの続き */
+  function pickNext(){
+    const last=st.last&&!st.done.includes(st.last)&&/^\w+-\d+$/.test(st.last)&&courses[st.last.split('-')[0]]?.l[st.last.split('-')[1]-1]?st.last:null;
+    let pick=last;
+    if(!pick){for(const k of Object.keys(courses)){if(doneIn(k)>0&&nextOf(k)){pick=nextOf(k);break}}}
+    return {last,pick:pick||'ai-1'};
+  }
+  function setHome(){
+    const {last,pick}=pickNext(),[pk,pi]=pick.split('-'),pl=courses[pk].l[pi-1];
+    try{const h=JSON.parse(localStorage.getItem('madobe-home')||'{}');h.learn={t:pl.t,c:courses[pk].t,m:pl.m,href:`learn.html#l-${pick}`,started:!!(last||st.done.length),total:st.done.length};localStorage.setItem('madobe-home',JSON.stringify(h))}catch(e){}
+  }
+  let navi={};try{navi=JSON.parse(localStorage.getItem('madobe-navi')||'{}')}catch(e){}
+
+  function home(){
+    const {last,pick}=pickNext();
+    const [pk,pi]=pick.split('-');
+    const pl=courses[pk].l[pi-1];
+    const total=st.done.length;
+    const careHint=navi.prof&&navi.prof.health==='yes'&&doneIn('care')<courses.care.l.length;
+    app.innerHTML=`
+      <section class="phead"><div class="wrap"><div>
+        <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(70 44)"><rect x="6" width="52" height="34" rx="3" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 10v14l11-7z" fill="var(--sage)"/><path d="M0 36h64l-4 6H4z" fill="var(--line)"/></g><g transform="translate(140 60)"><rect x="0" y="8" width="18" height="18" rx="4" fill="var(--oak-soft)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12h3a4 4 0 0 1 0 8h-3" fill="none" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 4q2-2 0-4M11 4q2-2 0-4" fill="none" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/></g><g transform="translate(34 50) scale(1.1)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>学ぶ</h1><div class="concl"><p class="ak">結論</p><ul><li>学ぶなら、<b>辞める前に、働きながら</b>がいちばん有利です。給料があり、今の仕事ですぐ試せます。</li><li>力を入れているのは<b>AIの使い方とデータサイエンス</b>。1本5〜10分です。</li><li>辞める前1年以内に教育訓練給付の対象講座などを受けると、自分の都合で辞めても給付制限がなくなります。</li></ul></div>
+        <p>辞める前に、働きながら学ぶためのeラーニングです。1本5〜10分。特に、AIの使い方とデータの読み方に力を入れています。学ぶと、今の仕事でできることが増え、自分に合う仕事も見えてきます。登録しなくても使えます。</p>
+      </div></div></section>
+      <div class="wrap">
+        ${careHint?`<div class="hint-card"><p>体調を崩して辞めた方は、学ぶ元気が戻るまで「体と生活を整える」から始めるのがおすすめです。1回5分ほどです。</p><a class="btn ghost" href="#c-care">体と生活を整えるを見る</a></div>`:''}
+        <div class="resume">
+          <div><p class="lbl">${last?'続きから':total?'次のレッスン':'はじめての方に'}</p><h2></h2><p class="meta"></p></div>
+          <a class="btn" href="#l-${pk}-${pi}">${last?'続きを読む':'始める'}</a>
+        </div>
+        <section class="why" aria-labelledby="why-h"><h2 id="why-h">なぜ、辞める前に学ぶのか</h2>
+          <ul><li><b>給料をもらいながら学べる</b>貯金を減らさずに、次の準備ができます。</li><li><b>今の仕事で、すぐ試せる</b>本物の課題とデータで練習でき、身につくのが早くなります。</li><li><b>仕事の幅と見え方が変わる</b>任される仕事が変わることも。辞めなくてよくなる人もいます。</li><li><b>自分に合う仕事が見える</b>学んでみて楽しいかどうかが、次の道を選ぶ手がかりになります。</li></ul></section>
+        <section class="road" aria-labelledby="road-h"><h2 id="road-h">AIとデータを学ぶ順番</h2>
+          <ol><li><a href="#c-ai"><span class="sn">1</span><b>AIを使ってみる</b><span>頼み方と、確かめ方</span></a></li><li><a href="#c-aiw"><span class="sn">2</span><b>今の仕事で試す</b><span>作業を1つ、AIで楽に</span></a></li><li><a href="#c-data"><span class="sn">3</span><b>データを読む</b><span>平均、グラフ、Python</span></a></li><li><a href="#c-ds"><span class="sn">4</span><b>分析して見せる</b><span>pandas、予測、1枚の分析</span></a></li></ol>
+          <p class="small">ステップ2までなら、1日15分で2週間ほどです。</p></section>
+        <div class="kyufu"><p><b>学費の一部が戻ることも</b>　雇用保険に1年以上入っている人は、国が指定した講座を修了すると「教育訓練給付」が使えることがあります。在職中でも対象で、データサイエンスやAIの講座にも対象のものがあります。戻る割合と上限は講座の種類で違い、このサイトではまだ確かめていません（要確認）。本番では、対象の講座に印をつけます。</p></div>
+        <p class="tally">${total?`これまでに終えたレッスン：${total}`:'終えたレッスンには、印がつきます。連続記録やノルマはありません。'}</p>
+        ${cats.map(c=>`<section class="cat${c.ft?' ft':''}"><h2>${c.t}</h2><p>${c.s}</p><ul class="cs">${c.c.map(k=>{const co=courses[k],n=doneIn(k),m=co.l.length;return `<li><a href="#c-${k}">${svg(k)}<div><h3>${co.t}</h3><p class="d">${co.d}</p><p class="meta">${co.l.some(x=>x.v)?`動画${m}本`:`${m}レッスン`}　合計${sumMin(k)}分　${co.lv}</p></div><div class="pg"><div class="tr"><div class="fill" style="width:${n/m*100}%"></div></div><span>${n?`${m}のうち${n}終了`:'まだ始めていません'}</span></div></a></li>`}).join('')}</ul></section>`).join('')}
+        <p class="sample" style="margin-top:32px">講座の内容は見本用の仮のものです。</p>
+      </div>`;
+    app.querySelector('.resume h2').textContent=pl.t;
+    app.querySelector('.resume .meta').textContent=`${courses[pk].t}　${pl.m}分`;
+  }
+
+  function course(k){
+    const co=courses[k];if(!co)return home();
+    const nx=nextOf(k);
+    app.innerHTML=`<div class="wrap" style="padding-top:clamp(16px,11.7px,32px)">
+      <a class="back" href="#">学ぶの一覧へ戻る</a>
+      <div class="chead">${svg(k)}<div><h1>${co.t}</h1><p>${co.d}</p><p class="meta">${co.l.length}レッスン　合計${sumMin(k)}分　${co.lv}</p></div></div>
+      <div class="cbody">
+        <ol class="path">${co.l.map((l,i)=>{const id=`${k}-${i+1}`,d=st.done.includes(id);return `<li class="${d?'done':''} ${id===nx?'next':''}"><span class="n" aria-hidden="true">${i+1}</span><a href="#l-${id}"><b>${l.t}</b><span class="st">${d?'終えました':id===nx?`次はここ　${l.m}分`:`${l.m}分`}</span></a></li>`}).join('')}</ol>
+        <aside class="goals"><h2>このコースで身につくこと</h2><ul>${co.g.map(x=>`<li>${x}</li>`).join('')}</ul>${nx?`<a class="btn" href="#l-${nx}">${doneIn(k)?'続きから':'最初のレッスンを始める'}</a>`:'<p class="small">すべてのレッスンを終えました。おつかれさまでした。</p>'}</aside>
+      </div></div>`;
+  }
+
+  function lesson(k,i){
+    const co=courses[k],l=co&&co.l[i-1];if(!l)return home();
+    const id=`${k}-${i}`;st.last=id;save();
+    const d=st.done.includes(id),nx=co.l[i]?`${k}-${i+1}`:null;
+    app.innerHTML=`<div class="wrap" style="padding-top:clamp(16px,11.7px,32px)"><article class="les">
+      <a class="back" href="#c-${k}">${co.t}に戻る</a>
+      <p class="crumb">レッスン ${i}／${co.l.length}</p>
+      <h1>${l.t}</h1>
+      <p class="meta">${l.v?`動画 ${l.m}分`:`${l.m}分で読めます`}</p>
+      ${l.v?`<figure class="vid"><div class="frame" role="img" aria-label="動画の見本。本番では、この仕事をしている人へのインタビュー動画が入ります。"><span class="play" aria-hidden="true"></span><span class="vt">${l.m}:00</span></div><figcaption>見本のため、動画は本番で撮影します。下に、動画の内容を文字でのせています。</figcaption></figure><h2 class="tr">動画の内容（文字で読む）</h2>`:''}
+      <div class="txt">${l.b.map(p=>`<p>${p}</p>`).join('')}${l.code?`<pre><code></code></pre>`:''}</div>
+      ${l.work?'<div class="work" id="work"></div>':''}
+      ${l.q?`<section class="quiz" aria-labelledby="qz"><h2 id="qz">確かめてみよう</h2><p>${l.q.q}</p><div class="os" role="group" aria-label="答えを選ぶ">${l.q.o.map((o,j)=>`<button type="button" class="o" aria-pressed="false" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite" hidden></div></section>`:''}
+      <div class="fin" id="fin"></div>
+      <p class="sample" style="margin-top:24px">レッスンの本文は見本用の仮のものです。</p>
+    </article></div>`;
+    if(l.code)app.querySelector('pre code').textContent=l.code;
+    if(l.work)drawWork(document.getElementById('work'));
+    const fin=document.getElementById('fin');
+    const drawFin=()=>{
+      const dn=st.done.includes(id);
+      fin.innerHTML=dn?`<span class="done">このレッスンを終えました</span>${nx?`<a class="btn" href="#l-${nx}">次のレッスンへ</a>`:''}<a class="btn ghost" href="#c-${k}">コースに戻る</a>`:`<button type="button" class="btn" id="fin-b">レッスンを終える</button><a class="btn ghost" href="#c-${k}">あとで読む</a>`;
+    };
+    drawFin();
+    fin.addEventListener('click',e=>{if(e.target.id==='fin-b'){st.done=[...new Set([...st.done,id])];save();setHome();drawFin();fin.querySelector('a,button').focus?.()}});
+    if(l.q){
+      const os=app.querySelector('.os'),fb=document.getElementById('fb');
+      os.addEventListener('click',e=>{
+        const b=e.target.closest('.o');if(!b)return;
+        os.querySelectorAll('.o').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+        const ok=+b.dataset.j===l.q.a;
+        fb.hidden=false;fb.innerHTML=`<b>${ok?'その通りです。':'おしいです。もう一度考えてみてもいいですし、このまま進んでも大丈夫です。'}</b> ${ok?l.q.ex:''}`;
+      });
+    }
+  }
+
+  /* ---------- ワーク：次の職場で確かめたいことシート ---------- */
+  const WK='madobe-work';
+  const styles=[
+    ['zan','残業が少なめ','月の残業は、平均するとどのくらいですか'],
+    ['soudan','相談しやすい雰囲気','入社した方は、最初の1か月をどんなふうに過ごしていますか'],
+    ['zaitaku','在宅勤務ができる','在宅勤務は、週に何日くらいできますか'],
+    ['jitan','短い時間から始められる','最初は短い時間から始めることはできますか'],
+    ['shuchu','一人で集中できる時間がある','一人で作業する時間と、打ち合わせの時間の割合はどのくらいですか'],
+    ['yasumi','休みを取りやすい','有給休暇は、みなさんどのくらい取っていますか'],
+    ['hyoka','評価の基準がはっきりしている','評価は、どのような基準で決まりますか']
+  ];
+  function drawWork(box){
+    let w={hard:['','',''],good:['','',''],want:['','',''],style:[],at:''};
+    try{w=Object.assign(w,JSON.parse(localStorage.getItem(WK)||'{}'))}catch(e){}
+    const field=(k,i,ph,lbl)=>`<input type="text" data-k="${k}" data-i="${i}" value="${esc(w[k][i]||'')}" placeholder="${ph}" aria-label="${lbl}">`;
+    box.innerHTML=`
+      <section class="step" aria-labelledby="s1"><h2 id="s1">1．前の職場で、しんどかったこと</h2>
+        <p class="hint">小さなことで大丈夫です。人のことより、「どんな状況がつらかったか」を書くと、次の手がかりになります。</p>
+        <div class="rows">${[0,1,2].map(i=>field('hard',i,['例：上司に相談しづらかった','例：毎日の残業','例：急な予定変更が多かった'][i],`しんどかったこと${i+1}`)).join('')}</div></section>
+      <section class="step" aria-labelledby="s2"><h2 id="s2">2．次は、こうだといい</h2>
+        <p class="hint">1で書いたことを裏返して、次の職場で大事にしたい条件にします。</p>
+        <div class="rows">${[0,1,2].map(i=>`<div class="pair"><p class="from" data-from="${i}">${esc(w.hard[i]||'')}</p>${field('want',i,['例：困ったときに相談しやすい','例：月の残業が少なめ','例：予定が前もって分かる'][i],`次は、こうだといい${i+1}`)}</div>`).join('')}</div></section>
+      <section class="step" aria-labelledby="s3"><h2 id="s3">3．それでも、よかったこと</h2>
+        <p class="hint">時間を忘れて取り組めたこと、苦にならなかったこと、人に感謝されたこと。</p>
+        <div class="rows">${[0,1,2].map(i=>field('good',i,['例：資料をきれいに整えること','例：お客さんの話をじっくり聞くこと','例：数字のまちがいに気づくこと'][i],`よかったこと${i+1}`)).join('')}</div></section>
+      <section class="step" aria-labelledby="s4"><h2 id="s4">4．働き方の希望</h2>
+        <p class="hint">当てはまるものを、いくつでも。選んだものから、面接で聞けることを用意します。</p>
+        <div class="chips" role="group" aria-labelledby="s4">${styles.map(([v,t])=>`<label><input type="checkbox" value="${v}" ${w.style.includes(v)?'checked':''}>${t}</label>`).join('')}</div></section>
+      <p class="saved" id="saved" aria-live="polite">書いた内容は、この端末の中にだけ自動で残ります。</p>
+      <section class="sheet" id="sheet" aria-labelledby="sh"></section>`;
+    const sheet=box.querySelector('#sheet');
+    const li=a=>a.filter(x=>x&&x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('');
+    function drawSheet(){
+      const want=li(w.want),good=li(w.good),st2=styles.filter(s=>w.style.includes(s[0]));
+      const d=w.at?new Date(w.at):new Date();
+      sheet.innerHTML=`<h2 id="sh">次の職場で確かめたいこと</h2>
+        <div><h3>大事にしたいこと</h3>${want?`<ul>${want}</ul>`:'<p class="none">2で書くと、ここに出ます。</p>'}</div>
+        <div><h3>力を出しやすいこと</h3>${good?`<ul>${good}</ul>`:'<p class="none">3で書くと、ここに出ます。</p>'}</div>
+        <div><h3>働き方の希望</h3>${st2.length?`<ul>${st2.map(s=>`<li>${s[1]}</li>`).join('')}</ul>`:'<p class="none">4で選ぶと、ここに出ます。</p>'}</div>
+        <div><h3>面接で聞いてみたいこと</h3>${st2.length?`<ul>${st2.map(s=>`<li>「${s[2]}」</li>`).join('')}</ul>`:'<p class="none">4で選んだ希望から、質問の例を用意します。</p>'}</div>
+        <p class="stamp">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　辞める前に見るサイト「自己分析と仕事選び」</p>
+        <div class="fin" style="margin-top:0"><button type="button" class="btn" id="print">印刷・PDFで保存する</button><button type="button" class="btn ghost" id="clear">書いた内容を消す</button></div>`;
+    }
+    const saveW=()=>{w.at=new Date().toISOString();try{localStorage.setItem(WK,JSON.stringify(w))}catch(e){}};
+    box.addEventListener('input',e=>{
+      const t=e.target;
+      if(t.dataset.k){w[t.dataset.k][+t.dataset.i]=t.value;if(t.dataset.k==='hard')box.querySelector(`[data-from="${t.dataset.i}"]`).textContent=t.value}
+      else if(t.type==='checkbox'){w.style=[...box.querySelectorAll('.chips input:checked')].map(x=>x.value)}
+      saveW();drawSheet();
+    });
+    box.addEventListener('click',e=>{
+      if(e.target.id==='print')window.print();
+      if(e.target.id==='clear'){e.target.outerHTML='<span class="small">本当に消しますか？</span><button type="button" class="btn ghost" id="clear2">消す</button><button type="button" class="link" id="keep">やめる</button>';box.querySelector('#keep').focus()}
+      if(e.target.id==='keep')drawSheet();
+      if(e.target.id==='clear2'){try{localStorage.removeItem(WK)}catch(x){}drawWork(box);box.querySelector('input').focus()}
+    });
+    drawSheet();
+  }
+
+  function route(){
+    const h=location.hash.slice(1);
+    let m;
+    if((m=/^c-(\w+)$/.exec(h)))course(m[1]);
+    else if((m=/^l-(\w+)-(\d+)$/.exec(h)))lesson(m[1],+m[2]);
+    else home();
+    setHome();
+    if(h)window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+}
+</script>
+</body>
+</html>

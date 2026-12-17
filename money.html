@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>退職後のお金の目安計算（失業保険・健康保険・国民年金・住民税） 辞める前に見るサイト</title>
+<meta name="description" content="年齢と年収を入れるだけで、会社を辞めたあとの失業保険の金額と日数、任意継続と国民健康保険のどちらが安いか、国民年金、住民税の目安が分かります。登録不要、入力内容はどこにも送られません。">
+<meta name="claude:search" content="会社を辞めたあとのお金の目安を計算するページの試作デザイン。年齢、年収、ボーナス、雇用保険の加入期間、辞めた理由を入れると、失業保険の日額と日数と合計、任意継続と国民健康保険の月額比較、国民年金、住民税の目安と、1か月の入ってくるお金と出ていくお金の棒の比較が出る。各結果に計算のしかたを開いて読め、数値の基準年度、監修、最終確認日、出典をまとめた欄と、よくある疑問がある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.basis{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:15px;color:var(--sub)}
+.basis a{color:var(--deep)}
+
+.money{background:var(--paper)}
+.money .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,19.5px,72px);align-items:start}
+.calc{display:grid;gap:18px;position:sticky;top:24px}
+.calc .f{display:grid;gap:6px}
+.calc .hint{font-size:14px;color:var(--sub);line-height:1.6}
+.calc .unit{display:flex;align-items:center;gap:8px}
+.calc .unit span{flex:none;font-size:15px}
+.calc fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.calc legend{font-size:15px;margin-bottom:6px;padding:0}
+.calc .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);cursor:pointer;background:var(--bg);font-size:15px;line-height:1.6;min-height:48px}
+.calc .opt input{accent-color:var(--deep);width:20px;height:20px;margin:2px 0 0;flex:none}
+.calc .opt small{display:block;color:var(--sub);font-size:14px}
+.calc .safe{font-size:14px;color:var(--sub);line-height:1.7}
+.res{display:grid;gap:clamp(28px,15.6px,40px)}
+.empty-res{border:1px dashed var(--line);border-radius:var(--r-l);padding:32px;color:var(--sub)}
+.flow{display:grid;gap:14px}
+.flow h2{font-size:22px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;align-items:center;font-size:15px}
+.bar .tr{height:28px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;transition:width .6s}
+.bar .fill.in{background:var(--sage)}
+.bar .fill.out{background:light-dark(#C9B79A,#8C7C62)}
+.bar .v{grid-column:2;font:700 20px/1.4 var(--mincho)}
+.rs{border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.r h3{font-size:19px}
+.r .big{font:700 clamp(22px,10.1px,28px)/1.3 var(--mincho);text-align:end;white-space:nowrap}
+.r .big small{font:14px var(--gothic);color:var(--sub);margin-left:4px}
+.r .ex{grid-column:1/-1;font-size:15px;line-height:1.85;color:var(--sub)}
+.r .chk{font-size:14.5px;line-height:1.6}
+/* 確認の状況：スマホでは1行を1枚のカードに */
+.ckt{width:100%;border-collapse:separate;border-spacing:0}
+.ckt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ckt tbody{display:grid;gap:10px}
+.ckt tr{display:grid;gap:6px;background:var(--paper);border-radius:var(--r-s);padding:14px 16px}
+.ckt td{display:block;padding:0;border:0;font-size:15px;line-height:1.7}
+.ckt td:first-child{font-weight:700}
+.ckt td:nth-child(2)::before{content:"使っている値：";color:var(--sub)}
+.ckt td:last-child{font-size:14.5px}.chk td{vertical-align:top}.chk small{color:var(--sub)}.chk .ok{color:var(--deep);font-weight:700}.chk .ng{color:light-dark(#8A3B2E,#F0B4A8);font-weight:700}.chk .def{color:var(--ink);font-weight:700}
+.ex b{color:var(--ink);font-weight:700}
+.r table{grid-column:1/-1;font-size:15px}
+.r td.n{text-align:end;white-space:nowrap}
+.r tr.best td{color:var(--deep);font-weight:700}
+.how{grid-column:1/-1}
+.how summary{cursor:pointer;color:var(--deep);font-size:15px;min-height:44px;display:flex;align-items:center;width:fit-content}
+.how div{font-size:15px;line-height:1.85;background:var(--bg);border-radius:var(--r-s);padding:14px 16px;display:grid;gap:6px}
+.next{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.next p{flex:1 1 16em}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,19.5px,72px);align-items:start}
+.about h2{font-size:clamp(24px,10.1px,30px);margin-bottom:20px}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--sub);font-size:15px}
+.facts dd{margin:0}
+.src{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;min-height:48px;list-style-position:outside;margin-left:1.1em}
+.faq details p{padding:0 0 18px;max-width:var(--read)}
+
+@media all{
+  .money .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .calc{position:static}
+}
+@media all{.bar{grid-template-columns:minmax(0,1fr)}.bar .v{grid-column:1}.facts div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(70 30)"><rect width="36" height="46" rx="5" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="6" width="24" height="9" rx="2" fill="var(--leaf)"/><g fill="var(--sage)"><circle cx="10" cy="23" r="2"/><circle cx="18" cy="23" r="2"/><circle cx="26" cy="23" r="2"/><circle cx="10" cy="31" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="26" cy="31" r="2"/><circle cx="10" cy="39" r="2"/><circle cx="18" cy="39" r="2"/><circle cx="26" cy="39" r="2" fill="var(--oak)"/></g></g><g transform="translate(118 50)"><ellipse cx="18" cy="30" rx="16" ry="5" fill="var(--oak-soft)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="23" rx="16" ry="5" fill="var(--oak-soft)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="16" rx="16" ry="5" fill="var(--c-sun)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>辞めたあとのお金、いくらになる？</h1>
+      <p>失業保険でいくら入ってきて、健康保険や年金、住民税でいくら出ていくのか。年齢と年収を入れるだけで、目安が分かります。登録はいりません。入れた内容はこの端末の中にだけ残り、どこにも送られません。</p>
+      <div class="concl"><p class="ak">結論</p><ul><li><b>入る</b>：失業保険は、辞める前の給料（1日あたり）の<b>5〜8割</b>。自分の都合で辞めた場合は<b>90〜150日分</b>。</li><li><b>いつから</b>：自分の都合なら最初の振り込みは<b>辞めてからおよそ2か月半後</b>。会社の都合や体調なら、およそ1か月半後。</li><li><b>出る</b>：健康保険、国民年金（<b>月1.8万円ほど</b>。2026年度の額で要確認）、住民税。合わせて<b>月3〜6万円ほど</b>が、生活費とは別にかかります。</li></ul></div>
+      <p class="basis"><span>2026年度（令和8年度）の制度をもとにした概算</span><a href="#about">計算の根拠と、確認の状況</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="money band" aria-label="計算">
+  <div class="wrap">
+    <form class="calc" id="calc" novalidate>
+      <div class="f">
+        <label for="age">辞めたときの年齢</label>
+        <div class="unit"><input id="age" type="number" inputmode="numeric" min="15" max="64" placeholder="例：28"><span>歳</span></div>
+      </div>
+      <div class="f">
+        <label for="inc">辞める前の1年間の収入（額面）</label>
+        <div class="unit"><input id="inc" type="number" inputmode="numeric" min="0" placeholder="例：360"><span>万円</span></div>
+        <p class="hint">源泉徴収票の「支払金額」の数字が近いです。</p>
+      </div>
+      <div class="f">
+        <label for="bonus">そのうちボーナスの合計（分かれば）</label>
+        <div class="unit"><input id="bonus" type="number" inputmode="numeric" min="0" placeholder="例：40"><span>万円</span></div>
+        <p class="hint">失業保険は、ボーナスを除いた毎月の給料で決まります。</p>
+      </div>
+      <div class="f">
+        <label for="per">雇用保険に入っていた期間</label>
+        <select id="per">
+          <option value="0">1年未満</option>
+          <option value="1" selected>1年以上5年未満</option>
+          <option value="2">5年以上10年未満</option>
+          <option value="3">10年以上20年未満</option>
+          <option value="4">20年以上</option>
+        </select>
+        <p class="hint">会社員として働いていた期間が、だいたい当てはまります。</p>
+      </div>
+      <fieldset>
+        <legend>辞めた理由に近いもの</legend>
+        <label class="opt"><input type="radio" name="why" value="self" checked><span>自分の都合で辞めた<small>転職したい、合わないと感じた など</small></span></label>
+        <label class="opt"><input type="radio" name="why" value="health"><span>体調や家庭の事情で、続けられなかった<small>医師の診断書などで認められると、扱いが変わります</small></span></label>
+        <label class="opt"><input type="radio" name="why" value="company"><span>会社の都合で辞めることになった<small>解雇、倒産、退職勧奨、ひどいパワハラ など</small></span></label>
+      </fieldset>
+      <p class="safe">入れた内容は、この端末の中にだけ残ります。<a href="about.html#data">入力した情報の扱い</a></p>
+    </form>
+
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="about band" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div>
+      <h2 id="about-title">この計算について</h2>
+      <dl class="facts">
+        <div><dt>数値の基準</dt><dd>2026年12月時点の制度（失業保険の上限額は2026年8月1日改定分、健康保険は2026年4月分から）</dd></div>
+        <div><dt>監修</dt><dd>見本のため未設定</dd></div>
+        <div><dt>専門家の確認日</dt><dd>見本のため未設定</dd></div>
+        <div><dt>見直し</dt><dd>年1回、失業保険の金額が改定される8月に見直します</dd></div>
+      </dl>
+      <p class="sample" style="margin-top:16px">見本のため、監修者と専門家の確認日は未設定です。下の一覧の「資料と照合」は、運営が公表資料と照らし合わせたもので、専門家の確認ではありません。本番では、ここが埋まっていない計算は公開しません。</p>
+    </div>
+    <div>
+      <h2>出典</h2>
+      <ul class="src">
+        <li>失業保険：<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワークインターネットサービス</a>（厚生労働省）</li>
+        <li>任意継続：<a href="https://www.kyoukaikenpo.or.jp/" rel="noopener">全国健康保険協会（協会けんぽ）</a></li>
+        <li>国民年金：<a href="https://www.nenkin.go.jp/" rel="noopener">日本年金機構</a></li>
+        <li>国民健康保険・住民税：お住まいの市区町村の案内、<a href="https://www.soumu.go.jp/" rel="noopener">総務省</a></li>
+      </ul>
+      <p class="small" style="margin-top:16px">本番では、各項目の該当ページに直接つなぎます。</p>
+
+      <h2 style="margin-top:clamp(40px,19.5px,56px)" id="check">確認の状況</h2>
+      <p class="small">「資料と照合」は運営が公表資料と照らした数字（専門家は未確認）、「定め」は法令で決まっていて変わりにくいもの、「要確認」は公開前に必ず確かめるものです。どの数字も、見本の間は目安として扱ってください。</p>
+      <div class="ckwrap"><table class="chk ckt">
+        <thead><tr><th>項目</th><th>使っている値</th><th>状態</th></tr></thead>
+        <tbody>
+          <tr><td>失業保険の上限額（1日）</td><td>29歳以下7,450円、30〜44歳8,270円、45〜59歳9,110円、60〜64歳7,830円（2026年8月1日から）</td><td class="ok">資料と照合<br><small>厚生労働省 報道発表</small></td></tr>
+          <tr><td>失業保険の下限額（1日）</td><td>2,562円（賃金日額の下限3,203円）</td><td class="ok">資料と照合<br><small>同上</small></td></tr>
+          <tr><td>給付率</td><td>賃金日額の80〜50％（60〜64歳は80〜45％）。境目5,480円・13,490円</td><td class="ng">要確認<br><small>境目は解説資料で確認。60〜64歳の式は近似</small></td></tr>
+          <tr><td>給付日数</td><td>自分の都合：90・120・150日。会社の都合：年齢と期間の表で90〜330日</td><td class="def">定め<br><small>雇用保険法の表。公式の表と照合が必要</small></td></tr>
+          <tr><td>待期</td><td>7日</td><td class="def">定め</td></tr>
+          <tr><td>給付制限（自分の都合）</td><td>原則1か月（2025年4月1日以降の退職）。5年間で3回目以降は3か月</td><td class="ok">資料と照合<br><small>厚生労働省</small></td></tr>
+          <tr><td>教育訓練による給付制限の解除</td><td>辞める前1年以内か、辞めたあとに教育訓練を受けると解除（2025年4月から）</td><td class="ok">資料と照合<br><small>厚生労働省。対象の講座の範囲は要確認</small></td></tr>
+          <tr><td>最初の振り込みの時期</td><td>手続きは辞めて約14日後。28日ごとの認定日の約1週間後に振り込み</td><td class="ng">要確認<br><small>離職票の届く日、地域で差がある</small></td></tr>
+          <tr><td>訓練延長給付</td><td>訓練中に給付日数が終わっても、訓練の終わりまで延長（6か月コースと仮定）</td><td class="ng">要確認<br><small>受講開始時の残り日数などの条件</small></td></tr>
+          <tr><td>任意継続の保険料率</td><td>全国平均9.90％＋子ども・子育て支援金0.23％（40〜64歳は介護1.62％）</td><td class="ok">資料と照合<br><small>協会けんぽ 2026年度。都道府県で違う</small></td></tr>
+          <tr><td>任意継続の上限</td><td>標準報酬月額32万円</td><td class="ok">資料と照合<br><small>協会けんぽ 2026年度</small></td></tr>
+          <tr><td>任意継続の期限・期間</td><td>辞めた翌日から20日以内に申し込み、最長2年</td><td class="def">定め</td></tr>
+          <tr><td>国民健康保険の保険料</td><td>所得割・均等割は全国の代表的な率を仮に使用。限度額は医療67万・支援26万・介護17万・子ども3万円</td><td class="ng">要確認<br><small>率は市区町村ごとに違う。限度額は確認済み</small></td></tr>
+          <tr><td>国保の非自発的失業者の軽減</td><td>会社の都合・正当な理由のある退職は、給与所得を3割とみなす</td><td class="def">定め</td></tr>
+          <tr><td>国保・国民年金の切り替え</td><td>辞めた翌日から14日以内</td><td class="def">定め</td></tr>
+          <tr><td>国民年金の保険料</td><td>月17,920円（2026年度）</td><td class="ok">資料と照合<br><small>日本年金機構</small></td></tr>
+          <tr><td>国民年金の特例免除</td><td>失業による特例免除（本人の所得を除いて審査）</td><td class="def">定め</td></tr>
+          <tr><td>住民税</td><td>所得割10％、均等割と森林環境税で5,000円、基礎控除43万円</td><td class="ng">要確認<br><small>非課税になる所得の目安は市区町村で違う</small></td></tr>
+          <tr><td>住民税の払い方</td><td>1〜5月に辞めると残りを最後の給料から一括、6〜12月は残りを自分で（4回払い）</td><td class="def">定め</td></tr>
+          <tr><td>給与所得控除</td><td>最低65万円（2025年分の所得から）</td><td class="ng">要確認<br><small>2026年度の住民税への反映</small></td></tr>
+          <tr><td>家族の扶養に入れる目安</td><td>失業保険の日額3,612円未満（60歳以上5,000円、19〜22歳4,167円）</td><td class="ng">要確認<br><small>健康保険組合ごとに基準が違う</small></td></tr>
+          <tr><td>再就職手当</td><td>給付日数が3分の1以上残って決まると残りの60％、3分の2以上なら70％</td><td class="def">定め<br><small>計算に使う日額の上限は要確認</small></td></tr>
+          <tr><td>社会保険料の近似</td><td>住民税の計算で、年収の15％と仮定</td><td class="ng">仮定</td></tr>
+        </tbody></table></div>
+
+      <h2 style="margin-top:clamp(40px,19.5px,56px)">よくある疑問</h2>
+      <div class="faq">
+        <details><summary>自分の都合で辞めても、失業保険はもらえますか？</summary><p>雇用保険に、辞める前の2年間で12か月以上入っていれば対象です。手続きのあと7日間の待期と、1か月の給付制限があります（2025年4月以降の退職。5年間で3回目以降は3か月）。辞める前1年以内に教育訓練を受けた人や、辞めたあと教育訓練を受ける人は、給付制限がなくなります。</p></details>
+        <details><summary>任意継続と国民健康保険、どちらが安いですか？</summary><p>人によって違います。任意継続は辞めたときの給料、国民健康保険は前の年の所得と住んでいる市区町村で決まります。上の計算で両方を並べて、安いほうに色をつけています。任意継続は辞めた日の翌日から20日以内に申し込む必要があります。</p></details>
+        <details><summary>失業保険は、いつ振り込まれますか？</summary><p>辞めてから手続きまでに、離職票が届くのを待って2週間ほど。そこから、会社の都合や体調などで辞めた場合はおよそ1か月後、自分の都合で辞めた場合はおよそ2か月後が最初の振り込みの目安です。その後は4週間に1度、認定日の約1週間後に振り込まれます。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script>
+{
+  const M=window.MadobeCalc,{yen,man}=M;
+  const f=document.getElementById('calc'),res=document.getElementById('res');
+  const el=id=>document.getElementById(id);
+  const c0=M.load();
+  ['age','inc','bonus','per'].forEach(k=>{if(c0[k]!=null&&c0[k]!=='')el(k).value=c0[k]});
+  if(c0.why)f.querySelector(`[name=why][value=${c0.why}]`).checked=true;
+
+  const how=(t)=>`<details class="how"><summary>どう計算しているか</summary><div>${t}</div></details>`;
+
+  function draw(){
+    const c={age:el('age').value,inc:el('inc').value,bonus:el('bonus').value,per:el('per').value,why:f.querySelector('[name=why]:checked').value};
+    M.store(c);
+    const r=M.compute(c);
+    if(!r){res.innerHTML='<p class="empty-res">年齢と、辞める前の1年間の収入を入れると、ここに目安が出ます。</p>';return}
+    const mx=Math.max(r.out,r.inn,1);
+    res.innerHTML=`
+      <div class="flow">
+        <h2>1か月あたりの目安</h2>
+        <div class="bar"><span>入ってくる</span><div class="tr"><div class="fill in" style="width:${r.inn/mx*100}%"></div></div><span class="v">${r.days?yen(r.inn):'0円'}</span></div>
+        <div class="bar"><span>出ていく</span><div class="tr"><div class="fill out" style="width:${r.out/mx*100}%"></div></div><span class="v">${yen(r.out)}</span></div>
+        <p class="small">入ってくるのは失業保険の4週間分、出ていくのは健康保険（安いほう）・国民年金・住民税の1か月分です。家賃や生活費は含みません。</p>
+      </div>
+      <div class="rs">
+        <div class="r">
+          <h3>失業保険</h3>
+          <p class="big">${r.days?yen(r.total):'対象外'}${r.days?'<small>合計</small>':''}</p>
+          <p class="ex">${r.days?`1日あたり <b>${yen(r.dd)}</b> を <b>${r.days}日分</b>。最初の振り込みは、${r.wait}が目安です。${r.why==='self'?'自分の都合で辞めた場合、7日間の待期のあとに1か月の給付制限があります。':'7日間の待期のあとから受け取れます。'}${r.why==='health'&&r.per===0?'加入期間が1年未満でも、過去1年に6か月以上入っていれば対象になることがあります。':''}`:'自分の都合で辞めた場合は、原則として過去2年に12か月以上の加入が必要です。体調などやむを得ない理由が認められると、6か月以上で対象になることがあります。'}</p>
+          ${how(`<p>辞める前6か月の給料（ボーナスを除く）を1日あたりにした額の、50〜80％が1日分です。給料が低いほど割合が高くなり、年齢ごとに上限があります。</p><p>日数は、雇用保険に入っていた期間、辞めた理由、年齢で決まる表から出しています。</p><p>ここでは、年収からボーナスを引いて12で割った額を、毎月の給料とみなしています。</p>`)}
+        </div>
+        <div class="r">
+          <h3>健康保険</h3>
+          <p class="big">${yen(r.health)}<small>月</small></p>
+          <div class="scroll" style="grid-column:1/-1"><table>
+            <tbody>
+              <tr class="${r.nin<=r.kok?'best':''}"><td>任意継続（協会けんぽの場合）</td><td class="n">${yen(r.nin)}／月</td></tr>
+              <tr class="${r.kok<r.nin?'best':''}"><td>国民健康保険${r.keigen?'（軽減あり）':''}</td><td class="n">${yen(r.kok)}／月</td></tr>
+            </tbody>
+          </table></div>
+          <p class="ex">${r.keigen?'会社の都合や、体調などやむを得ない理由で辞めたと認められると、国民健康保険の保険料が大きく軽くなる制度があります。':''}国民健康保険の金額は住んでいる市区町村で変わるので、窓口で試算してもらうのが確実です。${r.canFuyou?'<b>失業保険の日額が少なめなので、家族の扶養に入れる可能性があります。</b>':''}${r.care?'40歳以上なので、介護保険料を含めています。':''}</p>
+          ${how(`<p><b>任意継続</b>：辞めたときの月給に、協会けんぽの全国平均の保険料率（約10％、40〜64歳は介護分を足す）をかけています。会社の負担分がなくなるので全額自分で払い、月給32万円が上限です（2026年度の協会けんぽの値。要確認）。2026年4月分からは、子ども・子育て支援金（0.23％）も加わります。</p><p><b>国民健康保険</b>：前の年の所得から43万円を引いた額に、全国の平均的な率をかけ、1人あたりの定額を足しています。会社の都合などで辞めた場合は、給与所得を3割とみなす軽減を反映しています。</p>`)}
+        </div>
+        <div class="r">
+          <h3>国民年金</h3>
+          <p class="big">${r.pen.toLocaleString('ja-JP')}円<small>月</small></p>
+          <p class="ex">2026年度の金額です。払うのが難しいときは、失業による特例免除を申請できます。認められると、本人の所得を除いて審査されます。</p>
+          ${how(`<p>国民年金の保険料は、収入にかかわらず全国一律の定額です。</p>`)}
+        </div>
+        <div class="r">
+          <h3>住民税</h3>
+          <p class="big">${r.jumin?man(r.jumin):'かからない見込み'}${r.jumin?'<small>年</small>':''}</p>
+          <p class="ex">前の年の収入にかかる税なので、辞めて収入がなくても払います。1〜5月に辞めると、残りは最後の給料からまとめて引かれます。6〜12月に辞めると、残りは届く納付書で自分で納めます（ふつうは4回払い）。</p>
+          ${how(`<p>年収から給与所得控除を引き、さらに社会保険料（年収の約15％と仮定）と基礎控除43万円を引いた額の10％に、1人あたりの定額5,000円（均等割と森林環境税）を足しています。扶養家族や生命保険料などの控除は含めていません。</p>`)}
+        </div>
+      </div>
+      <div class="next">
+        <p>貯金と生活費を足すと、辞めたあと何か月暮らせるかと、やることの順番が分かります。</p>
+        <a class="btn ghost" href="sim.html">貯金で何か月もつか計算する</a>
+      </div>
+
+      ${r.days&&r.why==='self'?`<div class="next"><p>辞める前1年以内に教育訓練給付の対象講座などを受けておくと、自分の都合で辞めても1か月の給付制限がなくなります。</p><a class="btn ghost" href="learn.html">働きながら学ぶ</a></div>`:''}
+      ${!r.days?`<div class="next"><p>失業保険の対象にならなくても、条件を満たせば月10万円を受け取りながら学べる「求職者支援訓練」があります。</p><a class="btn ghost" href="training.html">職業訓練を知る</a></div>`:''}`;
+  }
+  f.addEventListener('input',draw);f.addEventListener('change',draw);
+  f.addEventListener('submit',e=>e.preventDefault());
+  draw();
+}
+</script>
+</body>
+</html>

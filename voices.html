@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みんなの声 辞める前に見るサイト</title>
+<meta name="description" content="会社を辞めた人たちの匿名の体験談と、同じ立場の人どうしで相談し合える相談ひろば。名前や顔写真は出しません。">
+<meta name="claude:search" content="会社を辞めた人どうしが支え合う場の試作デザイン。匿名の体験談の一覧と、相談ひろば（匿名で相談を書き、経験者が返信し、「わかる」や「ありがとう」を伝えられる掲示板）がある。名前や顔写真は出さず、返信を待っている相談を絞り込める、やさしい緑の読みものとコミュニティのページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.list{padding-bottom:clamp(64px,31.2px,112px)}
+.col{max-width:760px}
+.vs{list-style:none;margin:0;padding:0}
+.vs li{border-top:1px solid var(--line)}
+.vs li:last-child{border-bottom:1px solid var(--line)}
+.vs a{display:grid;gap:8px;padding:clamp(22px,11.7px,30px) 4px;color:var(--ink);text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--sub);align-items:center}
+.vs h2{font-size:clamp(21px,9px,25px);line-height:1.55}
+.vs a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;color:var(--deep)}
+.vs p.ex{color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vs .rt{font-size:15px;color:var(--sub)}
+.empty{padding:32px 0;color:var(--sub)}
+.vs .num{margin:2px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vs .num div{background:var(--paper);border-radius:var(--r-s);padding:8px 10px}
+.vs .num dt{font-size:13.5px;color:var(--sub);line-height:1.4}
+.vs .num dd{margin:2px 0 0;font:700 17px/1.4 var(--gothic);font-variant-numeric:tabular-nums}
+.vs .res2{font-size:15.5px;line-height:1.75}
+.vs .res2 b{color:var(--deep);margin-right:8px}
+.vs .near{font-size:15px;color:var(--deep);background:var(--leaf);border-radius:var(--r-s);padding:10px 14px;margin-top:12px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,11.7px,36px)}
+.tabs button{font:700 17px/1.4 var(--gothic);color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px;min-height:48px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--sage)}
+
+/* 相談ひろば */
+.rules{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);display:grid;gap:8px;margin-bottom:20px}
+.rules h2{font-size:19px}
+.rules ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.85;display:grid;gap:2px}
+.post-f{display:grid;gap:10px;background:var(--leaf);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);margin-bottom:clamp(28px,15.6px,40px)}
+.post-f h2{font-size:19px}
+.post-f .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.post-f select{width:auto;flex:0 1 200px}
+.post-f .err{font-size:15px;color:light-dark(#8A3B2E,#F0B4A8);min-height:1.4em}
+.ps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.p{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);display:grid;gap:12px}
+.p .nick{color:var(--ink);font-weight:700}
+.p .body{font-size:16px;line-height:1.95;white-space:pre-wrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{font:700 15px/1.4 var(--gothic);color:var(--deep);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.acts button[aria-pressed=true]{background:var(--leaf);border-color:var(--sage);color:var(--ink)}
+.reps{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--leaf);display:grid;gap:12px}
+.rep{display:grid;gap:6px}
+.rep .body{font-size:15px;line-height:1.9}
+.badge{font-size:13.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--sage);color:var(--deep)}
+.thx{font:14px/1.4 var(--gothic);color:var(--sub);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;justify-self:start}
+.thx[aria-pressed=true]{color:var(--deep);text-decoration:none}
+.rep-f{display:grid;gap:8px}
+.rep-f textarea{min-height:80px}
+/* 安全の仕組み */
+.guard{border-radius:var(--r-l);padding:clamp(16px,11.7px,22px);display:grid;gap:10px;background:var(--paper);border:2px solid var(--sage)}
+.guard h3{font-size:18px}
+.guard p,.guard li{font-size:15px;line-height:1.85}
+.guard ul{margin:0;padding-left:1.2em}
+.guard .tel{font-size:17px;font-weight:700}
+.guard .tel a{color:var(--deep)}
+.guard .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.guard mark{background:var(--leaf);color:var(--ink);padding:0 3px;border-radius:3px}
+.rpt{font:14px/1.4 var(--gothic);color:var(--sub);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;justify-self:start}
+.acts .rpt{margin-left:auto;border:0;padding:6px 4px}
+.rform{display:grid;gap:8px;background:var(--bg);border-radius:var(--r-s);padding:14px 16px}
+.rform fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.rform legend{font-size:15px;font-weight:700;margin-bottom:4px}
+.rform label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px}
+.rform input{accent-color:var(--deep);width:18px;height:18px;margin:0}
+.hidden-post{font-size:15px;color:var(--sub);background:var(--paper);border-radius:var(--r-l);padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.hidden-post.rep{background:none;padding:4px 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(96 10)"><path d="M6 0h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-8 8v-8H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11h34M10 19h20" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round"/><path d="M30 40h32a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-4v7l-7-7H30a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="var(--leaf)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>みんなの声</h1>
+      <div class="concl"><p class="ak">結論</p><p>ここにある体験談は、<b>先に辞めた人の体験をもとに、制度に合わせて作った見本の話</b>です（実在の人の記録ではありません）。どれも<b>辞めたときの貯金、次が決まるまでの期間、結果</b>を数字で載せています。</p></div>
+      <p>本番では、先に辞めた人、迷った末に辞めなかった人たちが、経験を残し、困りごとを相談し合う場所になります。辞める前に迷ったこと、もっと準備しておけばよかったことも。名前や顔写真は出しません。読むだけでも大丈夫です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="list">
+  <div class="wrap">
+    <div class="col">
+      <div class="tabs" role="tablist" aria-label="みんなの声の中">
+        <button type="button" role="tab" id="tab-stories" aria-controls="stories" aria-selected="true">体験談</button>
+        <button type="button" role="tab" id="tab-board" aria-controls="board" aria-selected="false">相談ひろば</button>
+      </div>
+
+      <div id="stories" role="tabpanel" aria-labelledby="tab-stories">
+        <p class="sample" style="margin-bottom:14px">見本の体験談です。先に辞めた人の体験をもとに作った話で、金額は2026年12月時点の制度で計算が合うようにしています。</p>
+        <div class="sub" role="group" aria-label="辞めたときの貯金で絞り込む" id="flt"></div>
+        <ul class="vs" id="vs"></ul>
+        <p class="small" style="margin-top:16px">本番では、投稿者に貯金・期間・結果の数字を書いてもらい、運営が確認してから載せます。見本のため、詳しい本文があるのは「貯金90万円、4か月で…」の1本だけで、ほかは冒頭までです。</p>
+      </div>
+
+      <div id="board" role="tabpanel" aria-labelledby="tab-board" hidden>
+        <div class="rules">
+          <h2>ここでのお約束</h2>
+          <ul>
+            <li>名前や会社名など、人が特定できることは書きません</li>
+            <li>相手を否定せず、自分の経験として話します</li>
+            <li>病気や法律の判断はせず、専門の窓口を案内します</li>
+            <li>とてもつらいときは、ページの下にある電話の相談先を使ってください</li>
+            <li>気になる投稿は、各投稿の「運営に知らせる」から教えてください</li>
+          </ul>
+          <p class="small">投稿は運営スタッフが毎日見守っています。知らせてもらった投稿は、確認するまで見えなくなります。</p>
+        </div>
+
+        <form class="post-f" id="pf" novalidate>
+          <h2>相談を書く</h2>
+          <label for="pt">困っていること、聞いてみたいこと</label>
+          <textarea id="pt" rows="4" placeholder="例：離職票がなかなか届きません。同じような方はいましたか？" aria-describedby="pt-err"></textarea>
+          <div class="row">
+            <label for="pc" class="small">話題</label>
+            <select id="pc"><option>辞めるか迷っている</option><option>手続き</option><option>お金</option><option>体調</option><option>学び・訓練</option><option>仕事探し</option><option>気持ち</option></select>
+            <button class="btn" type="submit">匿名で投稿する</button>
+          </div>
+          <div class="gslot"></div>
+          <p class="err" id="pt-err" aria-live="polite"></p>
+          <p class="sample">名前は自動でつきます。見本のため、投稿はこの端末の中にだけ残ります。</p>
+        </form>
+
+        <div class="sub" role="group" aria-label="相談を絞り込む" id="bf">
+          <button type="button" aria-pressed="true" data-b="all">すべての相談</button>
+          <button type="button" aria-pressed="false" data-b="wait">返信を待っている相談</button>
+        </div>
+        <ul class="ps" id="ps"></ul>
+        <p class="sample" style="margin-top:16px">相談と返信は、見本用の架空のものです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* タブ */
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  function show(name,focus){
+    tabs.forEach(t=>{const on=t.id==='tab-'+name;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+    if(focus)document.getElementById('tab-'+name).focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{const n=t.id.slice(4);show(n);try{history.replaceState(null,'',n==='board'?'#board':location.pathname)}catch(e){}});
+    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length].id.slice(4);show(n,true)}});
+  });
+  show(location.hash==='#board'?'board':'stories');
+  window.addEventListener('hashchange',()=>show(location.hash==='#board'?'board':'stories'));
+
+  /* 体験談 */
+  const reasons=['すべて','貯金50万円未満','50〜150万円','150万円以上'];
+  const band=s=>s<50?'貯金50万円未満':s<150?'50〜150万円':'150万円以上';
+  const vs=[
+    {who:'29歳、元保育士',inc:300,why:'自分の都合',sav:60,liv:12,wait:'5か月',end:15,res:'派遣で働き始め、5か月目に正社員の事務へ（年収290万円）',t:'貯金60万円で辞めて、2か月目に足りなくなりかけた',ex:'国民健康保険と住民税で月4万円ほど増えて、失業保険が入る前に貯金が半分に。2か月目から週3日の派遣を入れて持ちこたえました。少ない貯金で辞めるなら、最初から短時間の仕事を考えておくべきでした。',m:6},
+    {who:'26歳、販売職',inc:280,why:'辞めずに転職活動',sav:40,liv:11,wait:'3か月',end:40,res:'働きながら内定。辞めた翌日から新しい職場（年収310万円）',t:'貯金40万円だったので、辞めずに探した',ex:'計算してみたら、辞めると3か月目で貯金が尽きる見込みでした。休みの日と平日の夜に面接を入れて、3か月で内定。体力はきつかったけれど、お金の心配はありませんでした。',m:5},
+    {who:'28歳、元営業事務',inc:320,why:'自分の都合',sav:90,liv:12,wait:'4か月',end:64,res:'経理補助に転職（年収310万円）。失業保険47日分と再就職手当を受け取った',t:'貯金90万円、4か月で次が決まるまでのお金の動き',ex:'失業保険は1日約6,000円を90日分。最初の振り込みは辞めて2か月半後で、それまでに約40万円が出ていきました。数字で先に知っていたので、焦らずに済みました。',m:7},
+    {who:'30歳、元事務職',inc:350,why:'自分の都合（在職中に講座を修了）',sav:120,liv:13,wait:'3か月',end:95,res:'データ集計の仕事に転職（年収370万円）',t:'辞める前にAIとデータの講座を終えて、給付制限なしで受給',ex:'働きながら半年、データ分析の講座に通いました。辞める前1年以内に教育訓練を受けていたので、自分の都合で辞めても給付制限がなく、辞めて1か月半で最初の振り込みがありました。',m:6},
+    {who:'33歳、元営業職',inc:450,why:'自分の都合',sav:200,liv:15,wait:'9か月',end:110,res:'職業訓練を経て、Web制作会社へ（年収340万円）',t:'貯金200万円、職業訓練6か月を経て業種を変えた',ex:'失業保険は90日分でしたが、職業訓練の間は延長されて訓練の終わりまで受け取れました。それでも9か月で貯金は90万円減りました。年収は下がったけれど、残業はほぼなくなりました。',m:7},
+    {who:'35歳、元経理職',inc:400,why:'体調（特定理由離職者）',sav:150,liv:13,wait:'10か月',end:60,res:'4か月休んでから受給を始め、時短の経理職へ（年収280万円）',t:'体調で辞めて、受給期間を延ばしてから動いた',ex:'医師の診断書があり、給付制限はありませんでした。すぐには働けなかったので受給期間の延長を申請し、4か月休んでから手続き。国民健康保険は軽減が使えて、月1万円ほどになりました。',m:6},
+    {who:'34歳、事務職',inc:380,why:'辞めずに休職',sav:80,liv:12,wait:'4か月休んで復職',end:70,res:'傷病手当金を受けながら休み、部署を変えて復職',t:'辞めるつもりだったけれど、休職を選んだ',ex:'産業医に相談すると、まず休むことを勧められました。傷病手当金は給料のおよそ3分の2。社会保険料は払い続けますが、貯金の減りは月2〜3万円で済みました。',m:6},
+    {who:'31歳、元エンジニア',inc:500,why:'会社の都合（倒産）',sav:180,liv:15,wait:'4か月',end:175,res:'社内SEに転職（年収480万円）',t:'会社の都合で辞めると、お金の動きはこう違った',ex:'給付制限がなく、辞めて1か月半で最初の振り込み。日数も180日分ありました。国民健康保険の軽減も使えて、4か月で貯金はほとんど減りませんでした。',m:5}
+  ];
+  let cur='すべて',mySav=null;
+  try{const s=JSON.parse(localStorage.getItem('madobe-sim')||'{}');if(s.sav!==''&&s.sav!=null&&!isNaN(+s.sav)&&s.age!==''&&s.age!=null)mySav=+s.sav}catch(e){}
+  const flt=document.getElementById('flt'),ul=document.getElementById('vs');
+  function drawStories(){
+    flt.innerHTML=reasons.map(r=>`<button type="button" aria-pressed="${r===cur}" data-r="${r}">${r}</button>`).join('');
+    let list=vs.filter(v=>cur==='すべて'||band(v.sav)===cur);
+    list=list.slice().sort(mySav!==null?(a,b)=>Math.abs(a.sav-mySav)-Math.abs(b.sav-mySav):(a,b)=>a.sav-b.sav);
+    ul.innerHTML=`<li class="near">${mySav!==null?`お金の見通しに入れた貯金 ${mySav}万円に近い順です。`:'辞めたときの貯金が少ない順です。<a href="sim.html">お金の見通し</a>で貯金を入れると、その額に近い順になります。'}</li>`+(list.map(v=>`<li><a href="voice.html#v${vs.indexOf(v)}">
+      <span class="meta"><span>${esc(v.who)}</span><span>年収${v.inc}万円</span><span class="tag">${esc(v.why)}</span></span>
+      <h2>${esc(v.t)}</h2>
+      <dl class="num"><div><dt>辞めたときの貯金</dt><dd>${v.sav}万円</dd></div><div><dt>次が決まるまで</dt><dd>${esc(v.wait)}</dd></div><div><dt>貯金の残り</dt><dd>${v.end}万円</dd></div></dl>
+      <p class="res2"><b>結果</b>${esc(v.res)}</p>
+      <p class="ex">${esc(v.ex)}</p><span class="rt">毎月の生活費 ${v.liv}万円　${v.m}分で読めます</span></a></li>`).join('')||'<li class="empty">この貯金額の体験談は、まだありません。</li>');
+  }
+  flt.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;cur=b.dataset.r;drawStories();flt.querySelector(`[data-r="${cur}"]`).focus()});
+  drawStories();
+
+  /* 相談ひろば */
+  const seed=[
+    {id:'p1',nick:'ひだまり',prof:'20代後半　辞めて1か月',cat:'手続き',when:'3時間前',body:'離職票がまだ届きません。辞めて2週間たつのですが、会社に連絡するのが怖くて……。同じような方はいましたか？',wk:14,reps:[
+      {nick:'こもれび',prof:'30代前半　辞めて1年',exp:true,body:'私も3週間かかりました。会社に直接言いにくければ、ハローワークに相談すると、会社に確認してもらえることがありますよ。',thx:true},
+      {nick:'ゆうなぎ',prof:'20代後半　辞めて4か月',body:'わかります。電話の前に、言うことをメモに書いておくと少し楽でした。'}]},
+    {id:'p2',nick:'しずく',prof:'30代前半　辞めて4か月',cat:'学び・訓練',when:'昨日',body:'職業訓練のWebデザインのコースに申し込むか迷っています。毎日通えるか不安です。実際に通った方はいますか？',wk:8,reps:[
+      {nick:'あまやどり',prof:'30代前半　辞めて1年',exp:true,body:'通いました。最初の2週間はきつかったけど、同じような境遇の人が多くて安心しました。説明会で、休んだときの扱いを聞いておくといいと思います。'}]},
+    {id:'p3',nick:'そよかぜ',prof:'30代後半　辞めて2か月',cat:'お金',when:'2日前',body:'国民健康保険と任意継続、どちらが安いのか分からなくて。お金の目安で計算してみたら、任意継続のほうが高かったです。窓口でも確かめてみます。',wk:5,reps:[]},
+    {id:'p4',nick:'あさつゆ',prof:'20代後半　辞めて6か月',cat:'気持ち',when:'3日前',body:'最近やっと、朝起きられるようになりました。まだ働くのは怖いけど、「学ぶ」のPCのコースを少しずつやっています。',wk:23,reps:[
+      {nick:'ひだまり',prof:'20代後半　辞めて1か月',body:'読んでいて、自分もうれしくなりました。ゆっくりいきましょう。'}]}
+  ];
+  const K='madobe-board';
+  let posts=seed,liked=[];
+  let reported=[];
+  try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s){posts=s.posts||seed;liked=s.liked||[];reported=s.reported||[]}}catch(e){}
+  /* 見本のため：自分の相談には、次に開いたときに返信が届く */
+  posts.forEach(p=>p.reps.forEach(r=>{if(r.later)delete r.later}));
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify({posts,liked,reported}))}catch(e){}};
+  let mode='all',open=new Set();
+  const ps=document.getElementById('ps');
+  const nicks=['こもれび','ゆうなぎ','はるいろ','つきあかり','みずたまり','ほしぞら','やまびこ','かざぐるま'];
+  const demoReply={'手続き':'私も同じところで迷いました。窓口で「辞めたばかりで分からないことだらけです」と最初に伝えたら、順番に教えてもらえました。','お金':'私は市役所で国保の金額を聞いてから決めました。電話でも教えてもらえましたよ。','体調':'書いてくれてありがとうございます。私も朝が一番つらかったです。できない日があっても大丈夫だと思います。','学び・訓練':'説明会だけでも行ってみると、雰囲気が分かって安心できました。','仕事探し':'私は週3日の仕事から始めました。焦らなくて大丈夫だと思います。','気持ち':'読んでいて、自分のことのようでした。ここに書けただけでも、一歩だと思います。'};
+
+  /* 投稿の前の確かめ */
+  const CRISIS=/死にたい|しにたい|死のう|消えたい|きえたい|自殺|生きていたくない|生きている意味|いなくなりたい|終わりにしたい|自分を傷つけ|リスカ|飛び降り/;
+  const PII=[
+    [/(株式会社|有限会社|合同会社)\s*[^\s、。のにがをはでとも]{1,10}|[^\s、。のにがをはでとも]{1,10}\s*(株式会社|有限会社)|[（(]株[）)]\s*[^\s、。のにがをはでとも]{1,10}/g,'会社名'],
+    [/[^\s、。「」のにがをはでとも]{1,10}(病院|クリニック|医院|診療所)/g,'病院の名前'],
+    [/0\d{1,4}[-ー－\s]?\d{1,4}[-ー－\s]?\d{3,4}/g,'電話番号'],
+    [/[\w.+-]+@[\w-]+\.[\w.]+/g,'メールアドレス'],
+    [/[一-龥]{1,3}(部長|課長|係長|主任|店長|社長|先生)/g,'人の名前'],
+    [/[一-龥]{2,3}さん/g,'人の名前']
+  ];
+  function check(v){
+    const hits=[];
+    PII.forEach(([re,label])=>{(v.match(re)||[]).forEach(m=>{if(!hits.some(h=>h.m===m))hits.push({m,label})})});
+    return {crisis:CRISIS.test(v),hits};
+  }
+  function guardHtml(c,kind){
+    if(c.crisis)return `<div class="guard" role="alert" tabindex="-1">
+      <h3>書いてくれて、ありがとうございます</h3>
+      <p>とてもつらい気持ちを抱えているのかもしれません。相談ひろばの返信は、すぐには届かないことがあります。今つらいときは、電話で話を聞いてもらえます。</p>
+      <p class="tel">よりそいホットライン <a href="tel:0120279338">0120-279-338</a>（24時間・無料）<br>こころの健康相談統一ダイヤル <a href="tel:0570064556">0570-064-556</a></p>
+      <p class="small">命に関わる危険があるときは、119番に電話してください。</p>
+      <div class="row"><button type="button" class="btn ghost" data-g="send">このまま${kind}する</button><button type="button" class="link" data-g="back">書き直す</button></div>
+    </div>`;
+    return `<div class="guard" role="alert" tabindex="-1">
+      <h3>人が特定できる言葉が入っていませんか</h3>
+      <p>次の言葉が、${c.hits.map(h=>h.label).filter((x,i,a)=>a.indexOf(x)===i).join('や')}のように見えます。あなたや相手を守るため、「A社」「Bさん」のように書きかえるのがおすすめです。</p>
+      <ul>${c.hits.map(h=>`<li><mark>${esc(h.m)}</mark>（${h.label}）</li>`).join('')}</ul>
+      <div class="row"><button type="button" class="btn" data-g="back">書き直す</button><button type="button" class="link" data-g="send">問題ないので、このまま${kind}する</button></div>
+    </div>`;
+  }
+  /* 送る前に確かめる。問題がなければ、そのまま送る */
+  function guarded(form,v,kind,send){
+    const slot=form.querySelector('.gslot');
+    if(form.dataset.ok!==v){
+      const c=check(v);
+      if(c.crisis||c.hits.length){
+        slot.innerHTML=guardHtml(c,kind);slot.firstElementChild.focus();
+        slot.onclick=e=>{
+          const g=e.target.closest('[data-g]');if(!g)return;
+          if(g.dataset.g==='back'){slot.innerHTML='';form.querySelector('textarea').focus()}
+          else{form.dataset.ok=v;slot.innerHTML='';send()}
+        };
+        return;
+      }
+    }
+    slot.innerHTML='';send();
+  }
+
+  const reasons2=['人を傷つける内容','個人が特定できる内容','宣伝や勧誘','そのほか'];
+  const rformHtml=key=>`<form class="rform" data-rf="${esc(key)}"><fieldset><legend>運営に知らせる理由</legend>${reasons2.map((r,i)=>`<label><input type="radio" name="rr-${esc(key)}" value="${i}" ${i?'':'checked'}>${r}</label>`).join('')}</fieldset><div class="row" style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><button class="btn ghost" type="submit">知らせる</button><button class="link" type="button" data-act="rcancel">やめる</button></div><p class="small">誰が知らせたかは、投稿した人には伝わりません。</p></form>`;
+  let reporting=null;
+  const hiddenHtml=(key,rep)=>`<div class="hidden-post${rep?' rep':''}"><span>運営に知らせました。確認が終わるまで、あなたには見えないようにしています。</span><button type="button" class="rpt" data-act="unrep" data-key="${esc(key)}">元に戻す</button></div>`;
+
+  function drawBoard(){
+    const nv=p=>p.reps.filter(r=>!r.later).length;
+    const list=posts.filter(p=>mode==='all'||!nv(p));
+    ps.innerHTML=list.length?list.map(p=>{
+      if(reported.includes(p.id))return `<li class="p" data-id="${esc(p.id)}">${hiddenHtml(p.id)}</li>`;
+      const lk=liked.includes(p.id),op=open.has(p.id),mine=p.prof==='あなた';
+      return `<li class="p" data-id="${esc(p.id)}">
+        <p class="meta"><span class="nick">${esc(p.nick)}</span><span>${esc(p.prof)}</span><span class="tag">${esc(p.cat)}</span><span>${esc(p.when)}</span></p>
+        <p class="body">${esc(p.body)}</p>
+        <div class="acts">
+          <button type="button" data-act="wk" aria-pressed="${lk}">わかる ${p.wk+(lk?1:0)}</button>
+          <button type="button" data-act="open" aria-expanded="${op}">${nv(p)?`返信 ${nv(p)}件`:'返信する'}</button>
+          ${mine?'':`<button type="button" class="rpt" data-act="rep" data-key="${esc(p.id)}">運営に知らせる</button>`}
+        </div>
+        ${reporting===p.id?rformHtml(p.id):''}
+        ${mine&&!nv(p)?'<p class="small">返信が届いたら、トップページでお知らせします。見本のため、次にこのページを開くと返信が届きます。</p>':''}
+        ${op?`<ul class="reps">${p.reps.map((r,i)=>{const key=p.id+':'+i;
+          if(r.later)return '';
+          if(reported.includes(key))return `<li class="rep">${hiddenHtml(key,true)}</li>`;
+          return `<li class="rep">
+            <p class="meta"><span class="nick">${esc(r.nick)}</span>${r.exp?'<span class="badge">経験者</span>':''}<span>${esc(r.prof)}</span></p>
+            <p class="body">${esc(r.body)}</p>
+            ${mine&&r.prof!=='あなた'?`<button type="button" class="thx" data-act="thx" data-i="${i}" aria-pressed="${!!r.thx}">${r.thx?'「ありがとう」を伝えました':'ありがとうを伝える'}</button>`:r.thx?'<p class="small">相談した人から「ありがとう」が届いています</p>':''}
+            ${r.prof!=='あなた'?`<button type="button" class="rpt" data-act="rep" data-key="${esc(key)}">運営に知らせる</button>`:''}
+            ${reporting===key?rformHtml(key):''}
+          </li>`}).join('')}
+          <li><form class="rep-f" data-act="reply"><label class="small" for="r-${esc(p.id)}">あなたの経験を、そっと伝える</label><textarea id="r-${esc(p.id)}" rows="3"></textarea><div class="gslot"></div><button class="btn ghost" type="submit" style="justify-self:start">匿名で返信する</button></form></li>
+        </ul>`:''}
+      </li>`}).join(''):'<li class="empty">返信を待っている相談は、今はありません。</li>';
+  }
+  /* 返信を開いたら「読んだ」にする（トップのお知らせが消える） */
+  function markSeen(p){let ch=false;p.reps.forEach(r=>{if(r.prof!=='あなた'&&!r.seen){r.seen=true;ch=true}});if(ch)save()}
+  ps.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const li=b.closest('.p'),p=posts.find(x=>x.id===li.dataset.id);
+    const act=b.dataset.act;
+    if(act==='wk'){liked=liked.includes(p.id)?liked.filter(x=>x!==p.id):[...liked,p.id];save();drawBoard();ps.querySelector(`[data-id="${p.id}"] [data-act=wk]`).focus()}
+    if(act==='open'){open.has(p.id)?open.delete(p.id):(open.add(p.id),p.prof==='あなた'&&markSeen(p));drawBoard();const t=ps.querySelector(`[data-id="${p.id}"] textarea`);(t&&!p.reps.length?t:ps.querySelector(`[data-id="${p.id}"] [data-act=open]`)).focus()}
+    if(act==='thx'){const r=p.reps[+b.dataset.i];r.thx=!r.thx;save();drawBoard()}
+    if(act==='rep'){reporting=b.dataset.key;drawBoard();ps.querySelector('.rform input').focus()}
+    if(act==='rcancel'){const k=reporting;reporting=null;drawBoard();ps.querySelector(`[data-act=rep][data-key="${k}"]`)?.focus()}
+    if(act==='unrep'){reported=reported.filter(x=>x!==b.dataset.key);save();drawBoard();ps.querySelector(`[data-id="${p.id}"] [data-act=wk]`)?.focus()}
+  });
+  ps.addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=e.target,li=f.closest('.p'),p=posts.find(x=>x.id===li.dataset.id);
+    if(f.dataset.rf){reported=[...new Set([...reported,f.dataset.rf])];reporting=null;save();drawBoard();const h=ps.querySelector(`[data-key="${f.dataset.rf}"][data-act=unrep]`);h&&h.focus();return}
+    const t=f.querySelector('textarea');
+    const v=t.value.trim();if(!v){t.focus();return}
+    guarded(f,v,'返信',()=>{p.reps.push({nick:nicks[(p.reps.length+posts.length)%nicks.length],prof:'あなた',body:v});save();drawBoard();ps.querySelector(`[data-id="${p.id}"] textarea`)?.focus()});
+  });
+  document.getElementById('bf').addEventListener('click',e=>{
+    const b=e.target.closest('[data-b]');if(!b)return;mode=b.dataset.b;
+    document.querySelectorAll('#bf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawBoard();
+  });
+  const pf=document.getElementById('pf'),pt=document.getElementById('pt'),pe=document.getElementById('pt-err');
+  pf.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=pt.value.trim();
+    if(!v){pe.textContent='相談の内容を書いてください。一言だけでも大丈夫です。';pt.focus();return}
+    pe.textContent='';
+    guarded(pf,v,'投稿',()=>{
+      const cat=document.getElementById('pc').value;
+      posts.unshift({id:'m'+Date.now(),nick:nicks[posts.length%nicks.length],prof:'あなた',cat,when:'たった今',body:v,wk:0,reps:[{nick:'こもれび',prof:'30代前半　辞めて1年',exp:true,body:demoReply[cat]||demoReply['気持ち'],later:true}]});
+      pt.value='';delete pf.dataset.ok;save();drawBoard();ps.querySelector('.p').setAttribute('tabindex','-1');ps.querySelector('.p').focus();
+    });
+  });
+  drawBoard();
+}
+</script>
+</body>
+</html>

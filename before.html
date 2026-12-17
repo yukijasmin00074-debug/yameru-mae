@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会社にいるうちに、やること（退職日の決め方・有給・離職票・保険の準備） 辞める前に見るサイト</title>
+<meta name="description" content="会社を辞める前にやっておくと、あとで困らないこと。退職日は月末がいいのか、住民税はどうなるのか、有給休暇、離職票、傷病手当金の条件。退職予定日を入れると、その日に辞めた場合の注意点と期限が分かります。">
+<meta name="claude:search" content="退職を考えている人が、退職日を決める前に確かめることをまとめた試作デザイン。退職予定日を入れると、月末かどうかで変わる保険料の扱い、住民税の引かれ方、健康保険と年金の期限が出る。辞める前のチェックリストつき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.bf{padding-bottom:clamp(64px,31.2px,104px)}
+.bf .wrap{display:grid;gap:clamp(40px,23.4px,72px);max-width:860px}
+.dayf{background:var(--paper);border-radius:var(--r-l);padding:clamp(20px,11.7px,32px);display:grid;gap:16px}
+.dayf h2{font-size:clamp(21px,9.4px,26px)}
+.dayf .f{display:grid;gap:6px;max-width:18em}
+.out{display:grid;gap:12px}
+.cheer{background:var(--leaf);border-radius:var(--r-s);padding:14px 16px;font-weight:700;line-height:1.75;color:var(--ink)}
+.out .k{font:700 clamp(20px,9.4px,24px)/1.5 var(--mincho)}
+.pt{background:var(--bg);border-radius:var(--r-s);padding:14px 16px;display:grid;gap:4px}
+.pt b{font-weight:700}
+.pt p{font-size:15px;line-height:1.85}
+.pt.hl{background:var(--leaf)}
+.out .acts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.sec h2{font-size:clamp(23px,10.1px,29px);margin-bottom:8px}
+.sec>p{color:var(--sub);max-width:var(--read);margin-bottom:18px}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bl li{background:var(--paper);border-radius:var(--r-l);padding:16px 18px;transition:background .3s}
+.bl li.on{background:var(--leaf)}
+.bl label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.bl .chk{margin-top:1px}
+.bl b{display:block;font-weight:700;font-size:17px;line-height:1.6}
+.bl label>span span{display:block;font-size:15px;line-height:1.8;color:var(--sub);margin-top:2px}
+.tally{font-size:15px;color:var(--sub);margin-top:12px}
+.talk{background:var(--leaf);border-radius:var(--r-l);padding:clamp(18px,11.7px,26px);display:grid;gap:8px}
+.talk h2{font-size:clamp(20px,8.6px,24px)}
+.caution{font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(110 18)"><rect width="52" height="46.8" rx="4" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.75 10h50.5" stroke="var(--oak)" stroke-width="4"/><circle cx="8" cy="18" r="1.6" fill="var(--sage)"/><circle cx="20" cy="18" r="1.6" fill="var(--sage)"/><circle cx="32" cy="18" r="1.6" fill="var(--sage)"/><circle cx="44" cy="18" r="1.6" fill="var(--sage)"/><circle cx="8" cy="26" r="1.6" fill="var(--sage)"/><circle cx="20" cy="26" r="1.6" fill="var(--sage)"/><circle cx="32" cy="26" r="1.6" fill="var(--oak)"/><circle cx="44" cy="26" r="1.6" fill="var(--sage)"/><circle cx="8" cy="34" r="1.6" fill="var(--sage)"/><circle cx="20" cy="34" r="1.6" fill="var(--sage)"/><circle cx="32" cy="34" r="1.6" fill="var(--sage)"/><circle cx="44" cy="34" r="1.6" fill="var(--sage)"/></g><g transform="translate(54 52)"><rect width="46" height="31" rx="3" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 2l22 17.05 22 -17.05" fill="none" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(168 44) scale(1.2)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>会社にいるうちに、やること</h1>
+      <div class="concl"><p class="ak">結論</p><ul><li>辞める日は、<b>月末か月の途中か</b>で、その月の保険料の払い方が変わります。</li><li>会社にいるうちに、<b>有給休暇の使い方、離職票などの書類、任意継続の保険料</b>を確かめておきます。</li><li>辞めたら、<b>14日以内</b>に健康保険と年金の切り替え、任意継続にするなら<b>20日以内</b>に申し込みです。</li></ul></div>
+      <p>退職日の決め方や、会社にいるうちに頼んでおくことで、辞めたあとの手続きやお金が変わることがあります。まだ辞めると決めきれていなくても、読むだけで大丈夫です。</p>
+    </div>
+  </div>
+</section>
+
+<div class="bf">
+  <div class="wrap">
+    <section class="dayf" aria-labelledby="day-h">
+      <h2 id="day-h">退職予定日を入れてみる</h2>
+      <div class="f"><label for="day">辞める予定の日</label><input type="date" id="day"><p class="small">入れた日は、この端末の中にだけ残ります。</p></div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="c-h">
+      <h2 id="c-h">会社にいるうちに、やっておくこと</h2>
+      <p>当てはまるものだけで大丈夫です。済んだものに印をつけておけます。</p>
+      <ul class="bl" id="chk"></ul>
+      <p class="tally" id="tally"></p>
+    </section>
+
+    <section class="talk" aria-labelledby="t-h">
+      <h2 id="t-h">辞めると言い出しにくいときは</h2>
+      <p>引き止められている、辞めさせてもらえない、といったときは、各都道府県の労働局にある「総合労働相談コーナー」に無料で相談できます。予約はいらず、電話でも相談できます。</p>
+      <p>体調が限界に近いときは、退職より先に、まず休むことを考えてください。在職中に病院を受診しておくと、あとで傷病手当金の手続きがしやすくなります。</p>
+    </section>
+
+    <p class="caution">制度の内容は分かりやすくまとめたもので、会社や健康保険によって扱いが違うことがあります。見本のため、本番で公開する前に専門家の確認を受けます。</p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const K='madobe-before';
+  let st={day:'',done:[]};
+  try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+  const wd='日月火水木金土';
+  const fmt=d=>`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}）`;
+  const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+
+  /* 退職予定日 */
+  const day=document.getElementById('day'),out=document.getElementById('out');
+  day.value=st.day;
+  function draw(){
+    const d=parse(st.day);
+    if(!d){out.innerHTML='<p class="small">日付を入れると、その日に辞めた場合の注意点と、辞めたあとの期限が出ます。</p>';return}
+    const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),eom=d.getDate()===last,mo=d.getMonth()+1;
+    const ins=eom
+      ?`<div class="pt hl"><b>月末に辞める場合</b><p>会社の健康保険と厚生年金は、${mo}月の分まで続きます。保険料は会社が半分負担し、${mo}月分は給料から引かれます。会社によっては、最後の給料で2か月分が引かれることがあります。</p></div>`
+      :`<div class="pt hl"><b>月の途中で辞める場合</b><p>${mo}月の分は会社の保険ではなくなり、${mo}月分から国民健康保険と国民年金を自分で払うことになります。月末の前日に辞めても、国保と国民年金の保険料がかかるので、得になるとは限りません。どちらがよいかは、<a href="money.html">お金の目安</a>で比べてみてください。</p></div>`;
+    const jumin=mo<=5
+      ?`<div class="pt"><b>住民税（1月〜5月に辞める場合）</b><p>5月までに納める残りの住民税が、最後の給料や退職金からまとめて引かれるのが原則です。最後の手取りが少なく見えても、計算の間違いではないことが多いです。</p></div>`
+      :`<div class="pt"><b>住民税（6月〜12月に辞める場合）</b><p>残りの住民税は、あとから市区町村の納付書で自分で納めます。希望すれば、最後の給料からまとめて引いてもらうこともできます。</p></div>`;
+    const t0=new Date();t0.setHours(0,0,0,0);const left=Math.round((d-t0)/864e5);
+    const cheer=left>60?`辞める日まで、あと${left}日。ここまで、よく続けてきました。準備はひとつずつで大丈夫です。`:left>14?`あと${left}日。ゴールが見えてきました。毎日、本当におつかれさまです。`:left>1?`あと${left}日。もうひと踏ん張りです。ここまで来たあなたなら大丈夫。`:left===1?'いよいよ明日です。ここまで本当におつかれさまでした。':left===0?'今日まで、本当におつかれさまでした。よく頑張りました。':'';
+    out.innerHTML=`${cheer?`<p class="cheer">${cheer}</p>`:''}<p class="k">${d.getFullYear()}年${fmt(d)}に辞める場合</p>${ins}${jumin}
+      <div class="pt"><b>辞めたあとの期限</b><p>健康保険と年金の切り替え：${fmt(add(d,14))}ごろまで<br>任意継続の申し込み：${fmt(add(d,20))}まで</p></div>
+      <div class="acts"><button class="btn ghost" type="button" id="tonavi">この日で、辞めたあとのお金を見る</button><span class="small" id="tonavi-msg" role="status"></span></div>`;
+  }
+  day.addEventListener('change',()=>{st.day=day.value;save();draw()});
+  out.addEventListener('click',e=>{
+    if(e.target.id!=='tonavi')return;
+    try{const n=JSON.parse(localStorage.getItem('madobe-sim')||'{}');n.day=st.day;localStorage.setItem('madobe-sim',JSON.stringify(n))}catch(x){}
+    location.href='sim.html';
+  });
+  draw();
+
+  /* チェックリスト */
+  const L=[
+    ['yuukyu','有給休暇の残りを確かめる','給料明細や勤怠のシステムで確かめられます。残っていれば、退職日までに使うことを会社に相談できます。'],
+    ['rishoku','離職票を出してもらうよう頼む','失業保険の手続きに必要です。次の仕事が決まっていないなら、「離職票をお願いします」と伝えておきます。'],
+    ['riyu','辞める理由の書かれ方を確かめる','離職票の理由が「自己都合」か「会社都合」かで、失業保険を受け取り始める時期や日数が変わります。体調や家族の事情、長時間の残業などが理由なら、ハローワークで事情を話せます。'],
+    ['shobyo','体調を崩しているなら、在職中に受診する','辞めたあとも傷病手当金を受け取るには、在職中から働けない状態で、退職日に出勤していないことなどが条件です。あいさつのためだけに出勤すると、受け取れなくなることがあります。'],
+    ['byoin','通院の予定は、なるべく在職中に','辞めた翌日からは、会社の健康保険が使えません。新しい保険の手続きが済むまでの通院は、窓口で相談します。'],
+    ['shorui','会社から受け取る書類を確かめる','離職票、源泉徴収票、雇用保険被保険者証、健康保険の資格喪失証明書。いつ、どうやって届くかを聞いておくと安心です。'],
+    ['kaesu','会社から借りているものを返す','社員証、健康保険の資格確認書、パソコンや制服など。返すものの一覧をもらえると確実です。'],
+    ['ninni','任意継続にするか、考えておく','会社の健康保険を最長2年続けられる制度です。辞めた翌日から20日以内に申し込むので、保険料を事前に健康保険に聞いておくと選びやすくなります。']
+  ];
+  const ul=document.getElementById('chk'),tally=document.getElementById('tally');
+  ul.innerHTML=L.map(([id,t,s])=>`<li data-id="${id}"><label><input class="chk" type="checkbox" value="${id}"><span><b>${t}</b><span>${s}</span></span></label></li>`).join('');
+  function drawChk(){
+    ul.querySelectorAll('li').forEach(li=>{const on=st.done.includes(li.dataset.id);li.classList.toggle('on',on);li.querySelector('input').checked=on});
+    tally.textContent=st.done.length?`${L.length}つのうち${st.done.length}つ済みました。`:'全部やらなくても大丈夫です。気になったものから。';
+  }
+  ul.addEventListener('change',e=>{const v=e.target.value;st.done=e.target.checked?[...new Set([...st.done,v])]:st.done.filter(x=>x!==v);save();drawChk()});
+  drawChk();
+}
+</script>
+</body>
+</html>

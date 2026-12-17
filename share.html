@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトを人に伝える（友だちに送る・配れる1枚） 辞める前に見るサイト</title>
+<meta name="description" content="辞めようか迷っている友だちに、辞める前に見るサイトをそっと送る。産業医や保健師、人事、キャリアカウンセラーの方が渡せる印刷用の1枚。">
+<meta name="claude:search" content="「辞める前に見るサイト」を人に勧めるためのページの試作デザイン。迷っている友だちや仕事がつらそうな友だちに送るメッセージを選んでLINEやコピーで送れ、支援者が配れるA4の案内を印刷できる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.sh{padding-bottom:clamp(64px,31.2px,104px)}
+.sh .wrap{display:grid;gap:clamp(48px,27.3px,88px);max-width:900px}
+.sec{display:grid;gap:16px}
+.sec h2{font-size:clamp(23px,10.1px,29px)}
+.sec>p{color:var(--sub);max-width:var(--read)}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who label{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-s);cursor:pointer;background:var(--paper);font-size:15px;min-height:48px}
+.who input{accent-color:var(--deep);width:20px;height:20px;margin:0}
+.bubble{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);font-size:16px;line-height:1.95;white-space:pre-wrap;max-width:34em;position:relative}
+.bubble .url{color:var(--deep)}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.note{font-size:15px;color:var(--sub)}
+/* 配れる1枚 */
+.sheet{background:#FCFCFB;color:#253140;border:1px solid var(--line);border-radius:6px;aspect-ratio:210/297;max-width:520px;width:100%;padding:7% 8%;display:grid;grid-template-rows:auto auto 1fr auto;gap:5%;font-size:clamp(11px,6.2px,14px);line-height:1.75}
+.sheet .hd{display:flex;align-items:center;gap:8px;font:700 1.1em/1.4 var(--mincho);color:#3D5A73}
+.sheet .hd svg{width:2em;height:2em}
+.sheet h3{font:700 2em/1.45 var(--mincho);color:#253140}
+.sheet h3 small{display:block;font:400 .5em/1.7 var(--gothic);color:#4A5664;margin-top:.4em}
+.sheet ol{list-style:none;margin:0;padding:0;display:grid;gap:.8em;align-content:start}
+.sheet li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:.8em;border-top:1px solid #CDD4DA;padding-top:.7em}
+.sheet li b{font-weight:700;color:#3D5A73}
+.sheet .ft{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:1em;align-items:end;border-top:2px solid #8FA3B4;padding-top:1em}
+.sheet .qr{aspect-ratio:1;border:2px dashed #8FA3B4;border-radius:4px;display:grid;place-items:center;text-align:center;font-size:.8em;color:#4A5664;padding:.4em}
+.sheet .tel{font-size:.85em;color:#4A5664}
+.for{background:var(--leaf);border-radius:var(--r-l);padding:18px 22px;font-size:15px;line-height:1.85}
+@media print{
+  body *{visibility:hidden}
+  .sheet,.sheet *{visibility:visible}
+  .sheet{position:fixed;inset:0;max-width:none;width:210mm;height:297mm;border:0;border-radius:0;font-size:12.5pt;padding:18mm 20mm}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(120 40)"><rect width="52" height="35" rx="3" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 2l25 19.25 25 -19.25" fill="none" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M78 58h30M98 48l10 10-10 10" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>このサイトを、人に伝える</h1>
+      <p>辞めようか迷っていることは、まわりに相談しにくいものです。「こんなサイトがあったよ」と、そっと渡せるようにしました。</p>
+    </div>
+  </div>
+</section>
+
+<div class="sh">
+  <div class="wrap">
+    <section class="sec" aria-labelledby="f-h">
+      <h2 id="f-h">友だちに送る</h2>
+      <p>相手を急かさない言葉にしてあります。あなたの名前や、入力した内容は入りません。</p>
+      <div class="who" role="radiogroup" aria-label="送る相手">
+        <label><input type="radio" name="who" value="think" checked>辞めようか迷っている友だち</label>
+        <label><input type="radio" name="who" value="tired">仕事がつらそうな友だち</label>
+      </div>
+      <p class="bubble" id="msg"></p>
+      <div class="acts">
+        <a class="btn" id="line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="btn ghost" type="button" id="copy">メッセージをコピーする</button>
+        <button class="btn ghost" type="button" id="native" hidden>ほかのアプリで送る</button>
+      </div>
+      <p class="note" id="copied" role="status"></p>
+      <p class="sample">見本のため、URLは本番で入ります。</p>
+    </section>
+
+    <section class="sec" aria-labelledby="p-h">
+      <h2 id="p-h">配れる1枚</h2>
+      <p>働く人の相談に乗るお仕事の方へ。印刷して、そのまま渡せる案内です。</p>
+      <p class="for">産業医や保健師、キャリアカウンセラー、社会保険労務士、会社の人事や相談窓口の方などに使っていただくことを考えています。置いていただける場所があれば、本番では部数をお送りする窓口を設けます。</p>
+      <div class="sheet" id="sheet" aria-label="印刷用の案内の見本">
+        <p class="hd"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="#3D5A73" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="#3D5A73" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="#8FA3B4"/></svg>辞める前に見るサイト</p>
+        <h3>辞めようか迷ったら、<br>決める前に見るもの<small>辞めたあとのお金とやることを、先に確かめられます。辞めることを勧めるサイトではありません。</small></h3>
+        <ol>
+          <li><b>お金</b><span>失業保険がいくら、いつから出るか。貯金で何か月暮らせるか</span></li>
+          <li><b>やること</b><span>辞めた日から14日・20日の期限がある手続きの順番</span></li>
+          <li><b>次の道</b><span>転職、職業訓練、働きながら学ぶ、休職、辞めずに働き方を変える</span></li>
+          <li><b>体調がつらいとき</b><span>決める前に受診して休む。休職と傷病手当金という道</span></li>
+        </ol>
+        <div class="ft">
+          <div><p><b>辞める前に見るサイト</b>　登録なし・無料で使えます。<br>辞める予定の日と貯金を入れると、辞めたあとの見通しが分かります。入力した内容は、スマホの外に出ません。</p><p class="tel">つらいときは　よりそいホットライン 0120-279-338（24時間）</p></div>
+          <div class="qr">QRコード<br>（本番のURLで作ります）</div>
+        </div>
+      </div>
+      <div class="acts"><button class="btn" type="button" id="print">この1枚を印刷する</button><span class="note">A4縦で印刷されます。</span></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const URL_TOP='https://（本番のURL）/',URL_PATHS='https://（本番のURL）/paths.html';
+  const M={
+    think:['辞める前に見ておくといいことが、まとまったサイトがあったので送っておくね。','辞めたら貯金で何か月暮らせるかとか、転職以外の道とか。','決めるのはまだ先でも、見るだけで大丈夫そうだったよ。',URL_TOP],
+    tired:['最近しんどそうだったから、送っておくね。','辞めるかどうかの前に、休職とか働き方を変える道もまとめてあるサイト。','返事はいらないよ。気が向いたときにでも。',URL_PATHS]
+  };
+  const msg=document.getElementById('msg'),line=document.getElementById('line'),copied=document.getElementById('copied');
+  const text=()=>M[document.querySelector('[name=who]:checked').value].join('\n');
+  function draw(){
+    const m=M[document.querySelector('[name=who]:checked').value];
+    msg.textContent=m.slice(0,3).join('\n')+'\n';
+    const u=document.createElement('span');u.className='url';u.textContent=m[3];msg.appendChild(u);
+    line.href='https://line.me/R/share?text='+encodeURIComponent(text());
+    copied.textContent='';
+  }
+  document.querySelector('.who').addEventListener('change',draw);
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(text());copied.textContent='コピーしました。メールやメッセージに貼りつけて送れます。'}
+    catch(e){const r=document.createRange();r.selectNodeContents(msg);const s=getSelection();s.removeAllRanges();s.addRange(r);copied.textContent='メッセージを選びました。コピーして使ってください。'}
+  });
+  const nb=document.getElementById('native');
+  if(navigator.share){nb.hidden=false;nb.addEventListener('click',()=>navigator.share({text:text()}).catch(()=>{}))}
+  document.getElementById('print').addEventListener('click',()=>window.print());
+  draw();
+}
+</script>
+</body>
+</html>

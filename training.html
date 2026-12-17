@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職業訓練とは？種類・お金・申し込みの流れ 辞める前に見るサイト</title>
+<meta name="description" content="職業訓練（ハロートレーニング）とは何かを、やさしく説明します。公共職業訓練と求職者支援訓練の違い、受け取れるお金、申し込みから受講までの流れ。">
+<meta name="claude:search" content="職業訓練（ハロートレーニング）とは何かを、退職後の人向けにやさしく説明するページの試作デザイン。公共職業訓練と求職者支援訓練の違いの比較表、2つの質問で自分に合う訓練が分かる案内、分野の例、申し込みから受講までの流れ、体調が不安なときの考え方がある、やさしい緑の解説ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.sec{padding-block:clamp(48px,27.3px,88px);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(25px,10.9px,32px);margin-bottom:14px}
+.sec .lead{max-width:var(--read);margin-bottom:clamp(24px,11.7px,36px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sage);border-bottom:1px solid var(--line)}
+.facts div{padding:22px 20px 22px 0;display:grid;gap:4px;align-content:start}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts dt{font-size:15px;color:var(--sub)}
+.facts dd{margin:0;font:700 clamp(22px,10.1px,28px)/1.4 var(--mincho)}
+.facts small{display:block;font:14px/1.7 var(--gothic);color:var(--sub);margin-top:4px}
+.cmp th[scope=col]{width:40%}
+.cmp tbody th{width:20%;color:var(--sub);font-size:15px}
+.cmp thead th{font:700 18px/1.5 var(--mincho);color:var(--ink)}
+.which{background:var(--leaf);border-radius:var(--r-l);padding:clamp(20px,11.7px,32px);display:grid;gap:18px;margin-top:clamp(28px,15.6px,40px);max-width:760px}
+.which h3{font-size:21px}
+.which .q{display:grid;gap:10px}
+.which .ans{background:var(--paper);border-radius:var(--r-s);padding:18px 20px;display:grid;gap:6px}
+.which .ans b{font:700 19px/1.5 var(--mincho)}
+.fields{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,15.6px,48px)}
+.fields li{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:4px}
+.fields b{font:700 19px/1.5 var(--mincho)}
+.fields span{font-size:15px;color:var(--sub);line-height:1.8}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--sage);display:grid;place-items:center;font:700 18px/1 var(--mincho);color:var(--deep);background:var(--bg)}
+.steps li::after{content:"";position:absolute;left:20px;top:44px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-weight:700;font-size:18px;margin-top:6px}
+.steps span{font-size:15px;color:var(--sub);line-height:1.8}
+.worry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,19.5px,72px)}
+.worry ul{margin:0;padding-left:1.2em;display:grid;gap:10px}
+.next{background:var(--paper);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;gap:10px;align-content:start}
+.next h3{font-size:20px}
+@media all{.cmp tbody th,.cmp th[scope=col]{width:auto}}
+@media all{.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.worry{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(74 50)"><path d="M0 4q12-5 24 1q12-6 24-1v30q-12-5-24 1q-12-6-24-1z" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 5v30" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="128" y="16" width="56" height="36" rx="3" fill="var(--leaf)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 27h28M136 35h36" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>職業訓練って、なに？</h1>
+      <div class="concl"><p class="ak">結論</p><ul><li>職業訓練は、受講料が原則無料で、<b>3〜6か月</b>ほどで仕事の技術を学べる国の制度です。</li><li>失業保険を受けながら通えて、訓練中は給付日数が終わっても延びることがあります。</li><li>申し込みから始まるまで<b>1〜2か月</b>かかります。働きながら学ぶ方法と比べてから選びましょう。</li></ul></div>
+      <p>職業訓練（ハロートレーニング）は、仕事に役立つ技能を無料で学べる国の制度です。失業保険を受け取りながら通えることもあります。すぐに申し込まなくても大丈夫。まずは、どんなものかを知るところから。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t1">
+  <div class="wrap">
+    <h2 id="t1">ひとことで言うと</h2>
+    <p class="lead">次の仕事に向けて、学校のように通って（またはオンラインで）技能を身につける仕組みです。申し込みは、住んでいる地域のハローワークでします。</p>
+    <dl class="facts">
+      <div><dt>受講料</dt><dd>原則無料<small>テキスト代などは自分で払います</small></dd></div>
+      <div><dt>期間</dt><dd>2か月〜2年<small>多くは3〜6か月のコースです</small></dd></div>
+      <div><dt>申し込み先</dt><dd>ハローワーク<small>コース選びの相談からできます</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t2">
+  <div class="wrap">
+    <h2 id="t2">2つの種類があります</h2>
+    <p class="lead">失業保険を受け取れるかどうかで、主に使う訓練が分かれます。</p>
+    <div class="scroll">
+      <table class="cmp stack">
+        <thead><tr><td></td><th scope="col">公共職業訓練</th><th scope="col">求職者支援訓練</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">主な対象</th><td>失業保険を受け取れる人</td><td>失業保険を受け取れない人（加入期間が足りない、受け取り終わった など）</td></tr>
+          <tr><th scope="row">期間</th><td>3か月〜2年</td><td>2〜6か月</td></tr>
+          <tr><th scope="row">実施するところ</th><td>国や都道府県、委託を受けた民間の学校</td><td>国に認定された民間の学校</td></tr>
+          <tr><th scope="row">受け取れるお金</th><td>失業保険に加えて、受講手当（1日500円、上限あり）と交通費。訓練が終わるまで失業保険が延びることがあります</td><td>条件を満たすと、職業訓練受講給付金（月10万円）と交通費</td></tr>
+          <tr><th scope="row">知っておきたいこと</th><td>自分の都合で辞めた場合でも、訓練を始めると給付制限がなくなります</td><td>給付金を受け取るには、収入や出席率（原則すべて出席）などの条件があります</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="which" aria-labelledby="w-title">
+      <h3 id="w-title">あなたに合うのはどちら？</h3>
+      <div class="q">
+        <p>失業保険を受け取れますか（または、今受け取っていますか）？</p>
+        <div class="sub" role="group" aria-label="失業保険を受け取れるか" id="wq" style="margin:0">
+          <button type="button" aria-pressed="false" data-a="yes">はい</button>
+          <button type="button" aria-pressed="false" data-a="no">いいえ</button>
+          <button type="button" aria-pressed="false" data-a="unk">わからない</button>
+        </div>
+      </div>
+      <div class="ans" id="wa" aria-live="polite" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t3">
+  <div class="wrap">
+    <h2 id="t3">どんなことが学べる？</h2>
+    <p class="lead">地域によって開かれるコースは違います。たとえば、こんな分野があります。</p>
+    <ul class="fields">
+      <li><b>IT・Web</b><span>Webサイト制作、プログラミングの基礎、ネットワーク管理</span></li>
+      <li><b>事務・経理</b><span>パソコン事務、簿記、医療事務。表計算ソフトの資格を目指すコースも</span></li>
+      <li><b>デザイン</b><span>グラフィックデザイン、Webデザイン、動画編集</span></li>
+      <li><b>介護・福祉</b><span>介護職員初任者研修、実務者研修。資格が取れるコースが多い分野です</span></li>
+      <li><b>ものづくり・建築</b><span>電気設備、CAD、溶接など。実習が中心です</span></li>
+      <li><b>オンラインで学ぶ</b><span>求職者支援訓練には、家で受けられるeラーニングのコースもあります</span></li>
+    </ul>
+    <p class="sample" style="margin-top:16px">分野とコースの内容は見本です。</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4">申し込みから受講までの流れ</h2>
+    <p class="lead">申し込んでから訓練が始まるまで、1〜2か月ほどかかります。募集の時期はコースごとに決まっているので、早めに眺めておくと安心です。</p>
+    <ol class="steps">
+      <li><div><b>ハローワークで相談する</b><span>どんな仕事に就きたいか、まだ決まっていなくても相談できます。</span></div></li>
+      <li><div><b>説明会や見学に行く</b><span>学校の雰囲気や、通う時間を確かめます。</span></div></li>
+      <li><div><b>申し込む</b><span>ハローワークで受講申込書を出します。</span></div></li>
+      <li><div><b>選考を受ける</b><span>面接や簡単な筆記試験があります。人気のコースは倍率が高めです。</span></div></li>
+      <li><div><b>受講を始める</b><span>合格したら、受講の手続きをして通い始めます。</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="t5">
+  <div class="wrap worry">
+    <div>
+      <h2 id="t5">体調が不安なときは</h2>
+      <p class="lead" style="margin-bottom:16px">職業訓練は、毎日決まった時間に通うのが基本です。まだ朝起きるのがつらい時期なら、無理に始めなくて大丈夫です。</p>
+      <ul>
+        <li>失業保険を受け取れる期間を延ばしておけば、体調が戻ってから訓練を考えられます</li>
+        <li>短いコースや、オンラインのコースから始める方法もあります</li>
+        <li>通院中なら、主治医に相談してから申し込むと安心です</li>
+      </ul>
+    </div>
+    <div class="next">
+      <h3>その前に、家で少しずつ</h3>
+      <p class="small">業種ごとのコースの例は<a href="jobs.html">業種を変える道</a>にまとめています。このサイトの「学ぶ」では、パソコンの基本やAIの使い方を、1回5〜10分で学べます。訓練の前の準備運動にどうぞ。</p>
+      <p><a class="btn ghost" href="learn.html">学ぶを開く</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><p class="sample" style="padding-block:8px 64px">制度の内容は2026年12月時点の情報をもとにした見本です。受講手当などの金額と条件は要確認です。最新の条件は、ハローワークで確かめてください。</p></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+  const q=document.getElementById('wq'),a=document.getElementById('wa');
+  const A={
+    yes:['公共職業訓練が中心です','失業保険を受け取りながら通えます。自分の都合で辞めた場合でも、訓練を始めると給付制限がなくなります。受け取りが終わる前に申し込むのがポイントです。'],
+    no:['求職者支援訓練が使えます','条件を満たせば、月10万円の給付金を受け取りながら通えます。収入や家族の資産などの条件があるので、ハローワークで確かめましょう。'],
+    unk:['まずはお金の目安で','加入期間と辞めた理由で、受け取れるかが変わります。「お金の目安」で確かめるか、ハローワークで聞いてみてください。']
+  };
+  q.addEventListener('click',e=>{
+    const b=e.target.closest('[data-a]');if(!b)return;
+    q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    const [h,t]=A[b.dataset.a];
+    a.hidden=false;a.innerHTML='<b></b><p></p>'+(b.dataset.a==='unk'?'<p><a href="money.html">お金の目安を計算する</a></p>':'');
+    a.querySelector('b').textContent=h;a.querySelector('p').textContent=t;
+  });
+}
+</script>
+</body>
+</html>

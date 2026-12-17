@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業種を変える道（働きながら学んで、未経験から選び直す） 辞める前に見るサイト</title>
+<meta name="description" content="今と違う業種に移りたい人へ。データアナリスト、AIを使う事務・企画、事務、経理、Web制作、IT、介護の仕事の中身と、働きながら学ぶ方法を、知る・試す・学ぶ・就くの順に並べました。">
+<meta name="claude:search" content="業種を変えたい人のためのページの試作デザイン。知る・試す・学ぶ・就くの4段階と、業種ごとのカード（仕事の中身、向いている人、職業訓練のコース例、期間、資格、動画へのリンク）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.jb{padding-bottom:64px}
+.jb .wrap{display:grid;gap:44px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps li{background:var(--paper);border-radius:var(--r-s);padding:10px 6px;text-align:center;display:grid;gap:2px;border-top:3px solid var(--sage)}
+.steps li:last-child{border-top-color:var(--oak)}
+.steps b{font:700 18px/1.4 var(--mincho)}
+.steps span{font-size:13.5px;line-height:1.5;color:var(--sub)}
+.blk h2{font-size:25px;margin-bottom:8px}
+.blk>p.s{color:var(--sub);margin-bottom:16px}
+.jl{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.jc{background:var(--paper);border-radius:var(--r-l);padding:20px;display:grid;gap:12px;scroll-margin-top:16px}
+.jc h3{font-size:23px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.jc .hot{font:700 13.5px/1 var(--gothic);color:var(--ink);background:var(--oak-soft);border-radius:999px;padding:6px 10px}
+.jc .one{color:var(--sub);line-height:1.8}
+.jc dl{margin:0;display:grid;gap:10px}
+.jc dt{font:700 14.5px/1.4 var(--gothic);color:var(--deep)}
+.jc dd{margin:2px 0 0;line-height:1.8}
+.jc .facts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jc .facts2 div{background:var(--bg);border-radius:var(--r-s);padding:8px 12px}
+.jc .facts2 span{display:block;font-size:13.5px;color:var(--sub)}
+.jc .facts2 b{font-size:16px;font-weight:700}
+.jc .go{display:flex;flex-wrap:wrap;gap:8px 14px;border-top:1px solid var(--line);padding-top:12px}
+.jc .go .btn{flex:1 1 auto}
+.ask{background:var(--leaf);border-radius:var(--r-l);padding:18px 20px;display:grid;gap:8px}
+.ask h2{font-size:21px}
+.ask ul{margin:0;padding-left:1.2em;line-height:1.9}
+.caution{font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(70 26)"><path d="M0 60h22V40h22V20h22V0h20" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="-6" r="8" fill="var(--c-sun)"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
+      <h1>業種を変える道</h1>
+      <div class="concl"><p class="ak">結論</p><ul><li>違う業種には、働きながら<b>知る → 試す → 学ぶ</b>の順で進むと移りやすくなります。</li><li>いまどの業種でも求められるのは、<b>AIの使い方とデータを読む力</b>です。</li><li>辞める前1年以内に教育訓練を受けると、自分の都合で辞めても失業保険の給付制限がなくなります。</li></ul></div>
+      <p>今と違う業種に移ってもいい。働きながら学んで、合うかどうかを確かめてから移れます。知る、試す、学ぶ、就く。この順番で進めると、入ってから「こんなはずじゃなかった」が減ります。</p>
+    </div>
+  </div>
+</section>
+
+<div class="jb">
+  <div class="wrap">
+    <ol class="steps" aria-label="業種を変える4つの段階">
+      <li><b>知る</b><span>動画で<br>中身を</span></li>
+      <li><b>試す</b><span>説明会や<br>見学で</span></li>
+      <li><b>学ぶ</b><span>働きながら<br>eラーニング</span></li>
+      <li><b>就く</b><span>新しい<br>業種へ</span></li>
+    </ol>
+
+    <section class="blk" aria-labelledby="jl-h">
+      <h2 id="jl-h">業種ごとの道</h2>
+      <p class="s">「知る」「試す」「学ぶ」は、働きながらできます。本格的に学び直したいときは、職業訓練という方法もあります。</p>
+      <ul class="jl" id="jl"></ul>
+    </section>
+
+    <section class="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">説明会や見学で、確かめたいこと</h2>
+      <ul>
+        <li>訓練を終えた人は、どんな仕事に就いているか</li>
+        <li>毎日の時間割と、宿題の量</li>
+        <li>自分の年齢や経験で、ついていけそうか</li>
+        <li>就職の相談に、どこまで乗ってもらえるか</li>
+      </ul>
+      <p class="small">説明会の日程は、ハローワークか、都道府県の職業訓練の案内で調べられます。</p>
+    </section>
+
+    <p class="caution">コースの期間や資格は一般的な例です。地域や時期によって、開かれているコースは違います。見本のため、本番で公開する前に内容を確かめます。</p>
+  </div>
+</div></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const J=[
+    {id:'data',t:'データアナリスト',v:6,hot:1,one:'売上や利用者の数字を整理し、グラフにして「次に何をするとよいか」を提案します。どの業種にもある仕事です。',fit:'数字の変化に「なぜ？」と思える人。分かりやすく説明するのが好きな人。',ln:['data','データを読む力'],ln2:['ds','データサイエンス入門'],deep:'データ分析・Pythonの専門講座、職業訓練のIT系コース',per:'働きながら3〜6か月',cert:'統計検定、G検定、Python関連の試験など'},
+    {id:'aiwork',t:'AIを使う事務・企画',v:7,hot:1,one:'議事録の要約、資料の下書き、問い合わせの整理などを、AIと一緒に速く、正確に進めます。今の職場のまま始められることも。',fit:'今のやり方を「もっと楽にできないか」と考えるのが好きな人。',ln:['ai','AIの使い方：はじめの一歩'],ln2:['aiw','今の仕事で、AIを使ってみる'],deep:'生成AIの活用講座（教育訓練給付の対象もあり）',per:'働きながら1〜2か月',cert:'生成AIパスポート、G検定など'},
+    {id:'it',t:'IT・プログラマー',v:4,one:'仕様をもとにプログラムを書き、動かして確かめ、直します。チームで進めることが多い仕事です。',fit:'うまくいかない原因を探すのが苦にならない人。学び続けられる人。',ln:['data','データを読む力（Pythonの最初の1行）'],deep:'プログラミングスクール、職業訓練のプログラミングのコース',per:'4〜6か月',cert:'ITパスポート、基本情報技術者など'},
+    {id:'web',t:'Web制作',v:2,one:'お客さんの要望を聞いて、Webサイトをデザインし、コードで形にします。',fit:'細かい調整が苦にならない人。作ったものが形になるのが好きな人。',ln:['pc','PCの基本スキル'],deep:'Webデザインの講座、職業訓練のWebデザインのコース',per:'4〜6か月',cert:'Webクリエイター能力認定試験など'},
+    {id:'keiri',t:'経理',v:5,one:'お金の出入りを記録し、月ごと・年ごとに数字をまとめます。AIや自動化で、作業の中身が変わりつつある仕事です。',fit:'数字の細かいずれに気づける人。締め切りを守ってこつこつ進められる人。',ln:['pc','PCの基本スキル（表計算）'],deep:'簿記の講座（教育訓練給付の対象もあり）、職業訓練の経理コース',per:'3〜6か月',cert:'日商簿記3級・2級'},
+    {id:'jimu',t:'一般事務',v:1,one:'書類の作成、データの入力、電話や来客の対応。会社の仕事を、決まった手順で支えます。',fit:'正確さが苦にならない人。同じ作業を丁寧に続けられる人。',ln:['pc','PCの基本スキル'],ln2:['aiw','今の仕事で、AIを使ってみる'],deep:'事務・パソコンの講座、職業訓練の事務コース',per:'1〜4か月',cert:'MOS、日商PC検定など'},
+    {id:'kaigo',t:'介護',v:3,one:'食事や入浴、着替えの手伝いなど、利用者さんの暮らしを支えます。人が足りず、未経験からの採用も多い業種です。',fit:'人の役に立っている実感がほしい人。相手のペースに合わせられる人。',deep:'介護職員初任者研修（通信と通学の組み合わせで、働きながらも取れる）',per:'1〜4か月',cert:'介護職員初任者研修、実務者研修'}
+  ];
+  document.getElementById('jl').innerHTML=J.map(j=>`<li class="jc" id="${j.id}" tabindex="-1">
+    <h3>${j.t}${j.hot?'<span class="hot">いま求められる</span>':''}</h3><p class="one">${j.one}</p>
+    <dl><div><dt>向いている人</dt><dd>${j.fit}</dd></div>${j.ln?`<div><dt>働きながら、このサイトで学ぶ</dt><dd><a href="learn.html#c-${j.ln[0]}">${j.ln[1]}</a>${j.ln2?`、<a href="learn.html#c-${j.ln2[0]}">${j.ln2[1]}</a>`:''}</dd></div>`:''}<div><dt>本格的に学ぶなら</dt><dd>${j.deep}</dd></div></dl>
+    <div class="facts2"><div><span>期間の目安</span><b>${j.per}</b></div><div><span>取れる資格の例</span><b>${j.cert}</b></div></div>
+    <div class="go"><a class="btn ghost" href="learn.html#l-jobs-${j.v}">知る：仕事の動画を見る</a>${j.ln?`<a class="btn" href="learn.html#c-${j.ln[0]}">学ぶ：講座を始める</a>`:''}</div>
+  </li>`).join('');
+}
+</script>
+</body>
+</html>

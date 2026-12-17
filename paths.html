@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仕事を辞める前に、次の道を比べる（転職・職業訓練・休職・働きながら学ぶ） 辞める前に見るサイト</title>
+<meta name="description" content="辞めて転職する、働きながら転職先を探す、職業訓練を受ける、働きながら学ぶ、休職する、辞めずに働き方を変える。それぞれのお金・期間・条件・向いている人を同じ形で比べられます。">
+<meta name="claude:search" content="仕事を辞めるか迷っている人が、転職・働きながらの転職活動・職業訓練・働きながら学ぶ・休職・辞めずに働き方を変える、の6つの道を比べる試作デザイン。比較表と、道ごとの詳しい説明、次の一歩へのリンクがある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3D5A73">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="fit.js"></script>
+<style>
+.pa{padding-bottom:clamp(64px,31.2px,104px)}
+.pa .wrap{display:grid;gap:clamp(40px,23.4px,64px)}
+.care{background:var(--leaf);border-radius:var(--r-l);padding:clamp(18px,11.7px,26px);display:grid;gap:8px;max-width:860px}
+.care h2{font-size:clamp(19px,8.6px,23px)}
+.care p{font-size:15px;line-height:1.85}
+.blk h2{font-size:clamp(23px,10.1px,29px);margin-bottom:8px}
+.blk>p.s{color:var(--sub);max-width:var(--read);margin-bottom:18px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
+.cmp th,.cmp td{text-align:start;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:14px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--line)}
+.cmp tbody th{font:700 17px/1.5 var(--mincho);min-width:9em}
+.cmp tbody th a{color:var(--ink);text-decoration:none}
+.cmp tbody th a:hover{color:var(--deep);text-decoration:underline}
+.cmp td b{font-weight:700}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pc{background:var(--paper);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(20px,15.6px,40px);scroll-margin-top:20px}
+.pc .h{grid-column:1/-1;display:grid;gap:6px}
+.pc h3{font-size:clamp(21px,9.4px,26px)}
+.pc .lead{color:var(--sub);font-size:15px}
+.pc h4{font-size:15px;color:var(--deep);font-weight:700;margin-bottom:4px;font-family:var(--gothic)}
+.pc ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.85;display:grid;gap:2px}
+.pc .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.tojobs{background:var(--oak-soft);border-radius:var(--r-s);padding:12px 16px;line-height:1.8}
+.caution{font-size:15px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px;max-width:860px}
+@media all{.pc{grid-template-columns:minmax(0,1fr)}}
+@media all{.cmp th,.cmp td{border:0;padding:3px 0}.cmp td{padding-inline-start:7.5em}.cmp tbody th{padding-bottom:6px}.cmp tr{border-bottom:1px solid var(--line);padding-block:14px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
+      辞める前に見るサイト
+    </a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
+      <a href="paths.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
+      <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <div>
+      <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><path d="M0 92q70-10 110-36t90-30" fill="none" stroke="var(--oak-soft)" stroke-width="12" stroke-linecap="round"/><g transform="translate(120 16)"><path d="M14 0v70" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10h30l6 6-6 6H14z" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30H-10l-6 6 6 6h24z" fill="var(--leaf)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      <h1>次の道を比べる</h1>
+      <div class="concl"><p class="ak">結論</p><ul><li>お金の不安が大きいなら、<b>働きながら探す・働きながら学ぶ</b>がいちばん安全です。</li><li>辞めて探すなら、失業保険が出るまでの<b>2〜3か月分の生活費と保険料など</b>を、貯金で用意しておきます。</li><li>心身が限界なら、決める前に<b>休職</b>という道もあります。</li></ul></div>
+      <p>今の仕事がつらいとき、道は「辞めて転職する」だけではありません。お金、期間、条件、向いている人を、同じ形で並べました。どれが正解かは人によって違います。</p>
+    </div>
+  </div>
+</section>
+
+<div class="pa">
+  <div class="wrap">
+    <section class="care" aria-labelledby="care-h">
+      <h2 id="care-h">体調がつらいときは、決める前に休むことも</h2>
+      <p>眠れない、朝起きられない、涙が止まらない。そんな状態のときは、大きな決断をする前に、まず病院を受診して休むことを考えてください。会社に籍を置いたまま休む「休職」なら、傷病手当金を受け取りながら、落ち着いてから次の道を考えられます。</p>
+    </section>
+
+    <p class="tojobs">業種を変えたい方は、<a href="jobs.html">業種を変える道</a>に、仕事の中身と、働きながらの学び方を業種ごとにまとめています。</p>
+
+    <section class="blk" aria-labelledby="cmp-h">
+      <h2 id="cmp-h">6つの道を並べると</h2>
+      <p class="s">金額は目安です。あなたの場合の金額は<a href="sim.html">お金の見通し</a>で計算できます。</p>
+      <table class="cmp stack">
+        <thead><tr><th scope="col">道</th><th scope="col">その間の収入</th><th scope="col">期間の目安</th><th scope="col">お金の負担</th><th scope="col">向いている人</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </section>
+
+    <section class="blk" aria-labelledby="dt-h">
+      <h2 id="dt-h">それぞれの道</h2>
+      <ul class="cards" id="cards"></ul>
+    </section>
+
+    <p class="caution">制度の内容は分かりやすくまとめたもので、すべての条件ではありません。休職の制度は会社ごとに違うので、就業規則を確かめてください。見本のため、本番で公開する前に専門家の確認を受けます。</p>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fname">辞める前に見るサイト</p>
+      <p>辞めたあとが、先に見える。</p>
+    </div>
+    <nav aria-label="サイト内のページ">
+      <h2>ページ</h2>
+      <div class="fpages">
+        <a href="index.html">トップ</a>
+        <a href="sim.html">お金の見通し</a>
+        <a href="money.html">お金の目安</a>
+        <a href="before.html">会社にいるうちに、やること</a>
+        <a href="paths.html">次の道を比べる</a>
+        <a href="jobs.html">業種を変える道</a>
+        <a href="learn.html">学ぶ</a>
+        <a href="training.html">職業訓練</a>
+        <a href="voices.html">みんなの声</a>
+        <a href="share.html">人に伝える</a>
+      </div>
+    </nav>
+    <div class="fhelp">
+      <h2>相談先</h2>
+      <dl>
+        <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
+        <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+      </dl>
+    </div>
+    <div class="fmeta">
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const P=[
+    {id:'work-learn',t:'働きながら学ぶ',inc:'今の給料が続く',per:'数週間〜1年ほど',cost:'講座によって違う。<b>教育訓練給付</b>で学費の一部が戻ることがある',fit:'今すぐ辞めなくてもいい人、次の仕事を決める前に試してみたい人',
+      lead:'辞めるかどうかを決める前に、AIの使い方やデータの読み方など、いま求められるスキルを学んでおく道です。今の仕事で試せるので仕事の幅が広がり、自分に合う仕事も見えてきます。',
+      good:['収入を保ったまま準備できる','今の仕事で試せて、社内での評価や任される仕事が変わることも','学んでみて、向き不向きを確かめられる'],care:['疲れている時期は、無理をしない','講座が教育訓練給付の対象かを、先に確かめる'],
+      go:[['learn.html','AIとデータを学び始める','btn'],['learn.html#c-jobs','次の仕事の中身を知る','btn ghost']]},
+    {id:'quit-job',t:'辞めてから転職先を探す',inc:'失業保険（辞める前の給料のおよそ5〜8割）。自分の都合で辞めた場合、最初の振り込みは辞めてから2か月半ほど先',per:'人による。失業保険は90日〜',cost:'国保・国民年金・住民税を自分で払う。<b>貯金が必要</b>',fit:'今の仕事を続けながらでは、心身がもたない人',
+      lead:'時間をかけて次を選べる一方で、収入が減り、貯金を使いながらの活動になります。',
+      good:['時間をかけて、面接や職場見学ができる','気持ちを立て直す時間がとれる'],care:['失業保険が出るまでの生活費を、先に確かめておく','空白の期間が長くなると、不安が大きくなりやすい'],
+      go:[['sim.html','貯金で何か月暮らせるか見る','btn'],['learn.html#c-jobs','次の仕事の中身を知る','btn ghost']]},
+    {id:'work-job',t:'働きながら転職先を探す',inc:'今の給料が続く',per:'人による',cost:'ほとんど変わらない',fit:'体力と時間に、まだ少し余裕がある人',
+      lead:'収入の心配がいちばん少ない道です。ただ、仕事の後に活動する体力と時間が必要です。',
+      good:['お金の不安がなく、落ち着いて選べる','次が決まってから辞めれば、空白の期間がない'],care:['疲れていると、面接の準備が負担になる','有給休暇を面接にあてる段取りが必要'],
+      go:[['learn.html#c-self','自己分析のワークをする','btn'],['learn.html#c-jobs','次の仕事の中身を知る','btn ghost']]},
+    {id:'train',t:'辞めて職業訓練を受ける',inc:'失業保険（訓練を受け始めると給付制限がなくなる）。受け取れない人は、条件を満たせば月10万円の給付金',per:'3か月〜2年（多くは3〜6か月）',cost:'受講料は原則無料。テキスト代などは自分で払う',fit:'未経験の仕事に挑戦したい人、学び直しの場がほしい人',
+      lead:'国の制度で、Web制作、事務、介護、プログラミングなどを無料で学べます。転職ではなく、まず学ぶという道です。',
+      good:['未経験の分野に、基礎から挑戦できる','同じような境遇の仲間ができる','訓練中は失業保険の期間が延びることがある'],care:['申し込みに締め切りと選考がある','毎日決まった時間に通う必要がある'],
+      go:[['training.html','職業訓練を知る','btn'],['sim.html','職業訓練を選んだ場合のお金を見る','btn ghost']]},
+    {id:'leave',t:'休職する',inc:'病気やけがで働けないとき、傷病手当金（給料のおよそ3分の2）',per:'会社の制度による。傷病手当金は通算1年6か月まで',cost:'健康保険と厚生年金は続く（保険料は払う）',fit:'体調を崩していて、今は大きな決断をする元気がない人',
+      lead:'会社に籍を置いたまま、治療と休養に専念する道です。戻るか、辞めるかは、回復してから決められます。',
+      good:['収入が途切れにくい','保険や年金の手続きが変わらない','回復してから、落ち着いて決められる'],care:['医師の診断が必要','休職できる期間や条件は会社ごとに違う（就業規則を確かめる）'],
+      go:[['before.html','辞める前にやっておくことを見る','btn ghost']]},
+    {id:'stay',t:'辞めずに、働き方を変える',inc:'今の給料が続く（時短勤務なら減ることも）',per:'相談から数週間〜',cost:'ほとんど変わらない',fit:'仕事そのものより、部署・人間関係・働く時間がつらい人',
+      lead:'異動、配置換え、時短勤務、在宅勤務など、会社の中で変えられることがあるかもしれません。',
+      good:['これまでの経験と収入を保てる','合わなければ、あとから別の道も選べる'],care:['相談できる相手がいない場合は、社外の窓口も使える','同じ職場に残ることがつらい場合は、無理をしない'],
+      go:[['learn.html#c-self','自分が疲れにくい働き方を考える','btn ghost']],
+      more:'相談先：上司、人事、産業医や保健師。社外なら、各都道府県の労働局の「総合労働相談コーナー」（無料）。'}
+  ];
+  document.getElementById('tb').innerHTML=P.map(p=>`<tr><th scope="row"><a href="#${p.id}">${p.t}</a></th><td data-l="その間の収入">${p.inc}</td><td data-l="期間の目安">${p.per}</td><td data-l="お金の負担">${p.cost}</td><td data-l="向いている人">${p.fit}</td></tr>`).join('');
+  document.getElementById('cards').innerHTML=P.map(p=>`<li class="pc" id="${p.id}" tabindex="-1">
+    <div class="h"><h3>${p.t}</h3><p class="lead">${p.lead}</p></div>
+    <div><h4>よいところ</h4><ul>${p.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div><h4>気をつけること</h4><ul>${p.care.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    ${p.more?`<p class="small" style="grid-column:1/-1">${p.more}</p>`:''}
+    <div class="go">${p.go.map(g=>`<a class="${g[2]}" href="${g[0]}">${g[1]}</a>`).join('')}</div>
+  </li>`).join('');
+}
+</script>
+</body>
+</html>
