@@ -91,5 +91,17 @@
     return n;
   };
 
+  /* 例で見る：条件ごとの計算の例（実在の人の記録ではない） */
+  Y.CASE_DAY='2027-03-31';
+  Y.CASES=[
+    {t:'貯金40万円で、自分の都合で辞めて転職活動をする',age:26,inc:280,per:1,sav:40,liv:11,why:'self',path:'job'},
+    {t:'貯金60万円で、自分の都合で辞めて転職活動をする',age:29,inc:300,per:1,sav:60,liv:12,why:'self',path:'job'},
+    {t:'貯金90万円で、自分の都合で辞めて転職活動をする',age:28,inc:320,per:1,sav:90,liv:12,why:'self',path:'job'},
+    {t:'辞める前に教育訓練の講座を終えてから、自分の都合で辞める',age:30,inc:350,per:1,sav:120,liv:13,why:'self',path:'job',pre:true},
+    {t:'自分の都合で辞めて、職業訓練を受ける',age:33,inc:450,per:2,sav:200,liv:15,why:'self',path:'train'},
+    {t:'体調で辞めて、傷病手当金を受けながら休む',age:35,inc:400,per:2,sav:150,liv:13,why:'health',path:'rest',sick:true},
+    {t:'会社の都合で辞めて、転職活動をする',age:31,inc:500,per:2,sav:180,liv:15,why:'company',path:'job'}
+  ];
+
   window.Yameru=Y;
 })();

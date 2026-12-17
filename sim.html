@@ -131,7 +131,7 @@
       <a href="sim.html" aria-current="page"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
       <a href="paths.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13L6 6M12 13l6-7M12 13V4"/></svg><span class="nl">次の道</span></a>
       <a href="learn.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg><span class="nl">学ぶ</span></a>
-      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg><span class="nl">みんなの声</span></a>
+      <a href="voices.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span class="nl">例で見る</span></a>
       <a href="before.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10l2 2 4-4M9 16h6"/></svg><span class="nl">辞める準備</span></a>
     </nav>
   </div>
@@ -228,7 +228,7 @@
         <a href="jobs.html">業種を変える道</a>
         <a href="learn.html">学ぶ</a>
         <a href="training.html">職業訓練</a>
-        <a href="voices.html">みんなの声</a>
+        <a href="voices.html">例で見る</a>
         <a href="share.html">人に伝える</a>
       </div>
     </nav>
@@ -244,7 +244,7 @@
       <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
       <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a>　<a href="index.html#help">つらいときの相談先</a></p>
-      <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
+      <p class="sample">このサイトは試作です。</p>
     </div>
   </div>
 </footer>
@@ -280,62 +280,7 @@
   const sickDaily=v=>Math.round(Math.round((+v.inc*10000)/12/30/10)*10*2/3);
 
   /* 12か月の見通し */
-  function simulate(v){
-    const d=parse(v.day),r=M.compute({age:v.age,inc:v.inc,bonus:0,per:v.per,why:v.why});
-    if(!d||!r||v.sav===''||v.liv==='')return {d,r,ok:false};
-    const eom=d.getDate()===new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
-    const months=[...Array(12)].map((_,i)=>{const m=new Date(d.getFullYear(),d.getMonth()+1+i,1);return {m,inn:0,out:0,ins:0,pen:0,jum:0,liv:0}});
-    const idx=day=>{const t=add(d,day);return (t.getFullYear()-d.getFullYear())*12+t.getMonth()-d.getMonth()-1};
-    /* 失業保険の振り込みの時期
-       ・離職票が届いてハローワークで手続き（受給資格の決定）：辞めてから約14日後（D）
-       ・待期7日。自分の都合で辞めた場合は、さらに給付制限1か月（2025年4月以降の退職）
-         辞める前1年以内に教育訓練を受けた人、辞めたあと教育訓練を受ける人は、その間の給付制限がなくなる
-       ・D から28日ごとの認定日に、それまでの日数分が認定され、約1週間後に振り込まれる
-       ・職業訓練は始まるまで1〜2か月かかるので、開始を D+45日と仮定。給付制限は訓練開始からなくなる。
-         訓練中に給付日数が終わっても、訓練の終わり（6か月コースと仮定）まで延長されることがある（訓練延長給付） */
-    const D=14;
-    const restrict=v.why==='self'&&!v.pre?30:0;
-    let start=D+7+restrict,payDays=r.days,ext=0;
-    if(v.path==='train'&&r.days){
-      const tS=D+45,tE=tS+180;
-      if(restrict&&tS<start)start=tS;
-      if(start+payDays<tE){ext=tE-(start+payDays);payDays+=ext}
-    }
-    const E=start;
-    let firstPay=null,lastPay=null,paid=0;
-    if(v.path!=='rest'&&r.days){
-      const end=start+payDays;
-      for(let k=1;D+28*(k-1)<end;k++){
-        const from=Math.max(start,D+28*(k-1)),to=Math.min(D+28*k,end);
-        if(to<=from)continue;
-        const pay=D+28*k+7,i=idx(pay),n=to-from;
-        if(firstPay===null)firstPay=pay;lastPay=pay;paid+=n;
-        if(i>=0&&i<12)months[i].inn+=r.dd*n;
-      }
-    }
-    /* 傷病手当金（退職後の継続給付）：働けない状態が続く間、受け始めてから通算1年6か月まで。
-       待期3日は在職中に済んでいると仮定。1か月ごとに申請し、その月の分が翌月に振り込まれると仮定 */
-    let sick=null;
-    if(v.path==='rest'&&v.sick&&+v.per>=1){
-      const sd=sickDaily(v),lim=548,qEnd=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
-      let used=0,firstIdx=null;
-      for(let k=-1;k<11;k++){
-        const n=k<0?qEnd-d.getDate():new Date(d.getFullYear(),d.getMonth()+2+k,0).getDate();
-        const take=Math.max(0,Math.min(n,lim-used));used+=take;
-        if(take&&months[k+1]){months[k+1].inn+=sd*take;if(firstIdx===null)firstIdx=k+1}
-      }
-      sick={sd,firstIdx};
-    }
-    months.forEach((x,i)=>{
-      x.ins=r.health+(i===0&&!eom?r.health:0);
-      x.pen=r.pen+(i===0&&!eom?r.pen:0);
-      x.jum=r.jumin/12;x.liv=+v.liv*10000;
-      x.out=x.ins+x.pen+x.jum+x.liv;
-    });
-    let bal=+v.sav*10000,last=null;
-    months.forEach((x,i)=>{bal+=x.inn-x.out;x.bal=bal;if(bal<0&&last===null)last=i});
-    return {d,r,ok:true,eom,months,last,E,firstPay,lastPay,restrict,paid,ext,sick};
-  }
+  const simulate=v=>M.simulate(v);
 
   function chart(ms){
     const W=Math.max(300,Math.round(res.clientWidth-24)),H=W<480?230:250,L=52,R=8,T=18,B=34;
@@ -428,7 +373,7 @@
       ...(v.path!=='rest'&&r.days&&pay1?[{d:pay1,t:'失業保険の最初の振り込み（見込み）',s:'実際の日は、ハローワークの認定日で決まります。'}]:[]),
       ...(skPay?[{d:skPay,t:'傷病手当金の最初の振り込み（見込み）',s:'実際の日は、申請した日と健康保険の確認で決まります。'}]:[])];
     res.innerHTML=`
-      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?'<p class="exn">例の数字での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>':''}<p class="big">${big}</p><p>${sub}</p>
+      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?`<p class="exn">${exOn==='case'?'「例で見る」の条件':'例の数字'}での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>`:''}<p class="big">${big}</p><p>${sub}</p>
         <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div></div>
       ${v.path==='rest'?sickHint:cmp}
       <section class="blk" aria-labelledby="h-ch"><h2 id="h-ch">月の終わりの、貯金の残り</h2><p class="s">${v.path==='rest'?(sk?'傷病手当金を受けながら休む場合です。振り込まれる月は、減り方がゆるやかになります。':'失業保険を延長して休む場合です。傷病手当金を受け取れると、これより楽になります。'):'失業保険が振り込まれる月は、減り方がゆるやかになります。'}${last!==null?'斜線の月は、貯金が足りなくなる月です。':''}</p>
@@ -474,7 +419,11 @@
     try{const n=JSON.parse(localStorage.getItem('madobe-before')||'{}');n.day=$('day').value;localStorage.setItem('madobe-before',JSON.stringify(n))}catch(x){}
     location.href='before.html';
   });
+  /* 「例で見る」から来たとき：その条件を入れて見せる（保存はしない） */
+  const cq=new URLSearchParams(location.search).get('case'),CS=window.Yameru&&window.Yameru.CASES,cc=cq!==null&&CS?CS[+cq]:null;
+  if(cc){$('day').value=window.Yameru.CASE_DAY;['age','inc','per','sav','liv'].forEach(k=>$(k).value=cc[k]);setR('why',cc.why);setR('path',cc.path);$('pre').checked=!!cc.pre;$('sick').checked=!!cc.sick;exOn='case'}
   draw(false);
+  if(cc)requestAnimationFrame(()=>res.scrollIntoView({behavior:'auto'}));
 }
 </script>
 </body>
