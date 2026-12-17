@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>学ぶ（働きながら、AIの使い方とデータサイエンス）eラーニング 辞める前に見るサイト</title>
+<title>学ぶ（働きながら、AIの使い方とデータサイエンス）eラーニング 仕事を辞めたいときに見るサイト</title>
 <meta name="description" content="1回5〜10分のオンライン講座。PCの基本、統計とプログラミング、AIの使い方、自己分析と仕事選び、体と生活を整えるコースを、休みながら少しずつ。登録不要。">
 <meta name="claude:search" content="退職後の人が自分のペースで学べるeラーニングの試作デザイン。PCの基本スキル、統計とプログラミング、AIの使い方、自己分析と仕事選び、体と生活を整えるのコースがあり、1回5〜10分のレッスンを読んで小さな確認問題に答え、終えたレッスンに印がついて進み具合が分かる。連続記録やノルマのない、やさしい緑のオンライン講座。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,9 +145,9 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="辞める前に見るサイト トップへ">
+    <a class="logo" href="index.html" aria-label="仕事を辞めたいときに見るサイト トップへ">
       <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="3" fill="none" stroke="var(--deep)" stroke-width="2"/><path d="M15 3v24M3 15h24" stroke="var(--deep)" stroke-width="2"/><path d="M9 27c0-5 2-8 6-9" fill="none" stroke="var(--sage)" stroke-width="2"/><path d="M15 18c-3-1-5-4-4-7 3 0 5 3 4 7z" fill="var(--sage)"/></svg>
-      辞める前に見るサイト
+      仕事を辞めたいときに見るサイト
     </a>
     <nav class="nav" aria-label="サイト内">
       <a href="sim.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V7M17 17v-4"/></svg><span class="nl">お金の見通し</span></a>
@@ -164,7 +164,7 @@
 <footer class="foot">
   <div class="wrap">
     <div>
-      <p class="fname">辞める前に見るサイト</p>
+      <p class="fname">仕事を辞めたいときに見るサイト</p>
       <p>辞めたあとが、先に見える。</p>
     </div>
     <nav aria-label="サイト内のページ">
@@ -426,7 +426,7 @@
         <div><h3>力を出しやすいこと</h3>${good?`<ul>${good}</ul>`:'<p class="none">3で書くと、ここに出ます。</p>'}</div>
         <div><h3>働き方の希望</h3>${st2.length?`<ul>${st2.map(s=>`<li>${s[1]}</li>`).join('')}</ul>`:'<p class="none">4で選ぶと、ここに出ます。</p>'}</div>
         <div><h3>面接で聞いてみたいこと</h3>${st2.length?`<ul>${st2.map(s=>`<li>「${s[2]}」</li>`).join('')}</ul>`:'<p class="none">4で選んだ希望から、質問の例を用意します。</p>'}</div>
-        <p class="stamp">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　辞める前に見るサイト「自己分析と仕事選び」</p>
+        <p class="stamp">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日　仕事を辞めたいときに見るサイト「自己分析と仕事選び」</p>
         <div class="fin" style="margin-top:0"><button type="button" class="btn" id="print">印刷・PDFで保存する</button><button type="button" class="btn ghost" id="clear">書いた内容を消す</button></div>`;
     }
     const saveW=()=>{w.at=new Date().toISOString();try{localStorage.setItem(WK,JSON.stringify(w))}catch(e){}};

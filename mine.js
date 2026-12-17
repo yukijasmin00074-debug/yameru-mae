@@ -37,7 +37,7 @@
   function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
   Y.gcal=function(ev){
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ev.t)+
-      '&dates='+ymd(ev.d)+'/'+ymd(Y.add(ev.d,1))+'&details='+encodeURIComponent((ev.s?ev.s+'\n':'')+'辞める前に見るサイトから');
+      '&dates='+ymd(ev.d)+'/'+ymd(Y.add(ev.d,1))+'&details='+encodeURIComponent((ev.s?ev.s+'\n':'')+'仕事を辞めたいときに見るサイトから');
   };
   function icsText(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
   function fold(line){var out='',n=0,cur='';for(var i=0;i<line.length;i++){var ch=line[i],b=new Blob([ch]).size;if(n+b>73){out+=cur+'\r\n ';cur='';n=0}cur+=ch;n+=b}return out+cur}

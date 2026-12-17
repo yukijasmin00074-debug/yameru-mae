@@ -74,7 +74,7 @@ em{font-style:normal;text-emphasis:filled sesame;text-emphasis-position:over rig
 /* ヘッダー */
 .top{padding-block:18px}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px/1 var(--mincho);letter-spacing:.12em}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px/1 var(--mincho);letter-spacing:.05em;white-space:nowrap}
 .logo svg{width:30px;height:30px}
 .nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:16.5px;font-feature-settings:"palt" 1}
 .nav a{color:var(--ink);text-decoration:none;padding:10px 2px;display:inline-block;border-bottom:2px solid transparent}
@@ -185,7 +185,7 @@ tbody th{font-weight:700}
 .hic{width:26px;height:26px;fill:none;stroke:var(--deep);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .h-i .hic{display:block;margin-bottom:10px;width:30px;height:30px;padding:7px;box-sizing:content-box;background:var(--leaf);border-radius:50%}
 /* プラットフォーム型のデザイン：温かい下地、大きく丸いカード、白い丸の矢印、背景のうすい形 */
-.logo{font-family:var(--mincho);letter-spacing:.08em}
+.logo{font-family:var(--mincho);letter-spacing:.05em}
 .go-c{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);flex:none}
 .go-c::before{content:"";width:9px;height:9px;border:solid var(--ink);border-width:2.2px 2.2px 0 0;transform:translateX(-2px) rotate(45deg)}
 .blob{position:relative;isolation:isolate}
