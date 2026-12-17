@@ -28,37 +28,37 @@
 <script src="fit.js"></script>
 <style>
 .sec{padding-block:clamp(48px,27.3px,88px);border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(25px,10.9px,32px);margin-bottom:14px}
+.sec h2{font-size:22px;margin-bottom:14px}
 .sec .lead{max-width:var(--read);margin-bottom:clamp(24px,11.7px,36px)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sage);border-bottom:1px solid var(--line)}
 .facts div{padding:22px 20px 22px 0;display:grid;gap:4px;align-content:start}
 .facts div+div{padding-left:20px;border-left:1px solid var(--line)}
-.facts dt{font-size:15px;color:var(--sub)}
+.facts dt{font-size:16px;color:var(--sub)}
 .facts dd{margin:0;font:700 clamp(22px,10.1px,28px)/1.4 var(--mincho)}
 .facts small{display:block;font:14px/1.7 var(--gothic);color:var(--sub);margin-top:4px}
 .cmp th[scope=col]{width:40%}
-.cmp tbody th{width:20%;color:var(--sub);font-size:15px}
+.cmp tbody th{width:20%;color:var(--sub);font-size:16px}
 .cmp thead th{font:700 18px/1.5 var(--mincho);color:var(--ink)}
 .which{background:var(--leaf);border-radius:var(--r-l);padding:clamp(20px,11.7px,32px);display:grid;gap:18px;margin-top:clamp(28px,15.6px,40px);max-width:760px}
-.which h3{font-size:21px}
+.which h3{font-size:22px}
 .which .q{display:grid;gap:10px}
 .which .ans{background:var(--paper);border-radius:var(--r-s);padding:18px 20px;display:grid;gap:6px}
-.which .ans b{font:700 19px/1.5 var(--mincho)}
+.which .ans b{font:700 18px/1.5 var(--mincho)}
 .fields{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,15.6px,48px)}
 .fields li{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:4px}
-.fields b{font:700 19px/1.5 var(--mincho)}
-.fields span{font-size:15px;color:var(--sub);line-height:1.8}
+.fields b{font:700 18px/1.5 var(--mincho)}
+.fields span{font-size:16px;color:var(--sub);line-height:1.8}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;max-width:760px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
 .steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:2px solid var(--sage);display:grid;place-items:center;font:700 18px/1 var(--mincho);color:var(--deep);background:var(--bg)}
 .steps li::after{content:"";position:absolute;left:20px;top:44px;bottom:4px;width:2px;background:var(--line)}
 .steps li:last-child::after{display:none}
 .steps b{display:block;font-weight:700;font-size:18px;margin-top:6px}
-.steps span{font-size:15px;color:var(--sub);line-height:1.8}
+.steps span{font-size:16px;color:var(--sub);line-height:1.8}
 .worry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,19.5px,72px)}
 .worry ul{margin:0;padding-left:1.2em;display:grid;gap:10px}
 .next{background:var(--paper);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;gap:10px;align-content:start}
-.next h3{font-size:20px}
+.next h3{font-size:18px}
 @media all{.cmp tbody th,.cmp th[scope=col]{width:auto}}
 @media all{.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.worry{grid-template-columns:minmax(0,1fr)}}
 </style>

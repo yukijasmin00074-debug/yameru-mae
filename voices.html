@@ -33,43 +33,43 @@
 .vs li{border-top:1px solid var(--line)}
 .vs li:last-child{border-bottom:1px solid var(--line)}
 .vs a{display:grid;gap:8px;padding:clamp(22px,11.7px,30px) 4px;color:var(--ink);text-decoration:none}
-.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--sub);align-items:center}
-.vs h2{font-size:clamp(21px,9px,25px);line-height:1.55}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;color:var(--sub);align-items:center}
+.vs h2{font-size:22px;line-height:1.55}
 .vs a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;color:var(--deep)}
 .vs p.ex{color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vs .rt{font-size:15px;color:var(--sub)}
+.vs .rt{font-size:16px;color:var(--sub)}
 .empty{padding:32px 0;color:var(--sub)}
 .vs .num{margin:2px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .vs .num div{background:var(--paper);border-radius:var(--r-s);padding:8px 10px}
-.vs .num dt{font-size:13.5px;color:var(--sub);line-height:1.4}
-.vs .num dd{margin:2px 0 0;font:700 17px/1.4 var(--gothic);font-variant-numeric:tabular-nums}
-.vs .res2{font-size:15.5px;line-height:1.75}
+.vs .num dt{font-size:14px;color:var(--sub);line-height:1.4}
+.vs .num dd{margin:2px 0 0;font:700 16px/1.4 var(--gothic);font-variant-numeric:tabular-nums}
+.vs .res2{font-size:16px;line-height:1.75}
 .vs .res2 b{color:var(--deep);margin-right:8px}
-.vs .near{font-size:15px;color:var(--deep);background:var(--leaf);border-radius:var(--r-s);padding:10px 14px;margin-top:12px}
+.vs .near{font-size:16px;color:var(--deep);background:var(--leaf);border-radius:var(--r-s);padding:10px 14px;margin-top:12px}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,11.7px,36px)}
-.tabs button{font:700 17px/1.4 var(--gothic);color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px;min-height:48px;cursor:pointer;margin-bottom:-1px}
+.tabs button{font:700 16px/1.4 var(--gothic);color:var(--sub);background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px;min-height:48px;cursor:pointer;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--sage)}
 
 /* 相談ひろば */
 .rules{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);display:grid;gap:8px;margin-bottom:20px}
-.rules h2{font-size:19px}
-.rules ul{margin:0;padding-left:1.2em;font-size:15px;line-height:1.85;display:grid;gap:2px}
+.rules h2{font-size:18px}
+.rules ul{margin:0;padding-left:1.2em;font-size:16px;line-height:1.85;display:grid;gap:2px}
 .post-f{display:grid;gap:10px;background:var(--leaf);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);margin-bottom:clamp(28px,15.6px,40px)}
-.post-f h2{font-size:19px}
+.post-f h2{font-size:18px}
 .post-f .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .post-f select{width:auto;flex:0 1 200px}
-.post-f .err{font-size:15px;color:light-dark(#8A3B2E,#F0B4A8);min-height:1.4em}
+.post-f .err{font-size:16px;color:light-dark(#8A3B2E,#F0B4A8);min-height:1.4em}
 .ps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .p{background:var(--paper);border-radius:var(--r-l);padding:clamp(18px,11.7px,24px);display:grid;gap:12px}
 .p .nick{color:var(--ink);font-weight:700}
 .p .body{font-size:16px;line-height:1.95;white-space:pre-wrap}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts button{font:700 15px/1.4 var(--gothic);color:var(--deep);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.acts button{font:700 16px/1.4 var(--gothic);color:var(--deep);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .acts button[aria-pressed=true]{background:var(--leaf);border-color:var(--sage);color:var(--ink)}
 .reps{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--leaf);display:grid;gap:12px}
 .rep{display:grid;gap:6px}
-.rep .body{font-size:15px;line-height:1.9}
-.badge{font-size:13.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--sage);color:var(--deep)}
+.rep .body{font-size:16px;line-height:1.9}
+.badge{font-size:14px;padding:1px 8px;border-radius:999px;border:1px solid var(--sage);color:var(--deep)}
 .thx{font:14px/1.4 var(--gothic);color:var(--sub);background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;justify-self:start}
 .thx[aria-pressed=true]{color:var(--deep);text-decoration:none}
 .rep-f{display:grid;gap:8px}
@@ -77,9 +77,9 @@
 /* 安全の仕組み */
 .guard{border-radius:var(--r-l);padding:clamp(16px,11.7px,22px);display:grid;gap:10px;background:var(--paper);border:2px solid var(--sage)}
 .guard h3{font-size:18px}
-.guard p,.guard li{font-size:15px;line-height:1.85}
+.guard p,.guard li{font-size:16px;line-height:1.85}
 .guard ul{margin:0;padding-left:1.2em}
-.guard .tel{font-size:17px;font-weight:700}
+.guard .tel{font-size:16px;font-weight:700}
 .guard .tel a{color:var(--deep)}
 .guard .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .guard mark{background:var(--leaf);color:var(--ink);padding:0 3px;border-radius:3px}
@@ -87,10 +87,10 @@
 .acts .rpt{margin-left:auto;border:0;padding:6px 4px}
 .rform{display:grid;gap:8px;background:var(--bg);border-radius:var(--r-s);padding:14px 16px}
 .rform fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
-.rform legend{font-size:15px;font-weight:700;margin-bottom:4px}
-.rform label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px}
+.rform legend{font-size:16px;font-weight:700;margin-bottom:4px}
+.rform label{display:flex;gap:8px;align-items:center;font-size:16px;min-height:36px}
 .rform input{accent-color:var(--deep);width:18px;height:18px;margin:0}
-.hidden-post{font-size:15px;color:var(--sub);background:var(--paper);border-radius:var(--r-l);padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.hidden-post{font-size:16px;color:var(--sub);background:var(--paper);border-radius:var(--r-l);padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .hidden-post.rep{background:none;padding:4px 0}
 </style>
 </head>
