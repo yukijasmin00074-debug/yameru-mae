@@ -232,3 +232,4 @@ svg.obj{display:block;width:100%;max-width:240px;height:auto;margin:0 0 12px -8p
 .upd-toast .x{background:none;color:inherit;padding:0 8px;font-size:20px}
 @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.upd-toast{animation:none}}
+.nw{display:inline-block}

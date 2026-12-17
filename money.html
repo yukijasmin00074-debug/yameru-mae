@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>退職後のお金の目安計算（失業保険・健康保険・国民年金・住民税） 仕事を辞めたいときに見るサイト</title>
 <meta name="description" content="年齢と年収を入れるだけで、会社を辞めたあとの失業保険の金額と日数、任意継続と国民健康保険のどちらが安いか、国民年金、住民税の目安が分かります。登録不要、入力内容はどこにも送られません。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="仕事を辞めたいときに見るサイト">
+<meta property="og:title" content="退職後のお金の目安計算（失業保険・健康保険・国民年金・住民税） 仕事を辞めたいときに見るサイト">
+<meta property="og:description" content="年齢と年収を入れるだけで、会社を辞めたあとの失業保険の金額と日数、任意継続と国民健康保険のどちらが安いか、国民年金、住民税の目安が分かります。登録不要、入力内容はどこにも送られません。">
+<meta property="og:url" content="https://yukijasmin00074-debug.github.io/yameru-mae/money.html">
+<meta property="og:image" content="https://yukijasmin00074-debug.github.io/yameru-mae/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="仕事を辞めたいときに見るサイト。辞めたあとが、先に見える。窓辺の朝の光のイラスト">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="会社を辞めたあとのお金の目安を計算するページの試作デザイン。年齢、年収、ボーナス、雇用保険の加入期間、辞めた理由を入れると、失業保険の日額と日数と合計、任意継続と国民健康保険の月額比較、国民年金、住民税の目安と、1か月の入ってくるお金と出ていくお金の棒の比較が出る。各結果に計算のしかたを開いて読め、数値の基準年度、監修、最終確認日、出典をまとめた欄と、よくある疑問がある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,6 +187,7 @@
       <ul class="src">
         <li>失業保険：<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワークインターネットサービス</a>（厚生労働省）</li>
         <li>任意継続：<a href="https://www.kyoukaikenpo.or.jp/" rel="noopener">全国健康保険協会（協会けんぽ）</a></li>
+        <li>傷病手当金：<a href="https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/" rel="noopener">協会けんぽ「傷病手当金」</a></li>
         <li>国民年金：<a href="https://www.nenkin.go.jp/" rel="noopener">日本年金機構</a></li>
         <li>国民健康保険・住民税：お住まいの市区町村の案内、<a href="https://www.soumu.go.jp/" rel="noopener">総務省</a></li>
       </ul>
@@ -208,6 +220,7 @@
           <tr><td>給与所得控除</td><td>最低65万円（2025年分の所得から）</td><td class="ng">要確認<br><small>2026年度の住民税への反映</small><br><small class="src">確かめ先：<a href="https://www.nta.go.jp/" rel="noopener">国税庁</a>、市区町村</small></td></tr>
           <tr><td>家族の扶養に入れる目安</td><td>失業保険の日額3,612円未満（60歳以上5,000円、19〜22歳4,167円）</td><td class="ng">要確認<br><small>健康保険組合ごとに基準が違う</small><br><small class="src">確かめ先：家族が入っている健康保険</small></td></tr>
           <tr><td>再就職手当</td><td>給付日数が3分の1以上残って決まると残りの60％、3分の2以上なら70％</td><td class="def">定め<br><small>計算に使う日額の上限は要確認</small></td></tr>
+          <tr><td>傷病手当金</td><td>標準報酬月額の12か月平均÷30（10円未満四捨五入）×2/3。待期3日、受け始めてから通算1年6か月。退職後も受けるには、辞める日まで続けて1年以上の加入などが条件</td><td class="ok">資料と照合<br><small>協会けんぽ。計算では月給を標準報酬月額とみなす近似</small></td></tr>
           <tr><td>社会保険料の近似</td><td>住民税の計算で、年収の15％と仮定</td><td class="ng">仮定<br><small class="src">確かめ先：給料明細の社会保険料の欄</small></td></tr>
         </tbody></table></div>
 
