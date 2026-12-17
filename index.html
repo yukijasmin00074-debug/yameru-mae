@@ -111,6 +111,51 @@
 .cd .one.fresh{animation:oneIn .5s ease}
 @keyframes oneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cd .one.fresh{animation:none}}
+/* 斜線のカレンダー */
+.cd .dz{position:relative;margin-top:10px;display:grid;gap:10px}
+.cd .wk,.cd .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cd .h{font-size:11.5px;text-align:center;color:var(--sub);padding-bottom:2px}
+.cd .c{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.62);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cd .c i{font-style:normal;position:relative;z-index:1;white-space:nowrap;line-height:1}
+.cd .c{min-width:0;overflow:visible}
+.cd .c.blank{background:none}
+.cd .c.gone i{color:var(--sub)}
+.cd .c.t{background:#fff;box-shadow:inset 0 0 0 2px var(--deep)}
+.cd .c.t i{font-weight:700;color:var(--deep)}
+.cd .c.q{background:var(--c-sun)}
+.cd .c.q i{font-weight:700;color:var(--ink)}
+.cd .sl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cd .sl path{fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;opacity:.5}
+.cd .sl.mk path{stroke:var(--deep);stroke-width:3.4;opacity:.95}
+.cd .anim .sl path{stroke-dasharray:1;stroke-dashoffset:1;animation:slDraw .38s ease-out forwards;animation-delay:calc(var(--i) * 28ms + 120ms)}
+.cd .c.now .sl path{stroke-dasharray:1;stroke-dashoffset:1;animation:slDraw .75s cubic-bezier(.65,0,.35,1) .15s forwards}
+.cd .c.now{animation:cPop .55s ease .8s}
+.cd .c.now::after{content:"";position:absolute;inset:-4px;border-radius:12px;border:2px solid var(--c-sun);opacity:0;animation:cRing .9s ease-out .8s}
+@keyframes slDraw{to{stroke-dashoffset:0}}
+@keyframes cPop{40%{transform:scale(1.14)}100%{transform:none}}
+@keyframes cRing{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.cd .tr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cd .tdy{min-height:48px;padding:0 22px}
+.cd .tdy:disabled{background:rgba(255,255,255,.7);color:var(--sub);border-color:transparent;cursor:default}
+.cd .mtog{background:none;border:0;padding:0;font:700 14px/1.4 inherit;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;min-height:44px;cursor:pointer}
+.cd .tmsg{font:700 15.5px/1.7 var(--mincho);color:var(--ink);min-height:0}
+.cd .tmsg:empty{display:none}
+.cd .tmsg.show{animation:tUp .5s ease 1s both}
+@keyframes tUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cd .mv{background:rgba(255,255,255,.5);border-radius:var(--r-s);padding:12px 10px 10px;display:grid;gap:8px}
+.cd .mh{display:flex;align-items:center;justify-content:space-between}
+.cd .mh b{font:700 16px/1.4 var(--mincho)}
+.cd .mnav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--deep);cursor:pointer}
+.cd .mnav:disabled{opacity:.35;cursor:default}
+.cd .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--sub)}
+.cd .lg span{display:inline-flex;align-items:center;gap:6px}
+.cd .lg i{width:14px;height:14px;border-radius:4px;display:inline-block;background:rgba(255,255,255,.9)}
+.cd .lg .k1{background:linear-gradient(135deg,transparent 45%,var(--sub) 46%,var(--sub) 54%,transparent 55%) #fff;opacity:.7}
+.cd .lg .k2{background:linear-gradient(135deg,transparent 40%,var(--deep) 41%,var(--deep) 59%,transparent 60%) #fff}
+.cd .lg .k3{background:var(--c-sun)}
+.cd .in.fin .sun{animation:sunUp 2.4s cubic-bezier(.3,0,.2,1) forwards;transform-origin:60px 60px}
+@keyframes sunUp{to{transform:scale(1.35) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){.cd .anim .sl path,.cd .c.now .sl path{animation:none;stroke-dashoffset:0}.cd .c.now,.cd .c.now::after,.cd .tmsg.show,.cd .in.fin .sun{animation:none}}
 .cd .c1{font:700 18px/1.6 var(--mincho);color:var(--ink);position:relative}
 .cd .c2{font-size:15.5px;line-height:1.8;color:var(--sub);position:relative}
 .cd .go{position:relative;justify-self:start;margin-top:8px;font-size:15px;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;min-height:44px;display:inline-flex;align-items:center}
@@ -398,15 +443,63 @@
     return `<div class="one"><p class="ok">次にやること</p><p class="ow">${when}</p><b>${it.t}</b><span>${it.s}</span><div class="oa"><button type="button" class="btn ghost od" data-k="after" data-id="${it.id}">済んだ</button>${cnt?`<span class="small">${list.length}つのうち${cnt}つ済み</span>`:''}</div></div>`;
   }
   const afterWords=n=>n<=3?['本当に、おつかれさまでした。','最初の数日は、休むことがいちばんの仕事です。手続きは、そのあとで間に合います。']:n<=20?['少しずつ、新しい毎日へ。','手続きは、期限の近いものから1つずつで大丈夫です。']:n<=60?['ここまで、よくやってきました。','次の道は、あせらずに選んで大丈夫です。']:['自分のペースで、進んでいますね。','迷ったら、お金の見通しをもう一度見てみてください。'];
+  /* 斜線のカレンダー：過ぎた日には自動で線。「今日もおつかれさま」を押した日は、濃い手書きの線 */
+  const DK='madobe-days',p2=x=>String(x).padStart(2,'0'),isoOf=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+  let mOpen=false,mOff=0,anim='wk',justMarked=false,tmsg='';
+  function ds(){
+    const s=get(DK)||{};let ch=false;
+    if(!Array.isArray(s.marks)){s.marks=[];ch=true}
+    if(!s.since&&qd){s.since=isoOf(qd<today?Y.add(qd,1):today);ch=true}
+    if(ch)Y.set(DK,s);return s;
+  }
+  const SL='<svg class="sl" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 22.5 L22.5 9.5" pathLength="1"/></svg>';
+  const MK='<svg class="sl mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 24 C 12 20.5, 15 16.5, 18 13.5 S 22.5 8.8, 24 8" pathLength="1"/></svg>';
+  function cell(d,s,i){
+    const iso=isoOf(d),st=Y.parse(s.since),mk=s.marks.includes(iso),past=st&&d<today&&d>=st,isT=+d===+today,isQ=+d===+qd;
+    const c=['c'];if(mk||past)c.push('gone');if(mk)c.push('mk');if(isT)c.push('t');if(isQ)c.push('q');if(isT&&justMarked)c.push('now');
+    const lab=`${d.getMonth()+1}月${d.getDate()}日${isT?'、今日':''}${isQ?'、辞める日':''}${mk?'、おつかれさまの線':past?'、過ぎた日':''}`;
+    return `<span class="${c.join(' ')}" style="--i:${i}" role="img" aria-label="${lab}"><i>${d.getDate()}</i>${mk?MK:past?SL:''}</span>`;
+  }
+  const heads='<span class="h">日</span><span class="h">月</span><span class="h">火</span><span class="h">水</span><span class="h">木</span><span class="h">金</span><span class="h">土</span>';
+  function month(s){
+    const st=Y.parse(s.since)||today,mon=d=>d.getFullYear()*12+d.getMonth(),cur=mon(today);
+    const lo=Math.min(0,mon(st)-cur),hi=before?Math.max(0,mon(qd)-cur):0;
+    mOff=Math.max(lo,Math.min(hi,mOff));
+    const b=new Date(today.getFullYear(),today.getMonth()+mOff,1),last=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
+    let g='';for(let k=0;k<b.getDay();k++)g+='<span class="c blank" aria-hidden="true"></span>';
+    for(let k=1;k<=last;k++)g+=cell(new Date(b.getFullYear(),b.getMonth(),k),s,k);
+    return `<div class="mv"><div class="mh"><button type="button" class="mnav" data-d="-1" ${mOff<=lo?'disabled':''} aria-label="前の月">‹</button><b>${b.getFullYear()}年${b.getMonth()+1}月</b><button type="button" class="mnav" data-d="1" ${mOff>=hi?'disabled':''} aria-label="次の月">›</button></div>
+      <div class="mg${anim==='mg'?' anim':''}">${heads}${g}</div>
+      <p class="lg"><span><i class="k1"></i>過ぎた日</span><span><i class="k2"></i>おつかれさまを押した日</span>${before||+qd===+today?'<span><i class="k3"></i>辞める日</span>':''}</p></div>`;
+  }
+  function days(){
+    const s=ds(),done=s.marks.includes(isoOf(today)),w0=Y.add(today,-today.getDay());
+    let w='';for(let k=0;k<7;k++)w+=cell(Y.add(w0,k),s,k);
+    const label=done?'今日の線は、引きました':+qd===+today?'最後の一日に、線を引く':'今日もおつかれさま';
+    return `<div class="dz"><div class="wk${anim==='wk'?' anim':''}" role="group" aria-label="今週">${heads}${w}</div>
+      <div class="tr"><button type="button" class="btn tdy" ${done?'disabled':''}>${label}</button><button type="button" class="mtog" aria-expanded="${mOpen}">${mOpen?'月のカレンダーを閉じる':'月のカレンダーで見る'}</button></div>
+      <p class="tmsg${justMarked?' show':''}" role="status">${tmsg}</p>${mOpen?month(s):''}</div>`;
+  }
+  const thanks=n=>before?[`今日も、おつかれさまでした。辞める日まで、あと${n}日です。`,'今日の分、線を引きました。よく頑張りました。','おつかれさまでした。今日は、自分をたくさん褒めてください。']:[`今日も、おつかれさまでした。辞めてから${n}日目です。`,'休むのも、大事な一日です。今日の分、線を引きました。','おつかれさまでした。自分のペースで大丈夫です。'];
   function paint(){
-    if(qd&&+qd===+today){cd.innerHTML=`<div class="in">${sun}<p class="k">${md}</p><p class="n word">今日で、最後の日です</p><p class="c1">本当に、おつかれさまでした。</p><p class="c2">よく頑張りました。辞めたあとの手続きは、明日から順番に進めれば間に合います。</p><a class="go" href="sim.html">辞めたあとにやることを見る</a></div>`;cd.hidden=false}
-    else if(before){const n=Math.round((qd-today)/864e5),[c1,c2]=words(n);cd.innerHTML=`<div class="in">${sun}<p class="k">${md}に辞める日まで</p><p class="n">あと<b>${n}</b>日</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${one()}<a class="go" href="before.html">準備のチェックリストを見る</a></div>`;cd.hidden=false}
+    if(qd&&+qd===+today){cd.innerHTML=`<div class="in${justMarked?' fin':''}">${sun}<p class="k">${md}</p><p class="n word">今日で、最後の日です</p><p class="c1">本当に、おつかれさまでした。</p><p class="c2">よく頑張りました。辞めたあとの手続きは、明日から順番に進めれば間に合います。</p>${days()}<a class="go" href="sim.html">辞めたあとにやることを見る</a></div>`;cd.hidden=false}
+    else if(before){const n=Math.round((qd-today)/864e5),[c1,c2]=words(n);cd.innerHTML=`<div class="in">${sun}<p class="k">${md}に辞める日まで</p><p class="n">あと<b>${n}</b>日</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${days()}${one()}<a class="go" href="before.html">準備のチェックリストを見る</a></div>`;cd.hidden=false}
     else if(qd){const n=Math.round((today-qd)/864e5);if(n<1||n>365)return;const [c1,c2]=afterWords(n);
-      cd.innerHTML=`<div class="in after">${sun}<p class="k">${md}に辞めてから</p><p class="n"><b>${n}</b>日目</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${one()}<a class="go" href="sim.html">辞めたあとのお金と期限を見る</a></div>`;cd.hidden=false}
+      cd.innerHTML=`<div class="in after">${sun}<p class="k">${md}に辞めてから</p><p class="n"><b>${n}</b>日目</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${days()}${one()}<a class="go" href="sim.html">辞めたあとのお金と期限を見る</a></div>`;cd.hidden=false}
+    anim='';justMarked=false;
   }
   paint();
   cd.addEventListener('click',e=>{
-    const b=e.target.closest&&e.target.closest('.od');if(!b)return;
+    const t=e.target.closest?e.target:null;if(!t)return;
+    if(t.closest('.tdy')){
+      const s=ds(),iso=isoOf(today);if(!s.marks.includes(iso)){s.marks.push(iso);Y.set(DK,s)}
+      const n=Math.abs(Math.round((qd-today)/864e5)),l=thanks(n);
+      tmsg=+qd===+today?'最後の一日に、線を引きました。本当に、本当におつかれさまでした。':l[s.marks.length%l.length];
+      justMarked=true;paint();const m=cd.querySelector('.tmsg');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}return;
+    }
+    if(t.closest('.mtog')){mOpen=!mOpen;mOff=0;anim=mOpen?'mg':'';paint();if(mOpen){const v=cd.querySelector('.mv');v&&v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
+    const nv=t.closest('.mnav');if(nv){mOff+=+nv.dataset.d;anim='mg';paint();const f=cd.querySelector(`.mnav[data-d="${nv.dataset.d}"]`);f&&!f.disabled&&f.focus();return}
+    const b=t.closest('.od');if(!b)return;
     const k='madobe-'+b.dataset.k,st=get(k)||{};st.done=[...new Set([...(st.done||[]),b.dataset.id])];Y.set(k,st);
     paint();const o=cd.querySelector('.one');if(o){o.classList.add('fresh');o.setAttribute('tabindex','-1');o.focus({preventScroll:true})}
   });
