@@ -15,6 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="fit.js"></script>
+<script src="mine.js"></script>
 <style>
 .doc{padding-bottom:clamp(64px,31.2px,104px)}
 .doc .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,19.5px,72px);align-items:start}
@@ -97,6 +98,7 @@
       <a href="#why">作った理由</a>
       <a href="#who">運営者</a>
       <a href="#data">入力した情報の扱い</a>
+      <a href="#keep">記録の控え</a>
       <a href="#policy">プライバシーポリシー</a>
       <a href="#money">お金の目安の考え方</a>
     </nav>
@@ -135,8 +137,15 @@
           <div class="kind"><b>辞める予定の日と、準備の印</b><span class="where dev">端末の中だけ</span><p>期限の計算と、準備のチェックに使い、外には送りません。</p></div>
           <div class="kind"><b>年齢、年収、貯金、生活費</b><span class="where dev">端末の中だけ</span><p>お金の見通しの計算に使います。計算もすべて端末の中で行います。</p></div>
           <div class="kind"><b>学ぶの記録と、自己分析のワーク</b><span class="where dev">端末の中だけ</span><p>書いた内容を運営者が読むことはありません。</p></div>
+          <div class="kind"><b>カレンダーに入れた期限</b><span class="where dev">自分で選んだときだけ</span><p>「Googleカレンダーに追加」を押すと、予定の名前と日付だけがGoogleカレンダーに渡ります。.ics のファイルは、端末に保存されるだけです。</p></div>
           <div class="kind"><b>相談ひろばの投稿と返信</b><span class="where srv">サーバーに保存</span><p>ほかの人に読んでもらうため、サーバーに保存します。投稿する前に、名前や会社名が入っていないか確かめる仕組みがあります。</p></div>
           <div class="kind"><b>お知らせのメールアドレス</b><span class="where srv">サーバーに保存</span><p>公開のお知らせを送るためだけに使います。いつでも配信を止めて、消すことができます。</p></div>
+        </div>
+        <div class="keep" id="keep">
+          <h3>記録の控えを取る</h3>
+          <p>記録はこのスマホの中にしかないので、機種を変えたり、ブラウザのデータを消したりすると、なくなります。控えのファイルを保存しておけば、あとで元に戻せます。控えは、あなたのスマホに保存されるだけで、どこにも送られません。</p>
+          <div class="kb"><button type="button" class="btn ghost" id="kp-save">控えを保存する</button><label class="btn ghost" for="kp-file">控えから戻す</label><input type="file" id="kp-file" accept=".json,application/json"></div>
+          <p id="kp-msg" class="small" role="status"></p>
         </div>
         <div class="erase">
           <p>この端末に残っている、このサイトの記録をすべて消せます。消したあとは元に戻せません。</p>
@@ -200,7 +209,7 @@
     <div class="fmeta">
       <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
-      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a></p>
       <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
     </div>
   </div>
@@ -209,11 +218,31 @@
 <script>
 {
   const b=document.getElementById('erase'),msg=document.getElementById('erase-msg');
-  const keys=['madobe-navi','madobe-sim','madobe-before','madobe-claim','madobe-calc','madobe-learn','madobe-work','madobe-board','madobe-home'];
+  const keys=()=>{const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('madobe-'))a.push(k)}return a};
   b.addEventListener('click',()=>{
     if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='本当に消す';msg.textContent='もう一度押すと、手続きの印、計算に入れた年収、学ぶの記録、ワーク、この端末での投稿がすべて消えます。';return}
-    keys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    keys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
     b.dataset.c='';b.textContent='この端末の記録を消す';msg.textContent='この端末の、このサイトの記録をすべて消しました。';
+  });
+}
+</script>
+<script>
+{
+  const Y=window.Yameru,m=document.getElementById('kp-msg'),fi=document.getElementById('kp-file');
+  const p2=n=>String(n).padStart(2,'0'),t=new Date(),stamp=`${t.getFullYear()}${p2(t.getMonth()+1)}${p2(t.getDate())}`;
+  document.getElementById('kp-save').addEventListener('click',()=>{
+    const b=Y.backup(),n=Object.keys(b.data).length;
+    if(!n){m.textContent='まだ、この端末に記録はありません。';return}
+    Y.saveFile(`yameru-hikae-${stamp}.json`,JSON.stringify(b),'application/json');
+    m.textContent=`控えを保存しました（${n}つの記録）。ダウンロードのフォルダに入っています。`;
+  });
+  fi.addEventListener('change',async()=>{
+    const f=fi.files[0];if(!f)return;
+    try{const obj=JSON.parse(await f.text());const when=obj.saved?new Date(obj.saved):null;
+      if(!confirm(`${when?`${when.getFullYear()}年${when.getMonth()+1}月${when.getDate()}日の`:''}控えで、今の記録を上書きします。よろしいですか？`)){fi.value='';return}
+      const n=Y.restore(obj);m.textContent=`控えから${n}つの記録を戻しました。`;
+    }catch(e){m.textContent='このファイルは読み込めませんでした。「控えを保存する」で作ったファイルを選んでください。'}
+    fi.value='';
   });
 }
 </script>

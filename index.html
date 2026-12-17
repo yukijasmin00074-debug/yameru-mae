@@ -15,6 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="fit.js"></script>
+<script src="mine.js"></script>
 <style>
 /* トップ */
 .hero{padding-block:44px 64px}
@@ -100,6 +101,16 @@
 .cd .n{font:700 22px/1.2 var(--mincho);color:var(--ink);position:relative;display:flex;align-items:baseline;gap:6px;margin:2px 0 4px}
 .cd .n b{font-size:76px;line-height:1;color:var(--deep);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .cd .n.word{font-size:30px}
+.cd .one{position:relative;margin-top:12px;background:#fff;border-radius:var(--r-s);padding:14px 16px;display:grid;gap:4px}
+.cd .one .ok{font-size:13px;font-weight:700;color:var(--deep);letter-spacing:.04em}
+.cd .one .ow{font-size:14px;color:var(--sub)}
+.cd .one b{font:700 16.5px/1.5 var(--mincho);color:var(--ink)}
+.cd .one>span{font-size:14.5px;line-height:1.75;color:var(--sub)}
+.cd .one .oa{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.cd .one .od{min-height:44px;padding:0 22px}
+.cd .one.fresh{animation:oneIn .5s ease}
+@keyframes oneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cd .one.fresh{animation:none}}
 .cd .c1{font:700 18px/1.6 var(--mincho);color:var(--ink);position:relative}
 .cd .c2{font-size:15.5px;line-height:1.8;color:var(--sub);position:relative}
 .cd .go{position:relative;justify-self:start;margin-top:8px;font-size:15px;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:.25em;min-height:44px;display:inline-flex;align-items:center}
@@ -348,7 +359,7 @@
     <div class="fmeta">
       <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
-      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a></p>
       <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
     </div>
   </div>
@@ -369,9 +380,36 @@
   const wd='日月火水木金土',md=qd?`${qd.getMonth()+1}月${qd.getDate()}日（${wd[qd.getDay()]}）`:'';
   const sun='<svg class="sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="var(--c-sun)"/><g stroke="var(--c-sun)" stroke-width="3" stroke-linecap="round"><path d="M60 8v10M60 102v10M8 60h10M102 60h10M23 23l7 7M90 90l7 7M23 97l7-7M90 30l7-7"/></g></svg>';
   const words=n=>n>60?['ここまで、よく続けてきました。','準備はひとつずつで大丈夫です。あせらず、自分のペースで。']:n>14?['ゴールが見えてきました。','毎日、本当におつかれさまです。今日できることを1つだけ進めてみませんか。']:n>1?['もうひと踏ん張りです。','ここまで来たあなたなら大丈夫。会社で受け取るものだけ、確かめておきましょう。']:['いよいよ明日です。','ここまで本当におつかれさまでした。今夜は、ゆっくり休んでください。'];
-  const cd=document.getElementById('cd');
-  if(qd&&+qd===+today){cd.innerHTML=`<div class="in">${sun}<p class="k">${md}</p><p class="n word">今日で、最後の日です</p><p class="c1">本当に、おつかれさまでした。</p><p class="c2">よく頑張りました。辞めたあとの手続きは、明日から順番に進めれば間に合います。</p><a class="go" href="sim.html">辞めたあとにやることを見る</a></div>`;cd.hidden=false}
-  else if(before){const n=Math.round((qd-today)/864e5),[c1,c2]=words(n);cd.innerHTML=`<div class="in">${sun}<p class="k">${md}に辞める日まで</p><p class="n">あと<b>${n}</b>日</p><p class="c1">${c1}</p><p class="c2">${c2}</p><a class="go" href="before.html">今日やっておくことを見る</a></div>`;cd.hidden=false}
+  const cd=document.getElementById('cd'),Y=window.Yameru;
+  /* 今日の1つ：まだ済んでいないことを、1つだけ */
+  function one(){
+    if(before){
+      const st=get('madobe-before')||{},done=st.done||[],it=Y.BEFORE.find(x=>!done.includes(x[0]));
+      if(!it)return `<div class="one all"><p class="ok">今日の1つ</p><b>会社にいるうちの準備は、全部済みました。</b><span>あとは、その日を迎えるだけです。</span></div>`;
+      return `<div class="one"><p class="ok">今日の1つ</p><b>${it[1]}</b><span>${it[2]}</span><div class="oa"><button type="button" class="btn ghost od" data-k="before" data-id="${it[0]}">済んだ</button>${done.length?`<span class="small">${Y.BEFORE.length}つのうち${done.length}つ済み</span>`:''}</div></div>`;
+    }
+    const st=get('madobe-after')||{},done=st.done||[];
+    /* 任意継続は、期限を過ぎたら申し込めないので出さない */
+    const list=Y.AFTER.filter(x=>!(x.opt&&Y.add(qd,x.off)<today)),it=list.find(x=>!done.includes(x.id));
+    const cnt=list.filter(x=>done.includes(x.id)).length;
+    if(!it)return `<div class="one all"><p class="ok">期限のある手続き</p><b>ひと通り、済みました。</b><span>住民税の納付書が届いたら、納めるのを忘れずに。</span></div>`;
+    const dd=Y.add(qd,it.off),left=Math.round((dd-today)/864e5);
+    const when=left>0?`${Y.fmt(dd)}${it.about?'ごろ':'まで'}（あと${left}日）`:left===0?`今日${it.about?'ごろ':'まで'}`:it.about?'届いていたら、早めに':'期限は過ぎていますが、手続きはできます。早めに窓口へ';
+    return `<div class="one"><p class="ok">次にやること</p><p class="ow">${when}</p><b>${it.t}</b><span>${it.s}</span><div class="oa"><button type="button" class="btn ghost od" data-k="after" data-id="${it.id}">済んだ</button>${cnt?`<span class="small">${list.length}つのうち${cnt}つ済み</span>`:''}</div></div>`;
+  }
+  const afterWords=n=>n<=3?['本当に、おつかれさまでした。','最初の数日は、休むことがいちばんの仕事です。手続きは、そのあとで間に合います。']:n<=20?['少しずつ、新しい毎日へ。','手続きは、期限の近いものから1つずつで大丈夫です。']:n<=60?['ここまで、よくやってきました。','次の道は、あせらずに選んで大丈夫です。']:['自分のペースで、進んでいますね。','迷ったら、お金の見通しをもう一度見てみてください。'];
+  function paint(){
+    if(qd&&+qd===+today){cd.innerHTML=`<div class="in">${sun}<p class="k">${md}</p><p class="n word">今日で、最後の日です</p><p class="c1">本当に、おつかれさまでした。</p><p class="c2">よく頑張りました。辞めたあとの手続きは、明日から順番に進めれば間に合います。</p><a class="go" href="sim.html">辞めたあとにやることを見る</a></div>`;cd.hidden=false}
+    else if(before){const n=Math.round((qd-today)/864e5),[c1,c2]=words(n);cd.innerHTML=`<div class="in">${sun}<p class="k">${md}に辞める日まで</p><p class="n">あと<b>${n}</b>日</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${one()}<a class="go" href="before.html">準備のチェックリストを見る</a></div>`;cd.hidden=false}
+    else if(qd){const n=Math.round((today-qd)/864e5);if(n<1||n>365)return;const [c1,c2]=afterWords(n);
+      cd.innerHTML=`<div class="in after">${sun}<p class="k">${md}に辞めてから</p><p class="n"><b>${n}</b>日目</p><p class="c1">${c1}</p><p class="c2">${c2}</p>${one()}<a class="go" href="sim.html">辞めたあとのお金と期限を見る</a></div>`;cd.hidden=false}
+  }
+  paint();
+  cd.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('.od');if(!b)return;
+    const k='madobe-'+b.dataset.k,st=get(k)||{};st.done=[...new Set([...(st.done||[]),b.dataset.id])];Y.set(k,st);
+    paint();const o=cd.querySelector('.one');if(o){o.classList.add('fresh');o.setAttribute('tabindex','-1');o.focus({preventScroll:true})}
+  });
   if(h.sim&&realSim)cards.push(`<li><a href="sim.html"><span class="k">お金の見通し</span><span class="t">${esc(h.sim.t)}</span><span class="m">数字を変えて、もう一度見てみることもできます。</span><span class="go">お金の見通しを開く</span></a></li>`);
   if(h.learn&&h.learn.started)cards.push(`<li><a href="${esc(h.learn.href)}"><span class="k">学ぶの続き</span><span class="t">${esc(h.learn.t)}</span><span class="m">${esc(h.learn.c)}　${h.learn.m}分</span><span class="go">続きを読む</span></a></li>`);
   const mine=board&&board.posts?board.posts.filter(p=>p.prof==='あなた'):[];

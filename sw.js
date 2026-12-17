@@ -2,13 +2,13 @@
    ・はじめて開いたときに、全ページをまとめて保存
    ・そのあとは保存したものをすぐに出し、ネットにつながっていれば裏で新しくする
    ・入力した内容（localStorage）は、ここでは扱わない（どこにも送らない） */
-const VERSION = 'v1-2026-12-17';
+const VERSION = 'v2-2026-12-17';
 const CACHE = 'yameru-' + VERSION;
 const FONT_CACHE = 'yameru-fonts';
 const FILES = [
   './', 'index.html', 'sim.html', 'money.html', 'before.html', 'paths.html', 'jobs.html',
   'learn.html', 'training.html', 'voices.html', 'voice.html', 'share.html', 'about.html',
-  'site.css', 'fit.js', 'calc.js', 'manifest.webmanifest',
+  'site.css', 'fit.js', 'calc.js', 'mine.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 

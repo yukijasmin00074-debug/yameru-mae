@@ -15,6 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="fit.js"></script>
+<script src="mine.js"></script>
 <style>
 .sim{padding-bottom:clamp(64px,31.2px,104px)}
 .sim>.wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,15.6px,48px);align-items:start}
@@ -215,7 +216,7 @@
     <div class="fmeta">
       <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
-      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a></p>
       <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
     </div>
   </div>
@@ -327,7 +328,8 @@
     ['day','age','inc','sav','liv'].forEach(id=>$(id).removeAttribute('aria-invalid'));
     return bad;
   }
-  let touched=false;
+  let touched=false,lastEvs=[];
+  window.Yameru.bindCal(res,()=>lastEvs);
   function draw(save){
     const v=read();
     if(save){touched=true;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}
@@ -371,6 +373,9 @@
       ...(v.path!=='rest'&&!r.days?[{d:'',t:'失業保険は、加入期間の条件を満たさない見込みです',s:'雇用保険が1年未満の場合、受け取れないことがあります。職業訓練受講給付金（月10万円）が使えるかもしれません。',a:['training.html','職業訓練を知る']}]:[]),
       {d:'住民税の納付書が届いたら',t:'住民税を自分で納める',s:`1年で ${M.man(r.jumin)} の見込み。前の年の収入にかかるので、辞めたあとも払います。`,money:true}
     ];
+    lastEvs=[{d,t:'辞める日',s:'ここまで、本当におつかれさまでした。'},{d:add(d,14),t:'健康保険と年金を切り替える（期限の目安）',s:'国民健康保険か家族の扶養、国民年金への切り替え。市区町村の窓口で。'},{d:add(d,20),t:'任意継続の申し込み期限',s:'任意継続にする場合だけ。1日でも過ぎると申し込めません。'},
+      ...(v.path!=='rest'?[{d:add(d,14),t:'離職票が届いたら、ハローワークで手続き（目安）',s:'届くのは辞めてから10日〜2週間ほど。'}]:[]),
+      ...(v.path!=='rest'&&r.days&&pay1?[{d:pay1,t:'失業保険の最初の振り込み（見込み）',s:'実際の日は、ハローワークの認定日で決まります。'}]:[])];
     res.innerHTML=`
       <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p><p class="big">${big}</p><p>${sub}</p>
         <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div></div>
@@ -381,6 +386,7 @@
       </section>
       <section class="blk" aria-labelledby="h-fl"><h2 id="h-fl">辞めたあとに、やること</h2><p class="s">期限のあるものは、この順番です。会社にいるうちにできる準備もあります。</p>
         <ol class="flow">${flow.map(x=>`<li class="${x.money?'money':''}">${x.d?`<p class="d">${x.d}</p>`:''}<b>${x.t}</b><span>${x.s}${x.a?` <a href="${x.a[0]}">${x.a[1]}</a>`:''}</span></li>`).join('')}</ol>
+        ${window.Yameru.calBlock(lastEvs)}
         <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><button class="btn ghost" type="button" id="tonavi">会社にいるうちに、やることを見る</button><span class="small" id="tonavi-msg" role="status"></span></div>
       </section>
       <section class="blk" aria-labelledby="h-nx"><h2 id="h-nx">次に見るとよいもの</h2>

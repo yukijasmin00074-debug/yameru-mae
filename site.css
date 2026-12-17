@@ -196,3 +196,19 @@ tbody th{font-weight:700}
 
 svg.obj{display:block;width:100%;max-width:240px;height:auto;margin:0 0 12px -8px}
 .hero .hill{display:block;width:100%;height:auto;margin:0 0 16px}
+
+/* 期限をカレンダーに入れる */
+.cal{margin-top:20px;border:1px solid var(--line);border-radius:var(--r-s);padding:16px;background:#fff;display:grid;gap:10px}
+.cal .calh{font:700 16px/1.5 var(--mincho);color:var(--ink)}
+.cal .cals{font-size:13.5px;line-height:1.7;color:var(--sub)}
+.cal .calls{list-style:none;margin:0;padding:0;display:grid}
+.cal .calls li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.cal .calls li>span{font-size:14.5px;line-height:1.6;color:var(--ink);display:grid;flex:1 1 auto;min-width:0}
+.cal .calls li>span b{font-size:13px;color:var(--sub);font-weight:700}
+.cal .calls a{flex:none;font-size:13.5px;font-weight:700;color:var(--deep);min-height:44px;display:inline-flex;align-items:center;text-align:right;white-space:nowrap;line-height:1.45}
+.cal .calall{justify-self:start}
+
+/* 記録の控え */
+.keep{border:1px solid var(--line);border-radius:var(--r-s);padding:16px;background:#fff;display:grid;gap:10px;margin:18px 0}
+.keep .kb{display:flex;flex-wrap:wrap;gap:10px}
+.keep input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}

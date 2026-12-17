@@ -15,6 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="fit.js"></script>
+<script src="mine.js"></script>
 <style>
 .bf{padding-bottom:clamp(64px,31.2px,104px)}
 .bf .wrap{display:grid;gap:clamp(40px,23.4px,72px);max-width:860px}
@@ -132,7 +133,7 @@
     <div class="fmeta">
       <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
-      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a></p>
+      <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a></p>
       <p class="sample">このサイトはデザインの見本です。体験談と相談は架空のものです。</p>
     </div>
   </div>
@@ -166,8 +167,11 @@
     const cheer=left>60?`辞める日まで、あと${left}日。ここまで、よく続けてきました。準備はひとつずつで大丈夫です。`:left>14?`あと${left}日。ゴールが見えてきました。毎日、本当におつかれさまです。`:left>1?`あと${left}日。もうひと踏ん張りです。ここまで来たあなたなら大丈夫。`:left===1?'いよいよ明日です。ここまで本当におつかれさまでした。':left===0?'今日まで、本当におつかれさまでした。よく頑張りました。':'';
     out.innerHTML=`${cheer?`<p class="cheer">${cheer}</p>`:''}<p class="k">${d.getFullYear()}年${fmt(d)}に辞める場合</p>${ins}${jumin}
       <div class="pt"><b>辞めたあとの期限</b><p>健康保険と年金の切り替え：${fmt(add(d,14))}ごろまで<br>任意継続の申し込み：${fmt(add(d,20))}まで</p></div>
+      ${window.Yameru.calBlock(evs(d))}
       <div class="acts"><button class="btn ghost" type="button" id="tonavi">この日で、辞めたあとのお金を見る</button><span class="small" id="tonavi-msg" role="status"></span></div>`;
   }
+  function evs(d){return [{d,t:'辞める日',s:'ここまで、本当におつかれさまでした。'},{d:add(d,14),t:'健康保険と年金を切り替える（期限の目安）',s:'国民健康保険か家族の扶養、国民年金への切り替え。市区町村の窓口で。'},{d:add(d,20),t:'任意継続の申し込み期限',s:'任意継続にする場合だけ。1日でも過ぎると申し込めません。'}]}
+  window.Yameru.bindCal(out,()=>{const d=parse(st.day);return d?evs(d):[]});
   day.addEventListener('change',()=>{st.day=day.value;save();draw()});
   out.addEventListener('click',e=>{
     if(e.target.id!=='tonavi')return;
@@ -177,16 +181,7 @@
   draw();
 
   /* チェックリスト */
-  const L=[
-    ['yuukyu','有給休暇の残りを確かめる','給料明細や勤怠のシステムで確かめられます。残っていれば、退職日までに使うことを会社に相談できます。'],
-    ['rishoku','離職票を出してもらうよう頼む','失業保険の手続きに必要です。次の仕事が決まっていないなら、「離職票をお願いします」と伝えておきます。'],
-    ['riyu','辞める理由の書かれ方を確かめる','離職票の理由が「自己都合」か「会社都合」かで、失業保険を受け取り始める時期や日数が変わります。体調や家族の事情、長時間の残業などが理由なら、ハローワークで事情を話せます。'],
-    ['shobyo','体調を崩しているなら、在職中に受診する','辞めたあとも傷病手当金を受け取るには、在職中から働けない状態で、退職日に出勤していないことなどが条件です。あいさつのためだけに出勤すると、受け取れなくなることがあります。'],
-    ['byoin','通院の予定は、なるべく在職中に','辞めた翌日からは、会社の健康保険が使えません。新しい保険の手続きが済むまでの通院は、窓口で相談します。'],
-    ['shorui','会社から受け取る書類を確かめる','離職票、源泉徴収票、雇用保険被保険者証、健康保険の資格喪失証明書。いつ、どうやって届くかを聞いておくと安心です。'],
-    ['kaesu','会社から借りているものを返す','社員証、健康保険の資格確認書、パソコンや制服など。返すものの一覧をもらえると確実です。'],
-    ['ninni','任意継続にするか、考えておく','会社の健康保険を最長2年続けられる制度です。辞めた翌日から20日以内に申し込むので、保険料を事前に健康保険に聞いておくと選びやすくなります。']
-  ];
+  const L=window.Yameru.BEFORE;
   const ul=document.getElementById('chk'),tally=document.getElementById('tally');
   ul.innerHTML=L.map(([id,t,s])=>`<li data-id="${id}"><label><input class="chk" type="checkbox" value="${id}"><span><b>${t}</b><span>${s}</span></span></label></li>`).join('');
   function drawChk(){
