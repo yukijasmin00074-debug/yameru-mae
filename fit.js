@@ -9,8 +9,34 @@
   /* ホーム画面に追加したとき、オフラインでも開けるように（https か localhost のときだけ） */
   try{
     if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.self===window.top){
-      addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+      addEventListener('load',function(){
+        var had=!!navigator.serviceWorker.controller;
+        navigator.serviceWorker.register('sw.js').then(function(reg){
+          /* 新しい版が届いたら、小さく知らせる（はじめて開いたときは出さない） */
+          reg.addEventListener('updatefound',function(){
+            var w=reg.installing;if(!w)return;
+            w.addEventListener('statechange',function(){if(w.state==='activated'&&had)toast()});
+          });
+          reg.update().catch(function(){});
+        }).catch(function(){});
+      });
     }
+  }catch(e){}
+
+  /* 新しい版のお知らせ */
+  function toast(){
+    if(document.querySelector('.upd-toast'))return;
+    var el=document.createElement('div');el.className='upd-toast';el.setAttribute('role','status');
+    el.innerHTML='<p>新しい版が届きました。</p><button type="button" class="go">切り替える</button><button type="button" class="x" aria-label="閉じる">×</button>';
+    el.querySelector('.go').addEventListener('click',function(){location.reload()});
+    el.querySelector('.x').addEventListener('click',function(){el.remove()});
+    document.body.appendChild(el);
+  }
+
+  /* 記録を消されにくくする：記録があるときだけ、ブラウザに保存の継続をお願いする */
+  try{
+    var has=false;for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||'').indexOf('madobe-')===0){has=true;break}}
+    if(has&&navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(!p)navigator.storage.persist()}).catch(function(){})}
   }catch(e){}
 
   /* スクロールしたときの、控えめなフェードイン */
