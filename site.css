@@ -304,3 +304,15 @@ main .vs .near{background:none;border-radius:0;padding:0;color:var(--sub)}
 /* いつの情報か */
 .asof{font-size:14px;line-height:1.7;color:var(--sub);margin:4px 0 0}
 .asof a{color:var(--sub)}
+
+/* ホーム画面に追加の案内（一度だけ） */
+.inst{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:55;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 40px 14px 16px;display:grid;gap:10px;box-shadow:0 8px 28px rgba(37,49,64,.16);animation:toastIn .35s ease}
+.inst p{display:grid;gap:4px;font-size:14px;line-height:1.7}
+.inst p b{font-size:16px}
+.inst p span{color:var(--sub)}
+.inst .go{justify-self:start;min-height:44px;padding:8px 20px;font-size:16px}
+.inst .x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.inst{animation:none}}
+/* 結果を送る */
+.shr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
+.shr .small{flex-basis:100%}

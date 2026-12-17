@@ -23,6 +23,10 @@
     }
   }catch(e){}
 
+  /* ホーム画面に追加（Android）：ブラウザの案内は止めて、こちらの1回だけの案内で使う */
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;try{document.dispatchEvent(new Event('yameru-bip'))}catch(x){}});
+  addEventListener('appinstalled',function(){window.__bip=null;try{localStorage.setItem('madobe-inst','{"done":true}')}catch(x){}});
+
   /* 新しい版のお知らせ */
   function toast(){
     if(document.querySelector('.upd-toast'))return;

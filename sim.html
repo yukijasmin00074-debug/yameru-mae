@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>辞めたあとの、お金の見通し（貯金は何か月もつ？やることと期限） 仕事を辞めたいときに見るサイト</title>
 <meta name="description" content="退職予定日、年収、貯金、毎月の生活費を入れると、辞めたあとにやることと期限、月ごとのお金の出入り、貯金で何か月暮らせるかが分かります。失業保険・健康保険・国民年金・住民税の目安つき。登録不要。">
+<link rel="canonical" href="https://yukijasmin00074-debug.github.io/yameru-mae/sim.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="仕事を辞めたいときに見るサイト">
 <meta property="og:title" content="辞めたあとの、お金の見通し（貯金は何か月もつ？やることと期限） 仕事を辞めたいときに見るサイト">
@@ -17,7 +18,9 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="会社を辞めるか考えている人が、辞めたあとの生活を先に見るためのシミュレーションの試作デザイン。入力に合わせて、貯金が何か月もつかの数字、月ごとの貯金の残りの棒グラフと表、辞めたあとの手続きの時間の流れが出る。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"お金の見通し（貯金で何か月暮らせるか）","url":"https://yukijasmin00074-debug.github.io/yameru-mae/sim.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"お金の見通し（貯金で何か月暮らせるか）","url":"https://yukijasmin00074-debug.github.io/yameru-mae/sim.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -229,6 +232,7 @@
         <a href="learn.html">学ぶ</a>
         <a href="training.html">職業訓練</a>
         <a href="voices.html">例で見る</a>
+        <a href="q.html">よくある質問</a>
         <a href="share.html">人に伝える</a>
       </div>
     </nav>
@@ -319,6 +323,11 @@
     return bad;
   }
   let touched=false,lastEvs=[];
+  /* 結果を送る：年収や貯金の額は入れない */
+  const SITE='https://yukijasmin00074-debug.github.io/yameru-mae/';
+  const shareText=last=>'辞めたあとのお金を計算してみた。'+(last===null?'12か月たっても、貯金は残る見込み。':last===0?'辞めた翌月に、貯金が足りなくなる見込み。':`貯金で暮らせるのは、およそ${last}か月。`)+'\n仕事を辞めたいときに見るサイト\n'+SITE;
+  const shareRow=last=>`<div class="shr"><a class="btn ghost" href="https://line.me/R/share?text=${encodeURIComponent(shareText(last))}" target="_blank" rel="noopener">LINEで送る</a>${navigator.share?'<button type="button" class="link shany">ほかのアプリで送る</button>':''}<span class="small">送るのは「およそ◯か月」の一文だけです。年収や貯金の額は入りません。</span></div>`;
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.shany')){const o=M.simulate(read());if(o.ok)navigator.share({text:shareText(o.last)}).catch(()=>{})}});
   window.Yameru.bindCal(res,()=>lastEvs);
   function draw(save){
     syncSick();const v=read();
@@ -374,7 +383,7 @@
       ...(skPay?[{d:skPay,t:'傷病手当金の最初の振り込み（見込み）',s:'実際の日は、申請した日と健康保険の確認で決まります。'}]:[])];
     res.innerHTML=`
       <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?`<p class="exn">${exOn==='case'?'「例で見る」の条件':'例の数字'}での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>`:''}<p class="big">${big}</p><p>${sub}</p>
-        <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div></div>
+        <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div>${exOn?'':shareRow(last)}</div>
       ${v.path==='rest'?sickHint:cmp}
       <section class="blk" aria-labelledby="h-ch"><h2 id="h-ch">月の終わりの、貯金の残り</h2><p class="s">${v.path==='rest'?(sk?'傷病手当金を受けながら休む場合です。振り込まれる月は、減り方がゆるやかになります。':'失業保険を延長して休む場合です。傷病手当金を受け取れると、これより楽になります。'):'失業保険が振り込まれる月は、減り方がゆるやかになります。'}${last!==null?'斜線の月は、貯金が足りなくなる月です。':''}</p>
         <div class="chart" id="chart">${chart(ms)}</div>
@@ -410,7 +419,8 @@
   f.addEventListener('input',()=>{exOn=false;draw(true)});f.addEventListener('change',()=>{exOn=false;draw(true)});
   f.addEventListener('submit',e=>{e.preventDefault();draw(true);const bad=check(read());
     if(bad.length){bad.forEach(b=>$(b.id).setAttribute('aria-invalid','true'));const fe=$('ferr');fe.hidden=false;fe.textContent=bad.map(b=>b.msg).join('　');$(bad[0].id).focus();return}
-    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});res.focus({preventScroll:true})});
+    res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});res.focus({preventScroll:true});
+    window.Yameru.installNudge('お金の見通しとカウントダウンを、アプリのように開けます')});
   let rw=res.clientWidth,rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(res.clientWidth-rw)>20){rw=res.clientWidth;draw()}},150)});
   res.addEventListener('click',e=>{
     if(e.target.closest&&e.target.closest('.sw2')){$('sick').checked=true;draw(true);document.getElementById('res').scrollIntoView({behavior:'smooth'});return}

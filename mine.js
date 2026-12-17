@@ -91,6 +91,32 @@
     return n;
   };
 
+  /* ホーム画面に追加の案内：条件がそろったときに、一度だけ */
+  Y.installNudge=function(msg){
+    try{
+      if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+      if((Y.get('madobe-inst')||{}).done)return;
+    }catch(e){return}
+    var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    function show(kind){
+      if(document.querySelector('.inst')||document.querySelector('.upd-toast'))return;
+      Y.set('madobe-inst',{done:true});
+      var el=document.createElement('div');el.className='inst';el.setAttribute('role','dialog');el.setAttribute('aria-label','ホーム画面に追加');
+      el.innerHTML='<p><b>'+Y.esc(msg||'アプリのように開けます')+'</b>'+(kind==='ios'?'<span>画面の下の共有ボタン（四角から矢印）から「ホーム画面に追加」を選んでください。</span>':'<span>ホーム画面から、すぐに開けるようになります。</span>')+'</p>'+
+        (kind==='ios'?'':'<button type="button" class="btn go">ホーム画面に追加</button>')+'<button type="button" class="x" aria-label="閉じる">×</button>';
+      el.addEventListener('click',function(e){
+        if(e.target.closest('.go')&&window.__bip){var p=window.__bip;window.__bip=null;p.prompt();(p.userChoice||Promise.resolve()).then(function(){el.remove()})}
+        if(e.target.closest('.x'))el.remove();
+      });
+      document.body.appendChild(el);
+    }
+    setTimeout(function(){
+      if(window.__bip)show('android');
+      else if(ios)show('ios');
+      else document.addEventListener('yameru-bip',function(){show('android')},{once:true});
+    },1500);
+  };
+
   /* 例で見る：条件ごとの計算の例（実在の人の記録ではない） */
   Y.CASE_DAY='2027-03-31';
   Y.CASES=[

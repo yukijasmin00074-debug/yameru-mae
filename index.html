@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>仕事を辞めたいときに見るサイト 辞めたあとが、先に見える</title>
+<title>仕事を辞めたいときに見るサイト｜失業保険と、貯金で何か月暮らせるかを計算</title>
 <meta name="description" content="会社を辞めようか考えている人のためのサイト。辞めたあとにやること、お金がいくら入っていくら出ていくか、貯金で何か月暮らせるかを、決める前に確かめられます。転職・休職・働きながら学ぶなどの道の比べ方と、働きながら学べるAIとデータのeラーニングも。登録不要。">
+<link rel="canonical" href="https://yukijasmin00074-debug.github.io/yameru-mae/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="仕事を辞めたいときに見るサイト">
-<meta property="og:title" content="仕事を辞めたいときに見るサイト 辞めたあとが、先に見える">
+<meta property="og:title" content="仕事を辞めたいときに見るサイト｜失業保険と、貯金で何か月暮らせるかを計算">
 <meta property="og:description" content="会社を辞めようか考えている人のためのサイト。辞めたあとにやること、お金がいくら入っていくら出ていくか、貯金で何か月暮らせるかを、決める前に確かめられます。転職・休職・働きながら学ぶなどの道の比べ方と、働きながら学べるAIとデータのeラーニングも。登録不要。">
 <meta property="og:url" content="https://yukijasmin00074-debug.github.io/yameru-mae/">
 <meta property="og:image" content="https://yukijasmin00074-debug.github.io/yameru-mae/og.png">
@@ -17,7 +18,9 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="会社を辞めるか考えている人が、辞めたあとを先に見るためのサイトの試作デザイン。窓辺と植物の線画、縦書きの見出し「辞めたあとが、先に見える。」、やさしい緑の配色。まだ働いている人ともう辞めた人の2つの入口、辞めたあとシミュレーション、次の道を比べる、働きながら学ぶ、例で見る。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"仕事を辞めたいときに見るサイト","url":"https://yukijasmin00074-debug.github.io/yameru-mae/","inLanguage":"ja","description":"辞める前に、失業保険の金額と時期、貯金で何か月暮らせるか、辞めたあとの手続きを数字で確かめられるサイト。"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"仕事を辞めたいときに見るサイト","url":"https://yukijasmin00074-debug.github.io/yameru-mae/","inLanguage":"ja","description":"辞める前に、失業保険の金額と時期、貯金で何か月暮らせるか、辞めたあとの手続きを数字で確かめられるサイト。"}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -307,6 +310,7 @@
         <a href="learn.html">学ぶ</a>
         <a href="training.html">職業訓練</a>
         <a href="voices.html">例で見る</a>
+        <a href="q.html">よくある質問</a>
         <a href="share.html">人に伝える</a>
       </div>
     </nav>
@@ -406,6 +410,7 @@
     anim='';justMarked=false;
   }
   paint();
+  if(!cd.hidden)Y.installNudge('毎日のカウントダウンを、アプリのように開けます');
   cd.addEventListener('click',e=>{
     const t=e.target.closest?e.target:null;if(!t)return;
     if(t.closest('.tdy')){
