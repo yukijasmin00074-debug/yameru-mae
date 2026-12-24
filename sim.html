@@ -52,6 +52,12 @@
 .hero .big{font:700 clamp(28px,15.6px,44px)/1.35 var(--mincho);word-break:auto-phrase}
 .hero .big b{font-weight:700;font-size:1.3em}
 .hero p{font-size:16px;line-height:1.85}
+.aid{background:var(--paper);border-radius:var(--r-s);padding:16px;display:grid;gap:10px;margin-top:6px}
+.aid h2{font-size:18px;line-height:1.5}
+.aid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aid li,.aid details{font-size:16px;line-height:1.75}
+.aid li b{display:block}
+.aid summary{cursor:pointer;padding:8px 0}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
 .kv div{background:var(--paper);border-radius:var(--r-s);padding:12px 14px;display:grid;gap:2px}
 .kv span{font-size:14px;color:var(--sub)}
@@ -93,6 +99,7 @@
 @media all{.kv{grid-template-columns:minmax(0,1fr)}.kv div{grid-template-columns:auto 1fr;align-items:baseline;gap:10px}.kv b{text-align:end}}
 .res:focus{outline:none}
 .opt.preopt{margin-top:6px}
+.opt[hidden]{display:none}
 .see{width:100%;min-height:56px;font-size:16px}
 .ferr{margin:0;padding:12px 14px;border-radius:var(--r-s);background:var(--oak-soft);color:var(--ink);font-size:16px;line-height:1.7}
 .inp input[aria-invalid=true]{border-color:#9A5B3F;box-shadow:0 0 0 1px #9A5B3F}
@@ -163,6 +170,7 @@
         <div class="f"><label for="age">年齢</label><div class="u"><input type="number" id="age" inputmode="numeric" min="18" max="64" placeholder="28"><span>歳</span></div></div>
         <div class="f"><label for="inc">年収（税込）</label><div class="u"><input type="number" id="inc" inputmode="numeric" min="0" placeholder="360"><span>万円</span></div></div>
       </div>
+      <div class="f"><label for="bonus">そのうちボーナスの合計（分かれば）</label><div class="u"><input type="number" id="bonus" inputmode="numeric" min="0" placeholder="40"><span>万円</span></div><p class="small">失業保険と傷病手当金は、ボーナスを除いた毎月の給料で決まります。空欄なら、ボーナスなしで計算します。</p></div>
       <div class="f"><label for="per">雇用保険に入っていた期間</label>
         <select id="per"><option value="0">1年未満</option><option value="1" selected>1年以上5年未満</option><option value="2">5年以上10年未満</option><option value="3">10年以上20年未満</option><option value="4">20年以上</option></select></div>
       <div class="two">
@@ -174,7 +182,8 @@
         <label class="opt"><input type="radio" name="why" value="self" checked><span>自分の都合</span></label>
         <label class="opt"><input type="radio" name="why" value="health"><span>体調や家庭の事情</span></label>
         <label class="opt"><input type="radio" name="why" value="company"><span>会社の都合</span></label>
-        <label class="opt preopt"><input type="checkbox" id="pre"><span>辞める前1年以内に、教育訓練給付の対象講座などを受けた<small>自分の都合で辞めても、給付制限がなくなります（2025年4月から）</small></span></label>
+        <label class="opt preopt"><input type="checkbox" id="pre"><span>辞める前1年以内に、国の教育訓練給付の対象講座や、公共職業訓練などを受け終えた<small>自分の都合で辞めても、給付制限がなくなります。ハローワークへの申し出と、受講を示す書類が必要です。このサイトの動画は対象に入りません。</small></span></label>
+        <label class="opt preopt" id="repw"><input type="checkbox" id="rep"><span>この5年に、自分の都合で辞めて失業保険の手続きをしたことが2回以上ある<small>給付制限が、1か月ではなく3か月になります。</small></span></label>
       </fieldset>
       <fieldset><legend>辞めたあと、どうしたい？</legend>
         <label class="opt"><input type="radio" name="path" value="job" checked><span>次の仕事を探す<small>失業保険を受けながら</small></span></label>
@@ -271,17 +280,15 @@
   const c0=M.load();
   if(!s.day){const n=new Date();const d=new Date(n.getFullYear(),n.getMonth()+3,0);s.day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
   $('day').value=s.day;$('age').value=s.age??c0.age??'';$('inc').value=s.inc??c0.inc??'';$('per').value=s.per??c0.per??1;
-  $('sav').value=s.sav??'';$('liv').value=s.liv??'';
+  $('bonus').value=s.bonus??(c0.bonus||'');$('sav').value=s.sav??'';$('liv').value=s.liv??'';
   const setR=(n,v)=>{const r=f.querySelector(`[name=${n}][value="${v}"]`);if(r)r.checked=true};
-  setR('why',s.why||c0.why||'self');$('pre').checked=!!s.pre;setR('path',/^#(job|train|rest)$/.test(location.hash)?location.hash.slice(1):(s.path||'job'));
+  setR('why',s.why||c0.why||'self');$('pre').checked=!!s.pre;$('rep').checked=!!s.rep;setR('path',/^#(job|train|rest)$/.test(location.hash)?location.hash.slice(1):(s.path||'job'));
   function read(){
-    return {day:$('day').value,age:$('age').value,inc:$('inc').value,per:$('per').value,sav:$('sav').value,liv:$('liv').value,
-      why:f.querySelector('[name=why]:checked').value,path:f.querySelector('[name=path]:checked').value,pre:$('pre').checked,sick:$('sick').checked};
+    return {day:$('day').value,age:$('age').value,inc:$('inc').value,bonus:$('bonus').value,per:$('per').value,sav:$('sav').value,liv:$('liv').value,
+      why:f.querySelector('[name=why]:checked').value,path:f.querySelector('[name=path]:checked').value,pre:$('pre').checked,rep:$('rep').checked,sick:$('sick').checked};
   }
   $('sick').checked=!!s.sick;
-  const syncSick=()=>{$('sickw').hidden=f.querySelector('[name=path]:checked').value!=='rest'};syncSick();
-  /* 傷病手当金の1日あたり：標準報酬月額の平均÷30（10円未満四捨五入）×2/3（1円未満四捨五入）。月給で近似 */
-  const sickDaily=v=>Math.round(Math.round((+v.inc*10000)/12/30/10)*10*2/3);
+  const syncSick=()=>{$('sickw').hidden=f.querySelector('[name=path]:checked').value!=='rest';$('repw').hidden=f.querySelector('[name=why]:checked').value!=='self'};syncSick();
 
   /* 12か月の見通し */
   const simulate=v=>M.simulate(v);
@@ -317,9 +324,10 @@
     else if(d<add(today,-365))mk('day','辞める予定の日が1年以上前になっています。これから辞める日を入れてください。');
     if(v.age==='')mk('age','年齢を入れてください。');else if(!(+v.age>=18&&+v.age<=64))mk('age','年齢は18〜64歳で入れてください。65歳以上は、失業保険のしくみが変わります。');
     if(v.inc==='')mk('inc','年収を入れてください。だいたいで大丈夫です。');else if(!(+v.inc>0))mk('inc','年収は0より大きい数字で入れてください。');else if(+v.inc>5000)mk('inc','年収は「万円」で入れてください（例：360万円なら 360）。');
+    if(v.bonus!==''&&+v.bonus<0)mk('bonus','ボーナスは0以上の数字で入れてください。');else if(v.bonus!==''&&+v.inc>0&&+v.bonus>=+v.inc)mk('bonus','ボーナスは、年収より小さい数字で入れてください。');
     if(v.sav==='')mk('sav','今の貯金を入れてください。ない場合は 0 です。');else if(+v.sav<0)mk('sav','貯金はマイナスにできません。借入れがある場合は 0 にしてください。');else if(+v.sav>100000)mk('sav','貯金は「万円」で入れてください（例：150万円なら 150）。');
     if(v.liv==='')mk('liv','毎月の生活費を入れてください。');else if(!(+v.liv>0))mk('liv','生活費は0より大きい数字で入れてください。');else if(+v.liv>500)mk('liv','生活費は「万円」で入れてください（例：13万円なら 13）。');
-    ['day','age','inc','sav','liv'].forEach(id=>$(id).removeAttribute('aria-invalid'));
+    ['day','age','inc','bonus','sav','liv'].forEach(id=>$(id).removeAttribute('aria-invalid'));
     return bad;
   }
   let touched=false,lastEvs=[];
@@ -332,7 +340,7 @@
   function draw(save){
     syncSick();const v=read();
     if(save){touched=true;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}
-      if(v.age&&v.inc)M.store({age:v.age,inc:v.inc,bonus:c0.bonus||0,per:v.per,why:v.why});}
+      if(v.age&&v.inc)M.store({age:v.age,inc:v.inc,bonus:v.bonus||0,per:v.per,why:v.why});}
     const bad=check(v),fe=$('ferr');
     const shown=bad.filter(b=>$(b.id).value!=='');
     shown.forEach(b=>$(b.id).setAttribute('aria-invalid','true'));
@@ -349,6 +357,14 @@
       `${ms[last].m.getFullYear()}年${ms[last].m.getMonth()+1}月に、貯金が足りなくなります。${v.path==='rest'?(v.sick?'休む期間の生活費を見直す、家族に相談する、などで変わります。':'傷病手当金を受けられるか確かめる、辞める時期を少し延ばす、毎月の生活費を見直す、などで変わります。'):'辞める時期を少し延ばす、失業保険が早く出る道を選ぶ、毎月の生活費を見直す、などで変わります。'}`;
     {const pk=document.getElementById('peekt');if(pk)pk.textContent=big.replace(/<[^>]+>/g,'').replace('貯金で暮らせるのは、','貯金で ').replace(/です$/,'')}
     if(touched)try{const h=JSON.parse(localStorage.getItem('madobe-home')||'{}');h.sim={t:big.replace(/<[^>]+>/g,''),day:v.day};localStorage.setItem('madobe-home',JSON.stringify(h))}catch(e){}
+    /* 貯金が足りなくなるとき：使える制度を、結果のすぐ下に出す */
+    const m2=last!==null?simulate({...v,menjo:true}):null;
+    const help=m2?`<div class="aid"><h2>足りないときに、先に相談できること</h2><ul>
+        <li><b>国民年金の免除</b>失業した人の特例があります。認められると月${r.pen.toLocaleString('ja-JP')}円の支払いがなくなり${m2.last===last?'ます。':`、貯金がもつ期間は${m2.last===null?'12か月以上':`およそ${m2.last}か月`}の見込みです。`}市区町村の年金窓口へ。</li>
+        <li><b>家賃</b>住居確保給付金があります（条件あり）。お住まいの地域の自立相談支援機関へ。場所は市区町村で聞けます。</li>
+        <li><b>住民税と国民健康保険</b>分割や減免を相談できます（条件は市区町村ごとに違います）。市区町村の窓口へ。</li></ul>
+        <details><summary>条件と、気をつけること</summary><p>年金の免除は、配偶者や世帯主の所得も審査されます。全額免除の期間は、将来の年金額が満額の2分の1で計算されます。10年以内なら、あとから納められます（<a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html" target="_blank" rel="noopener">日本年金機構</a>）。</p><p>住居確保給付金には、収入、貯金、仕事探しなどの条件があります。自分の都合で辞めた場合の扱いも、窓口で確かめてください。</p></details></div>`:'';
+    const rm=o.restrict>30?'3か月':'1か月';
     /* 3つの道を、同じ条件で比べる */
     const mon=x=>x.last===null?'12か月以上':x.last===0?'翌月に不足':`およそ${x.last}か月`;
     const cmpRow=(key,name,note)=>{const x=simulate({...v,path:key});const p1=x.firstPay?add(d,x.firstPay):null;const tin2=x.months.reduce((a,m)=>a+m.inn,0);
@@ -356,12 +372,12 @@
     const cmp=`<section class="blk cmpb" aria-labelledby="h-cm"><h2 id="h-cm">同じ条件で、道を比べると</h2><p class="s">年収、貯金、辞める日は同じままです。</p>
       <ul class="cmp">
         <li class="work"><p class="cn">辞めずに、働きながら探す</p><dl><div><dt>貯金</dt><dd>減らない</dd></div><div><dt>収入</dt><dd>今の給料が続く</dd></div></dl><p class="cnote">お金の心配はいちばん少ない道です。仕事を続けながらAIやデータの使い方を学んでおくと、今の仕事の幅も、次の選択肢も広がります。探す時間と体力がいるのが大変なところです。</p><a class="wgo" href="learn.html">働きながら学べる講座を見る</a></li>
-        ${cmpRow('job','辞めて、転職活動をする',v.why==='self'&&!v.pre?'自分の都合で辞めた場合、失業保険は待期7日と給付制限1か月のあとの分から出ます。':'失業保険は待期7日のあとの分から出ます。')}
-        ${cmpRow('train','辞めて、職業訓練を受ける','訓練が始まるまで1〜2か月かかるので、最初の振り込みは転職活動の場合とほぼ同じです。違いは、訓練中に給付日数が終わっても、訓練の終わりまで延びることがある点です（6か月のコースと仮定。条件あり）。')}
+        ${cmpRow('job','辞めて、転職活動をする',v.why==='self'&&!v.pre?`自分の都合で辞めた場合、失業保険は待期7日と給付制限${v.rep?'3か月':'1か月'}のあとの分から出ます。`:'失業保険は待期7日のあとの分から出ます。')}
+        ${cmpRow('train','辞めて、職業訓練を受ける',(v.why==='self'&&!v.pre&&v.rep?'訓練が始まると、3か月の給付制限がなくなります。始まるまで1〜2か月かかります。もう1つの違いは、':'訓練が始まるまで1〜2か月かかるので、最初の振り込みは転職活動の場合とほぼ同じです。違いは、')+'訓練中に給付日数が終わっても、訓練の終わりまで延びることがある点です（6か月のコースと仮定。条件あり）。')}
       </ul>${!r.days?'<p class="s">雇用保険が1年未満の見込みのため、失業保険は入れていません。職業訓練受講給付金（条件を満たせば月10万円）が使えるかもしれません。</p>':''}</section>`;
     const pay1=o.firstPay?add(d,o.firstPay):null,payEnd=o.lastPay?add(d,o.lastPay):null;
     const sk=o.sick,skPay=sk&&sk.firstIdx!==null?new Date(ms[sk.firstIdx].m.getFullYear(),ms[sk.firstIdx].m.getMonth(),25):null;
-    const sdHint=sickDaily(v);
+    const sdHint=M.sickDaily(v);
     const sickHint=v.path==='rest'&&!sk?`<section class="blk sickhint" aria-labelledby="h-sk"><h2 id="h-sk">体調で休むなら、<span class="nw">傷病手当金があります</span></h2>${+v.per>=1&&!v.sick?`<p class="s">会社の健康保険に1年以上入っていて、在職中から働けない状態なら、辞めたあとも<b>月およそ${man(sdHint*30)}</b>（1日 ${M.yen(sdHint)}）を、最長1年6か月受け取れることがあります。</p><button type="button" class="btn ghost sw2">傷病手当金を入れて計算する</button>`:`<p class="s">辞めたあとも受け取るには、会社の健康保険に<b>辞める日まで続けて1年以上</b>入っている必要があります。今の入力では、入れずに計算しています。加入期間は会社の健康保険に確かめられます。</p>`}</section>`:'';
     const flow=[
       {d:'辞める日まで',t:'有給休暇、離職票、会社から受け取る書類を確かめる',s:'会社にいるうちにやっておくことを、チェックリストにしています。',a:['before.html','チェックリストを見る']},
@@ -372,7 +388,7 @@
       ...(skPay?[{d:`${fmt(skPay)}ごろ`,t:'傷病手当金の最初の振り込み（見込み）',s:'申請してから振り込まれるまで、2〜3週間ほどかかることが多いです。最初は書類の確認で遅れることもあります。',money:true}]:[]),
       v.path==='rest'
         ?{d:'働けない状態が30日続いたら',t:'失業保険を受け取れる期間を延ばす',s:'最大3年延ばせます。体調が戻ってから、ハローワークで手続きします。働けない間は失業保険を受けられないので、この見通しには失業保険を入れていません。'}
-        :{d:`${fmt(add(d,14))}ごろ`,t:'離職票が届いたら、ハローワークで手続き',s:`7日間の待期${o.restrict?'のあと、自分の都合で辞めたため1か月の給付制限があります':v.why==='self'?'のあと、辞める前に教育訓練を受けたため給付制限はありません':'のあと、すぐに対象になります'}。${v.path==='train'?'職業訓練の申し込みも、ここで相談します。':''}`},
+        :{d:`${fmt(add(d,14))}ごろ`,t:'離職票が届いたら、ハローワークで手続き',s:`7日間の待期${o.restrict?`のあと、自分の都合で辞めたため${rm}の給付制限があります`:v.why==='self'?'のあと、辞める前に教育訓練を受けたため給付制限はありません':'のあと、すぐに対象になります'}。${v.path==='train'?'職業訓練の申し込みも、ここで相談します。':''}`},
       ...(v.path!=='rest'&&r.days&&pay1?[{d:`${fmt(pay1)}ごろ`,t:'失業保険の最初の振り込み',s:`1日 ${M.yen(r.dd)}、${r.days}日分で ${M.yen(r.total)}${o.ext?`。職業訓練の延長で、さらに${o.ext}日分ほど（条件あり）`:''}。4週間ごとに振り込まれ、最後は${fmt(payEnd)}ごろの見込みです。`,money:true}]:[]),
       ...(v.path!=='rest'&&!r.days?[{d:'',t:'失業保険は、加入期間の条件を満たさない見込みです',s:'雇用保険が1年未満の場合、受け取れないことがあります。職業訓練受講給付金（月10万円）が使えるかもしれません。',a:['training.html','職業訓練を知る']}]:[]),
       {d:'住民税の納付書が届いたら',t:'住民税を自分で納める',s:`1年で ${M.man(r.jumin)} の見込み。前の年の収入にかかるので、辞めたあとも払います。`,money:true}
@@ -382,7 +398,7 @@
       ...(v.path!=='rest'&&r.days&&pay1?[{d:pay1,t:'失業保険の最初の振り込み（見込み）',s:'実際の日は、ハローワークの認定日で決まります。'}]:[]),
       ...(skPay?[{d:skPay,t:'傷病手当金の最初の振り込み（見込み）',s:'実際の日は、申請した日と健康保険の確認で決まります。'}]:[])];
     res.innerHTML=`
-      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?`<p class="exn">${exOn==='case'?'「例で見る」の条件':'例の数字'}での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>`:''}<p class="big">${big}</p><p>${sub}</p>
+      <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?`<p class="exn">${exOn==='case'?'「例で見る」の条件':'例の数字'}での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>`:''}<p class="big">${big}</p><p>${sub}</p>${help}
         <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div>${exOn?'':shareRow(last)}</div>
       ${v.path==='rest'?sickHint:cmp}
       <section class="blk" aria-labelledby="h-ch"><h2 id="h-ch">月の終わりの、貯金の残り</h2><p class="s">${v.path==='rest'?(sk?'傷病手当金を受けながら休む場合です。振り込まれる月は、減り方がゆるやかになります。':'失業保険を延長して休む場合です。傷病手当金を受け取れると、これより楽になります。'):'失業保険が振り込まれる月は、減り方がゆるやかになります。'}${last!==null?'斜線の月は、貯金が足りなくなる月です。':''}</p>
@@ -401,7 +417,7 @@
           <a href="before.html"><b>会社にいるうちに、やること</b><span>辞める日の決め方、有給休暇、受け取る書類。</span></a>
         </div>
       </section>
-      <p class="caution">2026年12月時点の制度をもとにした概算です。上限額や保険料など、専門家の確認がまだの数字を含みます（<a href="money.html#check">要確認の一覧</a>）。賞与、退職金、最後の給料、家族の扶養などは入れていません。住民税は1年分を12か月にならしています。${sk?'傷病手当金は、月給を標準報酬月額とみなし、待期の3日は在職中に済んでいると仮定しています。':''}実際の金額は、ハローワークや市区町村の窓口で決まります。<a href="money.html#about">計算のしかたと出典</a></p>`;
+      <p class="caution">2026年12月時点の制度をもとにした概算です。上限額や保険料など、専門家の確認がまだの数字を含みます（<a href="money.html#check">要確認の一覧</a>）。賞与の手取り、退職金、最後の給料、家族の扶養などは入れていません。住民税は1年分を12か月にならしています。${sk?'傷病手当金は、ボーナスを除いた月給を標準報酬月額とみなし、待期の3日は在職中に済んでいると仮定しています。':''}実際の金額は、ハローワークや市区町村の窓口で決まります。<a href="money.html#about">計算のしかたと出典</a></p>`;
     /* ツールチップ */
     const ch=$('chart'),tip=$('tip');
     const show=g=>{const i=+g.dataset.i,x=ms[i],b=g.getBoundingClientRect(),c=ch.getBoundingClientRect();
@@ -431,7 +447,7 @@
   });
   /* 「例で見る」から来たとき：その条件を入れて見せる（保存はしない） */
   const cq=new URLSearchParams(location.search).get('case'),CS=window.Yameru&&window.Yameru.CASES,cc=cq!==null&&CS?CS[+cq]:null;
-  if(cc){$('day').value=window.Yameru.CASE_DAY;['age','inc','per','sav','liv'].forEach(k=>$(k).value=cc[k]);setR('why',cc.why);setR('path',cc.path);$('pre').checked=!!cc.pre;$('sick').checked=!!cc.sick;exOn='case'}
+  if(cc){$('day').value=window.Yameru.CASE_DAY;['age','inc','per','sav','liv'].forEach(k=>$(k).value=cc[k]);$('bonus').value=cc.bonus??'';$('rep').checked=!!cc.rep;setR('why',cc.why);setR('path',cc.path);$('pre').checked=!!cc.pre;$('sick').checked=!!cc.sick;exOn='case'}
   draw(false);
   if(cc)requestAnimationFrame(()=>res.scrollIntoView({behavior:'auto'}));
 }
