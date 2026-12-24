@@ -50,10 +50,14 @@
 .hero{background:var(--leaf);border-radius:var(--r-l);padding:clamp(20px,11.7px,28px);display:grid;gap:8px}
 .hero .k{font-size:16px;color:var(--deep)}
 .hero .big{font:700 clamp(28px,15.6px,44px)/1.35 var(--mincho);word-break:auto-phrase}
-.hero .big b{font-weight:700;font-size:1.3em}
+.hero .big b{white-space:nowrap;font-weight:700;font-size:1.3em}
 .hero p{font-size:16px;line-height:1.85}
 .aid{background:var(--paper);border-radius:var(--r-s);padding:16px;display:grid;gap:10px;margin-top:6px}
-.aid h2{font-size:18px;line-height:1.5}
+.about1{display:grid;gap:8px}
+.about1 .concl{margin:0}
+.phead{padding-bottom:20px}
+.calw{margin-bottom:14px}
+.aid h2{word-break:auto-phrase;text-wrap:balance;font-size:18px;line-height:1.5}
 .aid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .aid li,.aid details{font-size:16px;line-height:1.75}
 .aid li b{display:block}
@@ -93,7 +97,8 @@
 .next span{font-size:16px;color:var(--sub);line-height:1.7}
 .caution{font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
 .empty{background:var(--paper);border-radius:var(--r-l);padding:24px;color:var(--sub);display:grid;gap:14px;justify-items:start}
-.exw{display:grid;gap:6px;justify-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.exw{display:grid;gap:6px;justify-items:start}
+.phead svg.obj{max-width:150px}
 .exn{font-size:14px;line-height:1.7;color:var(--sub);border-left:2px solid var(--oak);padding-left:10px;margin:2px 0 6px}
 @media all{.sim>.wrap{grid-template-columns:minmax(0,1fr)}.inp{position:static}}
 @media all{.kv{grid-template-columns:minmax(0,1fr)}.kv div{grid-template-columns:auto 1fr;align-items:baseline;gap:10px}.kv b{text-align:end}}
@@ -153,9 +158,7 @@
     <div>
       <svg class="obj" viewBox="0 0 200 96" aria-hidden="true"><g transform="translate(118 20)"><rect width="50" height="45" rx="4" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.75 10h48.5" stroke="var(--oak)" stroke-width="4"/><circle cx="8" cy="18" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="18" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="18" r="1.6" fill="var(--sage)"/><circle cx="42" cy="18" r="1.6" fill="var(--sage)"/><circle cx="8" cy="26" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="26" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="26" r="1.6" fill="var(--oak)"/><circle cx="42" cy="26" r="1.6" fill="var(--sage)"/><circle cx="8" cy="34" r="1.6" fill="var(--sage)"/><circle cx="19.3333333333333" cy="34" r="1.6" fill="var(--sage)"/><circle cx="30.6666666666667" cy="34" r="1.6" fill="var(--sage)"/><circle cx="42" cy="34" r="1.6" fill="var(--sage)"/></g><g transform="translate(64 30)"><rect width="36" height="46" rx="5" fill="var(--paper)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="6" width="24" height="9" rx="2" fill="var(--leaf)"/><g fill="var(--sage)"><circle cx="10" cy="23" r="2"/><circle cx="18" cy="23" r="2"/><circle cx="26" cy="23" r="2"/><circle cx="10" cy="31" r="2"/><circle cx="18" cy="31" r="2"/><circle cx="26" cy="31" r="2"/><circle cx="10" cy="39" r="2"/><circle cx="18" cy="39" r="2"/><circle cx="26" cy="39" r="2" fill="var(--oak)"/></g></g><g transform="translate(168 44) scale(1.2)"><path d="M4 22h20l-2.5 14h-15z" fill="var(--pot)" stroke="var(--c-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22c0-8-1-14-6-18M14 22c0-7 2-12 7-15M14 22V9" fill="none" stroke="var(--lf2)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 4c-4 1-5 5-4 7 4 0 5-4 4-7z" fill="var(--lf1)"/><path d="M21 7c4 0 5 4 4 6-4 0-5-3-4-6z" fill="var(--lf3)"/><path d="M14 9c-3-2-2-7 0-8 2 1 3 6 0 8z" fill="var(--lf1)"/></g><path d="M0 1h200" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" transform="translate(0 88)"/></svg>
       <h1>辞めたあとの、お金の見通し</h1>
-      <p class="asof">2026年12月時点の制度で書いています。<a href="money.html#about">出典と確認の状況</a></p>
-      <div class="concl"><p class="ak">結論</p><ul><li>辞めたあとは、生活費のほかに<b>健康保険・国民年金・住民税で月3〜6万円ほど</b>かかります。</li><li>自分の都合で辞めると、失業保険の最初の振り込みは<b>辞めてから2か月半ほど先</b>です。</li><li>その間をまかなえる貯金があるか、何か月暮らせるかを、ここで確かめます。</li></ul></div>
-      <p>辞めたら、何をしないといけないのか。お金はいくら入って、いくら出ていくのか。貯金で何か月暮らせるのか。辞めると決める前に、先に見ておけます。入れた内容は、この端末の中にだけ残ります。</p>
+      <p class="small">入れた内容は、この端末の中にだけ残ります。</p>
     </div>
   </div>
 </section>
@@ -164,7 +167,6 @@
   <div class="wrap">
     <form class="inp" id="inp" novalidate>
       <h2>あなたのこと</h2>
-      <div class="exw"><button type="button" class="btn ghost ex" id="ex">例の数字で見てみる</button><span class="small">28歳・年収360万円・貯金150万円・生活費13万円で、先に結果を見られます。</span></div>
       <div class="f"><label for="day">辞める予定の日</label><input type="date" id="day"></div>
       <div class="two">
         <div class="f"><label for="age">年齢</label><div class="u"><input type="number" id="age" inputmode="numeric" min="18" max="64" placeholder="28"><span>歳</span></div></div>
@@ -182,8 +184,10 @@
         <label class="opt"><input type="radio" name="why" value="self" checked><span>自分の都合</span></label>
         <label class="opt"><input type="radio" name="why" value="health"><span>体調や家庭の事情</span></label>
         <label class="opt"><input type="radio" name="why" value="company"><span>会社の都合</span></label>
+        <details class="more" id="selfw"><summary>教育訓練を受けた人、前にも失業保険の手続きをした人</summary>
         <label class="opt preopt"><input type="checkbox" id="pre"><span>辞める前1年以内に、国の教育訓練給付の対象講座や、公共職業訓練などを受け終えた<small>自分の都合で辞めても、給付制限がなくなります。ハローワークへの申し出と、受講を示す書類が必要です。このサイトの動画は対象に入りません。</small></span></label>
-        <label class="opt preopt" id="repw"><input type="checkbox" id="rep"><span>この5年に、自分の都合で辞めて失業保険の手続きをしたことが2回以上ある<small>給付制限が、1か月ではなく3か月になります。</small></span></label>
+        <label class="opt preopt"><input type="checkbox" id="rep"><span>この5年に、自分の都合で辞めて失業保険の手続きをしたことが2回以上ある<small>給付制限が、1か月ではなく3か月になります。</small></span></label>
+        </details>
       </fieldset>
       <fieldset><legend>辞めたあと、どうしたい？</legend>
         <label class="opt"><input type="radio" name="path" value="job" checked><span>次の仕事を探す<small>失業保険を受けながら</small></span></label>
@@ -193,8 +197,13 @@
       </fieldset>
       <p class="ferr" id="ferr" role="alert" hidden></p>
       <button class="btn big see" type="submit" id="see">結果を見る</button>
+      <div class="exw"><button type="button" class="btn ghost ex" id="ex">例の数字で見てみる</button><span class="small">28歳・年収360万円・貯金150万円・生活費13万円で、先に結果を見られます。</span></div>
       <p class="small">入れた内容は、この端末の中にだけ保存されます。どこにも送られません。</p>
     </form>
+    <div class="about1">
+      <div class="concl"><p class="ak">結論</p><ul><li>辞めたあとは、生活費のほかに<b>健康保険・国民年金・住民税で月3〜6万円ほど</b>かかります。</li><li>自分の都合で辞めると、失業保険の最初の振り込みは<b>辞めてから2か月半ほど先</b>です。</li><li>その間をまかなえる貯金があるか、何か月暮らせるかを、ここで確かめます。</li></ul></div>
+      <p class="asof">2026年12月時点の制度で書いています。<a href="money.html#about">出典と確認の状況</a></p>
+    </div>
 
     <div class="res" id="res" aria-live="polite" tabindex="-1"></div>
 <a class="peek" id="peek" href="#res" data-off><span><b id="peekt"></b></span><span>結果を見る</span></a>
@@ -288,13 +297,13 @@
       why:f.querySelector('[name=why]:checked').value,path:f.querySelector('[name=path]:checked').value,pre:$('pre').checked,rep:$('rep').checked,sick:$('sick').checked};
   }
   $('sick').checked=!!s.sick;
-  const syncSick=()=>{$('sickw').hidden=f.querySelector('[name=path]:checked').value!=='rest';$('repw').hidden=f.querySelector('[name=why]:checked').value!=='self'};syncSick();
+  const syncSick=()=>{$('sickw').hidden=f.querySelector('[name=path]:checked').value!=='rest';$('selfw').hidden=f.querySelector('[name=why]:checked').value!=='self'};syncSick();
 
   /* 12か月の見通し */
   const simulate=v=>M.simulate(v);
 
   function chart(ms){
-    const W=Math.max(300,Math.round(res.clientWidth-24)),H=W<480?230:250,L=52,R=8,T=18,B=34;
+    const W=Math.max(300,Math.round(res.clientWidth-24)),neg1=ms[ms.length-1].bal<0,B=neg1?52:34,H=(W<480?230:250)+(neg1?18:0),L=52,R=8,T=18;
     const vals=ms.map(x=>x.bal),hi=Math.max(0,...vals),lo=Math.min(0,...vals);
     const span=(hi-lo)||1,step=[10000,50000,100000,200000,500000,1000000,2000000].find(s=>span/s<=5)||5000000;
     const top=Math.ceil(hi/step)*step,bot=Math.floor(lo/step)*step;
@@ -308,7 +317,7 @@
         ?`M${x0} ${y0}h${w}v${hgt-rr}q0 ${rr} ${-rr} ${rr}h${-(w-2*rr)}q${-rr} 0 ${-rr} ${-rr}z`
         :`M${x0} ${y0}v${-(hgt-rr)}q0 ${-rr} ${rr} ${-rr}h${w-2*rr}q${rr} 0 ${rr} ${rr}v${hgt-rr}z`;
       const lab=`${x.m.getFullYear()}年${x.m.getMonth()+1}月の終わり：貯金 ${neg?'マイナス':''}${man(Math.abs(x.bal))}（入る ${x.inn?man(x.inn):'なし'}、出る ${man(x.out)}）`;
-      return `<g class="bar" tabindex="0" role="listitem" aria-label="${lab}" data-i="${i}"><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent"/><path d="${p}" fill="${neg?'url(#hatch)':'var(--sage)'}"/><text x="${x0+w/2}" y="${H-12}" text-anchor="middle">${x.m.getMonth()+1}${bw<40?'':'月'}</text></g>`;
+      return `<g class="bar" tabindex="0" role="listitem" aria-label="${lab}" data-i="${i}"><rect class="hit" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent"/><path d="${p}" fill="${neg?'url(#hatch)':'var(--sage)'}"/><text x="${x0+w/2}" y="${H-12}" text-anchor="middle">${bw<26&&i%2?'':x.m.getMonth()+1+(bw<40?'':'月')}</text></g>`;
     }).join('');
     const li=ms.length-1,lx=L+li*bw+bw/2,lastLab=`<text class="lbl" x="${lx}" y="${ms[li].bal>=0?y(ms[li].bal)-8:y(ms[li].bal)+16}" text-anchor="end">${ms[li].bal<0?'−':''}${man(Math.abs(ms[li].bal))}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="ct"><title id="ct">月の終わりごとの貯金の残り（12か月）</title>
@@ -383,12 +392,11 @@
       {d:'辞める日まで',t:'有給休暇、離職票、会社から受け取る書類を確かめる',s:'会社にいるうちにやっておくことを、チェックリストにしています。',a:['before.html','チェックリストを見る']},
       {d:fmt(d),t:'辞める日',s:(sk?'この日は出勤しません。出勤すると、辞めたあとの傷病手当金を受けられなくなります（あいさつだけでも）。':'')+(o.eom?'月末に辞めると、その月の保険料は会社の保険で払います。':'月の途中で辞めると、その月の分から国保と国民年金を自分で払います。')},
       {d:`${fmt(add(d,14))}まで`,t:'健康保険と年金を切り替える',s:`保険料の目安：健康保険 ${M.yen(r.health)}／月（${r.nin<=r.kok?'任意継続':'国民健康保険'}が安い見込み）、国民年金 ${r.pen.toLocaleString('ja-JP')}円／月`,money:true},
+      ...(v.path!=='rest'?[{d:`${fmt(add(d,14))}ごろ`,t:'離職票が届いたら、ハローワークで手続き',s:`7日間の待期${o.restrict?`のあと、自分の都合で辞めたため${rm}の給付制限があります`:v.why==='self'?'のあと、辞める前に教育訓練を受けたため給付制限はありません':'のあと、すぐに対象になります'}。${v.path==='train'?'職業訓練の申し込みも、ここで相談します。':''}`}]:[]),
       {d:`${fmt(add(d,20))}まで`,t:'任意継続にするなら、申し込む',s:'1日でも過ぎると申し込めません。'},
       ...(sk?[{d:'辞めた翌月から、1か月ごと',t:'傷病手当金を申請する',s:`1日 ${M.yen(sk.sd)}、1か月でおよそ ${man(sk.sd*30)}。医師に働けないことを書いてもらい、会社の健康保険（協会けんぽなど）に出します。受け始めてから通算1年6か月まで。`,money:true}]:[]),
       ...(skPay?[{d:`${fmt(skPay)}ごろ`,t:'傷病手当金の最初の振り込み（見込み）',s:'申請してから振り込まれるまで、2〜3週間ほどかかることが多いです。最初は書類の確認で遅れることもあります。',money:true}]:[]),
-      v.path==='rest'
-        ?{d:'働けない状態が30日続いたら',t:'失業保険を受け取れる期間を延ばす',s:'最大3年延ばせます。体調が戻ってから、ハローワークで手続きします。働けない間は失業保険を受けられないので、この見通しには失業保険を入れていません。'}
-        :{d:`${fmt(add(d,14))}ごろ`,t:'離職票が届いたら、ハローワークで手続き',s:`7日間の待期${o.restrict?`のあと、自分の都合で辞めたため${rm}の給付制限があります`:v.why==='self'?'のあと、辞める前に教育訓練を受けたため給付制限はありません':'のあと、すぐに対象になります'}。${v.path==='train'?'職業訓練の申し込みも、ここで相談します。':''}`},
+      ...(v.path==='rest'?[{d:'働けない状態が30日続いたら',t:'失業保険を受け取れる期間を延ばす',s:'最大3年延ばせます。体調が戻ってから、ハローワークで手続きします。働けない間は失業保険を受けられないので、この見通しには失業保険を入れていません。'}]:[]),
       ...(v.path!=='rest'&&r.days&&pay1?[{d:`${fmt(pay1)}ごろ`,t:'失業保険の最初の振り込み',s:`1日 ${M.yen(r.dd)}、${r.days}日分で ${M.yen(r.total)}${o.ext?`。職業訓練の延長で、さらに${o.ext}日分ほど（条件あり）`:''}。4週間ごとに振り込まれ、最後は${fmt(payEnd)}ごろの見込みです。`,money:true}]:[]),
       ...(v.path!=='rest'&&!r.days?[{d:'',t:'失業保険は、加入期間の条件を満たさない見込みです',s:'雇用保険が1年未満の場合、受け取れないことがあります。職業訓練受講給付金（月10万円）が使えるかもしれません。',a:['training.html','職業訓練を知る']}]:[]),
       {d:'住民税の納付書が届いたら',t:'住民税を自分で納める',s:`1年で ${M.man(r.jumin)} の見込み。前の年の収入にかかるので、辞めたあとも払います。`,money:true}
@@ -400,16 +408,17 @@
     res.innerHTML=`
       <div class="hero"><p class="k">${d.getFullYear()}年${fmt(d)}に辞めた場合</p>${exOn?`<p class="exn">${exOn==='case'?'「例で見る」の条件':'例の数字'}での結果です。上の数字を自分のものに変えると、すぐに変わります。</p>`:''}<p class="big">${big}</p><p>${sub}</p>${help}
         <div class="kv"><div><span>12か月で入る</span><b>${man(tin)}</b></div><div><span>12か月で出る</span><b>${man(tout)}</b></div><div><span>保険料と税金（毎月）</span><b>${man(fix)}</b></div></div>${exOn?'':shareRow(last)}</div>
-      ${v.path==='rest'?sickHint:cmp}
+      ${v.path==='rest'?sickHint:''}
       <section class="blk" aria-labelledby="h-ch"><h2 id="h-ch">月の終わりの、貯金の残り</h2><p class="s">${v.path==='rest'?(sk?'傷病手当金を受けながら休む場合です。振り込まれる月は、減り方がゆるやかになります。':'失業保険を延長して休む場合です。傷病手当金を受け取れると、これより楽になります。'):'失業保険が振り込まれる月は、減り方がゆるやかになります。'}${last!==null?'斜線の月は、貯金が足りなくなる月です。':''}</p>
         <div class="chart" id="chart">${chart(ms)}</div>
         <details class="tv"><summary>表で見る</summary><div class="tw"><table class="tbl"><thead><tr><th>月</th><th>入る</th><th>出る</th><th>月末の貯金</th></tr></thead><tbody>${ms.map(x=>`<tr><td>${x.m.getFullYear()}年${x.m.getMonth()+1}月</td><td>${x.inn?man(x.inn):'—'}</td><td>${man(x.out)}</td><td class="${x.bal<0?'neg':''}">${x.bal<0?'−':''}${man(Math.abs(x.bal))}</td></tr>`).join('')}</tbody></table></div></details>
       </section>
       <section class="blk" aria-labelledby="h-fl"><h2 id="h-fl">辞めたあとに、やること</h2><p class="s">期限のあるものは、この順番です。会社にいるうちにできる準備もあります。</p>
         <ol class="flow">${flow.map(x=>`<li class="${x.money?'money':''}">${x.d?`<p class="d">${x.d}</p>`:''}<b>${x.t}</b><span>${x.s}${x.a?` <a href="${x.a[0]}">${x.a[1]}</a>`:''}</span></li>`).join('')}</ol>
-        ${window.Yameru.calBlock(lastEvs)}
+        <details class="more calw"><summary>期限をカレンダーに入れる</summary>${window.Yameru.calBlock(lastEvs)}</details>
         <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><button class="btn ghost" type="button" id="tonavi">会社にいるうちに、やることを見る</button><span class="small" id="tonavi-msg" role="status"></span></div>
       </section>
+      ${v.path==='rest'?'':`<details class="more"><summary>ほかの道と、同じ条件で比べる</summary>${cmp}</details>`}
       <section class="blk" aria-labelledby="h-nx"><h2 id="h-nx">次に見るとよいもの</h2>
         <div class="next">
           <a href="paths.html"><b>次の道を比べる</b><span>転職、職業訓練、働きながら学ぶ、休職、辞めない。お金と期間を並べて比べます。</span></a>
@@ -448,6 +457,7 @@
   /* 「例で見る」から来たとき：その条件を入れて見せる（保存はしない） */
   const cq=new URLSearchParams(location.search).get('case'),CS=window.Yameru&&window.Yameru.CASES,cc=cq!==null&&CS?CS[+cq]:null;
   if(cc){$('day').value=window.Yameru.CASE_DAY;['age','inc','per','sav','liv'].forEach(k=>$(k).value=cc[k]);$('bonus').value=cc.bonus??'';$('rep').checked=!!cc.rep;setR('why',cc.why);setR('path',cc.path);$('pre').checked=!!cc.pre;$('sick').checked=!!cc.sick;exOn='case'}
+  $('selfw').open=$('pre').checked||$('rep').checked;
   draw(false);
   if(cc)requestAnimationFrame(()=>res.scrollIntoView({behavior:'auto'}));
 }

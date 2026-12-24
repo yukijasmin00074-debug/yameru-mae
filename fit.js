@@ -1,7 +1,8 @@
 (function(){
   var d=document.documentElement,BASE=375;
+  /* スマホ用の画面を少しだけ大きくする。広い画面では1.2倍で止め、中央に置く（site.css の末尾） */
   function fit(){ d.style.zoom=''; var w=d.clientWidth||window.innerWidth;
-    d.style.zoom=w>BASE*1.1?String(w/BASE):''; }
+    d.style.zoom=w>BASE*1.1?String(Math.min(w/BASE,1.2)):''; }
   fit(); addEventListener('resize',fit);
   addEventListener('beforeprint',function(){d.style.zoom=''});
   addEventListener('afterprint',fit);

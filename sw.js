@@ -2,7 +2,7 @@
    ・はじめて開いたときに、全ページをまとめて保存
    ・そのあとは保存したものをすぐに出し、ネットにつながっていれば裏で新しくする
    ・入力した内容（localStorage）は、ここでは扱わない（どこにも送らない） */
-const VERSION = 'v12-2026-12-24';
+const VERSION = 'v13-2026-12-25';
 const CACHE = 'yameru-' + VERSION;
 const FONT_CACHE = 'yameru-fonts';
 const FILES = [

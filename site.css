@@ -316,3 +316,17 @@ main .vs .near{background:none;border-radius:0;padding:0;color:var(--sub)}
 /* 結果を送る */
 .shr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
 .shr .small{flex-basis:100%}
+
+/* タブレットとパソコン：スマホと同じ1列を、中央に置く */
+@media (min-width:600px){
+  .wrap{max-width:560px!important}
+  .nav{padding-inline:max(4px,calc((100% - 560px)/2))}
+  .peek,.inst,.upd-toast{max-width:520px;margin-inline:auto}
+}
+
+/* 押すと開く、折りたたみ */
+.more>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 16px;font-weight:700;font-size:16px;line-height:1.6}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--deep);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.more[open]>summary{margin-bottom:14px}
