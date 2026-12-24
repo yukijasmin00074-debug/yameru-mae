@@ -12,11 +12,13 @@ window.MadobeCalc=(()=>{
 
   /* 失業保険の1日あたりの額（2026年8月1日改定の賃金日額の上下限と給付率の境目）
      賃金日額 = 辞める前6か月の給料（賞与を除く）÷180。ここでは月給÷30で近似。
-     60〜64歳は本来別の式（上限側が45%）。ここでは境目を同じにした近似で、要確認。 */
+     60〜64歳は境目が12,120円で、もう1つの式（賃金日額×5%＋境目×40%）と比べて低いほう。
+     式の出典：https://www.mhlw.go.jp/content/11607000/001729233.pdf */
   function daily(monthly,age){
     const cap=age<30?14900:age<45?16540:age<60?18220:17400;
-    const w=Math.min(Math.max(monthly/30,3203),cap),lo=5480,hi=13490,fl=age>=60?.45:.5;
-    const y=w<lo?.8*w:w<=hi?.8*w-(.8-fl)*((w-lo)/(hi-lo))*w:fl*w;
+    const w=Math.min(Math.max(monthly/30,3203),cap),senior=age>=60,lo=5480,hi=senior?12120:13490,fl=senior?.45:.5;
+    let y=w<lo?.8*w:w<=hi?.8*w-(.8-fl)*((w-lo)/(hi-lo))*w:fl*w;
+    if(senior&&w>=lo&&w<=hi)y=Math.min(y,.05*w+hi*.4);
     return Math.floor(y);
   }
   const daysTbl={
@@ -64,22 +66,25 @@ window.MadobeCalc=(()=>{
   /* 辞めた日からの12か月の見通し（お金の見通しと、例で見るで共通） */
   const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
   const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-  const sickDaily=v=>Math.round(Math.round((+v.inc*10000)/12/30/10)*10*2/3);
+  /* 傷病手当金の1日あたり：標準報酬月額の平均÷30（10円未満四捨五入）×2/3（1円未満四捨五入）。賞与を除いた月給で近似 */
+  const sickDaily=v=>Math.round(Math.round(Math.max(0,+v.inc-(+v.bonus||0))*10000/12/30/10)*10*2/3);
+  /* v.bonus：年収のうち賞与（万円）。v.rep：過去5年に自己都合の受給資格決定が2回以上。v.menjo：国民年金の全額免除が認められた場合 */
   function simulate(v){
-    const d=parseD(v.day),r=compute({age:v.age,inc:v.inc,bonus:0,per:v.per,why:v.why});
+    const d=parseD(v.day),r=compute({age:v.age,inc:v.inc,bonus:v.bonus,per:v.per,why:v.why});
     if(!d||!r||v.sav===''||v.liv==='')return {d,r,ok:false};
     const eom=d.getDate()===new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
     const months=[...Array(12)].map((_,i)=>{const m=new Date(d.getFullYear(),d.getMonth()+1+i,1);return {m,inn:0,out:0,ins:0,pen:0,jum:0,liv:0}});
     const idx=day=>{const t=addD(d,day);return (t.getFullYear()-d.getFullYear())*12+t.getMonth()-d.getMonth()-1};
     /* 失業保険の振り込みの時期
        ・離職票が届いてハローワークで手続き（受給資格の決定）：辞めてから約14日後（D）
-       ・待期7日。自分の都合で辞めた場合は、さらに給付制限1か月（2025年4月以降の退職）
+       ・待期7日。自分の都合で辞めた場合は、さらに給付制限1か月（2025年4月以降の退職）。
+         過去5年に自己都合の受給資格決定が2回以上ある人は3か月
          辞める前1年以内に教育訓練を受けた人、辞めたあと教育訓練を受ける人は、その間の給付制限がなくなる
        ・D から28日ごとの認定日に、それまでの日数分が認定され、約1週間後に振り込まれる
        ・職業訓練は始まるまで1〜2か月かかるので、開始を D+45日と仮定。給付制限は訓練開始からなくなる。
          訓練中に給付日数が終わっても、訓練の終わり（6か月コースと仮定）まで延長されることがある（訓練延長給付） */
     const D=14;
-    const restrict=v.why==='self'&&!v.pre?30:0;
+    const restrict=v.why==='self'&&!v.pre?(v.rep?90:30):0;
     let start=D+7+restrict,payDays=r.days,ext=0;
     if(v.path==='train'&&r.days){
       const tS=D+45,tE=tS+180;
@@ -113,7 +118,7 @@ window.MadobeCalc=(()=>{
     }
     months.forEach((x,i)=>{
       x.ins=r.health+(i===0&&!eom?r.health:0);
-      x.pen=r.pen+(i===0&&!eom?r.pen:0);
+      x.pen=v.menjo?0:r.pen+(i===0&&!eom?r.pen:0);
       x.jum=r.jumin/12;x.liv=+v.liv*10000;
       x.out=x.ins+x.pen+x.jum+x.liv;
     });
