@@ -283,12 +283,16 @@
 <aside class="help" id="help" aria-labelledby="help-h">
   <h2 id="help-h">つらさが強いときは、先に相談を</h2>
   <p>眠れない、食べられない、消えてしまいたいと思う。そんなときは、辞めるかどうかを決めるより先に、話を聞いてもらってください。どれも無料です。</p>
+  <h3>24時間、いつでも</h3>
   <ul class="hl">
-    <li><b>働く人の「こころの耳電話相談」</b><a href="tel:0120565455">0120-565-455</a><span>平日17〜22時、土日10〜16時（祝日・年末年始を除く）。厚生労働省の働く人向けの窓口です。番号を通知してかけます。</span></li>
     <li><b>#いのちSOS</b><a href="tel:0120061338">0120-061-338</a><span>毎日24時間</span></li>
-    <li><b>よりそいホットライン</b><a href="tel:0120279338">0120-279-338</a><span>毎日24時間</span></li>
+    <li><b>よりそいホットライン</b><a href="tel:0120279338">0120-279-338</a><span>毎日24時間。福島県からは <a class="ln" href="tel:0120279226">0120-279-226</a></span></li>
   </ul>
-  <p class="hs">文字で相談したいときは<a href="https://kokoro.mhlw.go.jp/sns-soudan/" rel="noopener">こころの耳のLINE相談</a>。ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/" rel="noopener">まもろうよ こころ（厚生労働省）</a>にまとまっています。2026年12月時点の情報です。</p>
+  <h3>働く人向け（時間が決まっています）</h3>
+  <ul class="hl">
+    <li><b>こころの耳電話相談</b><a href="tel:0120565455">0120-565-455</a><span><strong>平日17〜22時、土日10〜16時。</strong>祝日と12月29日〜1月3日は休みです。番号を通知してかけます。<a class="ln" href="https://kokoro.mhlw.go.jp/sns-soudan/" rel="noopener">LINE相談</a>も同じ時間です。</span></li>
+  </ul>
+  <p class="hs">ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/" rel="noopener">まもろうよ こころ（厚生労働省）</a>にまとまっています。2026年12月時点の情報です。</p>
 </aside></div>
 </main>
 
@@ -319,14 +323,14 @@
       <dl>
         <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
         <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
-        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>24時間・無料<br>#いのちSOS <a href="tel:0120061338">0120-061-338</a><br>よりそいホットライン <a href="tel:0120279338">0120-279-338</a></dd></div>
       </dl>
     </div>
     <div class="fmeta">
-      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、まだです）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
       <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a>　<a href="index.html#help">つらいときの相談先</a></p>
-      <p class="sample">このサイトは試作です。</p>
+      <p class="sample">試作版として公開しています。専門家の確認は、まだ受けていません。</p>
     </div>
   </div>
 </footer>
@@ -340,7 +344,8 @@
   const cards=[];
   const today=new Date();today.setHours(0,0,0,0);
   const sim=get('madobe-sim')||{},realSim=sim.age!==undefined&&sim.age!==''&&sim.sav!==undefined&&sim.sav!=='';
-  const day=(get('madobe-before')||{}).day||(realSim?sim.day:'')||'';
+  /* 辞める準備で日付を決めた人にだけ出す。お金の見通しで試しただけの人には出さない */
+  const day=get('madobe-cdoff')?'':(get('madobe-before')||{}).day||'';
   const qd=/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+'T00:00:00'):null;
   const before=qd&&qd>today;
   const wd='日月火水木金土',md=qd?`${qd.getMonth()+1}月${qd.getDate()}日（${wd[qd.getDay()]}）`:'';
@@ -398,7 +403,7 @@
     let w='';for(let k=0;k<7;k++)w+=cell(Y.add(w0,k),s,k);
     const label=done?'今日の線は、引きました':+qd===+today?'最後の一日に、線を引く':'今日もおつかれさま';
     return `<div class="dz"><div class="wk${anim==='wk'?' anim':''}" role="group" aria-label="今週">${heads}${w}</div>
-      <div class="tr"><button type="button" class="btn tdy" ${done?'disabled':''}>${label}</button><button type="button" class="mtog" aria-expanded="${mOpen}">${mOpen?'月のカレンダーを閉じる':'月のカレンダーで見る'}</button></div>
+      <div class="tr"><button type="button" class="btn tdy" ${done?'disabled':''}>${label}</button><button type="button" class="mtog" aria-expanded="${mOpen}">${mOpen?'月のカレンダーを閉じる':'月のカレンダーで見る'}</button><button type="button" class="mtog cdoff">この表示を隠す</button></div>
       <p class="tmsg${justMarked?' show':''}" role="status">${tmsg}</p>${mOpen?month(s):''}</div>`;
   }
   const thanks=n=>before?[`今日も、おつかれさまでした。辞める日まで、あと${n}日です。`,'今日の分、線を引きました。よく頑張りました。','おつかれさまでした。今日は、自分をたくさん褒めてください。']:[`今日も、おつかれさまでした。辞めてから${n}日目です。`,'休むのも、大事な一日です。今日の分、線を引きました。','おつかれさまでした。自分のペースで大丈夫です。'];
@@ -419,13 +424,14 @@
       tmsg=+qd===+today?'最後の一日に、線を引きました。本当に、本当におつかれさまでした。':l[s.marks.length%l.length];
       justMarked=true;paint();const m=cd.querySelector('.tmsg');if(m){m.setAttribute('tabindex','-1');m.focus({preventScroll:true})}return;
     }
+    if(t.closest('.cdoff')){Y.set('madobe-cdoff',true);cd.innerHTML='<div class="in"><p class="c2" role="status" tabindex="-1">隠しました。「辞める準備」のページで、また表示できます。</p></div>';cd.querySelector('p').focus({preventScroll:true});return}
     if(t.closest('.mtog')){mOpen=!mOpen;mOff=0;anim=mOpen?'mg':'';paint();if(mOpen){const v=cd.querySelector('.mv');v&&v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
     const nv=t.closest('.mnav');if(nv){mOff+=+nv.dataset.d;anim='mg';paint();const f=cd.querySelector(`.mnav[data-d="${nv.dataset.d}"]`);f&&!f.disabled&&f.focus();return}
     const b=t.closest('.od');if(!b)return;
     const k='madobe-'+b.dataset.k,st=get(k)||{};st.done=[...new Set([...(st.done||[]),b.dataset.id])];Y.set(k,st);
     paint();const o=cd.querySelector('.one');if(o){o.classList.add('fresh');o.setAttribute('tabindex','-1');o.focus({preventScroll:true})}
   });
-  if(h.sim&&realSim)cards.push(`<li><a href="sim.html"><span class="k">お金の見通し</span><span class="t">${esc(h.sim.t)}</span><span class="m">数字を変えて、もう一度見てみることもできます。</span><span class="go">お金の見通しを開く</span></a></li>`);
+  if(h.sim&&realSim)cards.push(`<li><a href="sim.html"><span class="k">お金の見通し</span><span class="t">入れた数字で、続きから見られます</span><span class="go">お金の見通しを開く</span></a></li>`);
   if(h.learn&&h.learn.started)cards.push(`<li><a href="${esc(h.learn.href)}"><span class="k">学ぶの続き</span><span class="t">${esc(h.learn.t)}</span><span class="m">${esc(h.learn.c)}　${h.learn.m}分</span><span class="go">続きを読む</span></a></li>`);
   if(cards.length){
     document.getElementById('wcards').innerHTML=cards.join('');
@@ -443,7 +449,7 @@
     ['お金','何か月|','貯金で何か月暮らせる？','月ごとの貯金の残りをグラフで','sim.html','シミュレーション 生活費 貯金'],
     ['お金','月3〜6|万円','辞めたあとにかかるお金','健康保険・国民年金・住民税。生活費とは別に','money.html','保険料 税金 出ていく'],
     ['お金','約1.8|万円','国民年金の保険料','月額の目安（2026年度・要確認）。払えないときは免除の申請も','money.html','年金 免除 特例'],
-    ['お金','1か月|→0','給付制限をなくす方法','辞める前1年以内に教育訓練を受けると解除','learn.html','給付制限 教育訓練 解除 自己都合'],
+    ['お金','1か月|→0','給付制限をなくす方法','国の対象講座や公共職業訓練などを、辞める前1年以内に受け終えると解除','q-when.html','給付制限 教育訓練 解除 自己都合'],
     ['お金','60〜70|%','再就職手当','早く決まると、残りの日数分の一部が一度に','money.html#check','再就職 手当 早期'],
     ['手続き','月末|','辞める日の決め方','月末か途中かで、その月の保険料が変わる','before.html','退職日 月末 保険料'],
     ['手続き','有給|','有給休暇を使い切る','最終出社日と退職日を分けて考える','before.html','有給 休暇 最終出社'],
