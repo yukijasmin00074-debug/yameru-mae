@@ -41,7 +41,7 @@
 .acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .note{font-size:16px;color:var(--sub)}
 /* 配れる1枚 */
-.sheet{background:#FCFCFB;color:#253140;border:1px solid var(--line);border-radius:6px;aspect-ratio:210/297;max-width:520px;width:100%;padding:7% 8%;display:grid;grid-template-rows:auto auto 1fr auto;gap:5%;font-size:12.5px;line-height:1.75}
+.sheet{background:#FCFCFB;color:#253140;border:1px solid var(--line);border-radius:6px;aspect-ratio:210/297;max-width:520px;width:100%;padding:7% 8%;display:grid;grid-template-rows:auto auto 1fr auto;gap:2em;font-size:12.5px;line-height:1.75}
 .sheet .hd{display:flex;align-items:center;gap:8px;font:700 1.1em/1.4 var(--mincho);color:#3D5A73}
 .sheet .hd svg{width:2em;height:2em}
 .sheet h3{font:700 2em/1.45 var(--mincho);color:#253140}
@@ -50,14 +50,16 @@
 .sheet li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:.8em;border-top:1px solid #CDD4DA;padding-top:.7em}
 .sheet li b{font-weight:700;color:#3D5A73}
 .sheet .ft{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:1em;align-items:end;border-top:2px solid #8FA3B4;padding-top:1em}
-.sheet .qr{aspect-ratio:1;border:2px dashed #8FA3B4;border-radius:4px;display:grid;place-items:center;text-align:center;font-size:.8em;color:#4A5664;padding:.4em}
+.sheet .qr{width:100%;height:auto}
+.sheet .url{font-weight:700;overflow-wrap:anywhere}
 .sheet .tel{font-size:.85em;color:#4A5664}
 .for{background:var(--leaf);border-radius:var(--r-l);padding:18px 22px;font-size:16px;line-height:1.85}
+/* 印刷：この1枚だけを、A4の1ページに */
 @media print{
-  body *{visibility:hidden}
-  .sheet,.sheet *{visibility:visible}
-  .sheet{position:fixed;inset:0;max-width:none;width:210mm;height:297mm;border:0;border-radius:0;font-size:12.5pt;padding:18mm 20mm}
   @page{size:A4;margin:0}
+  body :not(:has(.sheet)):not(.sheet):not(.sheet *){display:none!important}
+  html,body,body :has(.sheet){display:block!important;margin:0!important;padding:0!important;max-width:none!important;background:none}
+  .sheet{box-sizing:border-box;max-width:none;width:210mm;height:296mm;aspect-ratio:auto;border:0;border-radius:0;font-size:12.5pt;padding:18mm 20mm;gap:10mm;break-inside:avoid}
 }
 </style>
 </head>
@@ -106,7 +108,6 @@
         <button class="btn ghost" type="button" id="native" hidden>ほかのアプリで送る</button>
       </div>
       <p class="note" id="copied" role="status"></p>
-      <p class="sample">見本のため、URLは本番で入ります。</p>
     </section>
 
     <section class="sec" aria-labelledby="p-h">
@@ -123,14 +124,28 @@
           <li><b>体調がつらいとき</b><span>決める前に受診して休む。休職と傷病手当金という道</span></li>
         </ol>
         <div class="ft">
-          <div><p><b>仕事を辞めたいときに見るサイト</b>　登録なし・無料で使えます。<br>辞める予定の日と貯金を入れると、辞めたあとの見通しが分かります。入力した内容は、スマホの外に出ません。</p><p class="tel">つらいときは　よりそいホットライン 0120-279-338（24時間）</p></div>
-          <div class="qr">QRコード<br>（本番のURLで作ります）</div>
+          <div><p><b>仕事を辞めたいときに見るサイト</b>　登録なし・無料で使えます。<br>辞める予定の日と貯金を入れると、辞めたあとの見通しが分かります。入力した内容は、スマホの外に出ません。</p><p class="url">yukijasmin00074-debug.github.io/yameru-mae/</p><p class="tel">つらいときは　よりそいホットライン 0120-279-338（24時間）</p></div>
+          <svg class="qr" viewBox="0 0 41 41" role="img" aria-label="このサイトのQRコード" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM5 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM5 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM20 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg>
         </div>
       </div>
       <div class="acts"><button class="btn" type="button" id="print">この1枚を印刷する</button><span class="note">A4縦で印刷されます。</span></div>
     </section>
   </div>
 </div>
+<div class="wrap helpw"><aside class="help" id="help" aria-labelledby="help-h">
+  <h2 id="help-h">つらさが強いときは、先に相談を</h2>
+  <p>眠れない、食べられない、消えてしまいたいと思う。そんなときは、辞めるかどうかを決めるより先に、話を聞いてもらってください。どれも無料です。</p>
+  <h3>24時間、いつでも</h3>
+  <ul class="hl">
+    <li><b>#いのちSOS</b><a href="tel:0120061338">0120-061-338</a><span>毎日24時間</span></li>
+    <li><b>よりそいホットライン</b><a href="tel:0120279338">0120-279-338</a><span>毎日24時間。福島県からは <a class="ln" href="tel:0120279226">0120-279-226</a></span></li>
+  </ul>
+  <h3>働く人向け（時間が決まっています）</h3>
+  <ul class="hl">
+    <li><b>こころの耳電話相談</b><a href="tel:0120565455">0120-565-455</a><span><strong>平日17〜22時、土日10〜16時。</strong>祝日と12月29日〜1月3日は休みです。番号を通知してかけます。<a class="ln" href="https://kokoro.mhlw.go.jp/sns-soudan/" rel="noopener">LINE相談</a>も同じ時間です。</span></li>
+  </ul>
+  <p class="hs">ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/" rel="noopener">まもろうよ こころ（厚生労働省）</a>にまとまっています。2026年12月時点の情報です。</p>
+</aside></div>
 </main>
 
 <footer class="foot">
@@ -160,21 +175,21 @@
       <dl>
         <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
         <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
-        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>24時間・無料<br>#いのちSOS <a href="tel:0120061338">0120-061-338</a><br>よりそいホットライン <a href="tel:0120279338">0120-279-338</a></dd></div>
       </dl>
     </div>
     <div class="fmeta">
-      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、まだです）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
       <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a>　<a href="index.html#help">つらいときの相談先</a></p>
-      <p class="sample">このサイトは試作です。</p>
+      <p class="sample">試作版として公開しています。専門家の確認は、まだ受けていません。</p>
     </div>
   </div>
 </footer>
 
 <script>
 {
-  const URL_TOP='https://（本番のURL）/',URL_PATHS='https://（本番のURL）/paths.html';
+  const URL_TOP='https://yukijasmin00074-debug.github.io/yameru-mae/',URL_PATHS=URL_TOP+'paths.html';
   const M={
     think:['辞める前に見ておくといいことが、まとまったサイトがあったので送っておくね。','辞めたら貯金で何か月暮らせるかとか、転職以外の道とか。','決めるのはまだ先でも、見るだけで大丈夫そうだったよ。',URL_TOP],
     tired:['最近しんどそうだったから、送っておくね。','辞めるかどうかの前に、休職とか働き方を変える道もまとめてあるサイト。','返事はいらないよ。気が向いたときにでも。',URL_PATHS]

@@ -93,6 +93,7 @@
     <section class="dayf" aria-labelledby="day-h">
       <h2 id="day-h">退職予定日を入れてみる</h2>
       <div class="f"><label for="day">辞める予定の日</label><input type="date" id="day"><p class="small">入れた日は、この端末の中にだけ残ります。</p></div>
+      <button type="button" class="btn ghost" id="cdon" hidden>トップに、辞める日までの日数を表示する</button>
       <div class="out" id="out" aria-live="polite"></div>
     </section>
 
@@ -109,9 +110,23 @@
       <p>体調が限界に近いときは、退職より先に、まず休むことを考えてください。在職中に病院を受診しておくと、あとで傷病手当金の手続きがしやすくなります。</p>
     </section>
 
-    <p class="caution">制度の内容は分かりやすくまとめたもので、会社や健康保険によって扱いが違うことがあります。見本のため、本番で公開する前に専門家の確認を受けます。</p>
+    <p class="caution">制度の内容は分かりやすくまとめたもので、会社や健康保険によって扱いが違うことがあります。試作版のため、専門家の確認はまだ受けていません。</p>
   </div>
 </div>
+<div class="wrap helpw"><aside class="help" id="help" aria-labelledby="help-h">
+  <h2 id="help-h">つらさが強いときは、先に相談を</h2>
+  <p>眠れない、食べられない、消えてしまいたいと思う。そんなときは、辞めるかどうかを決めるより先に、話を聞いてもらってください。どれも無料です。</p>
+  <h3>24時間、いつでも</h3>
+  <ul class="hl">
+    <li><b>#いのちSOS</b><a href="tel:0120061338">0120-061-338</a><span>毎日24時間</span></li>
+    <li><b>よりそいホットライン</b><a href="tel:0120279338">0120-279-338</a><span>毎日24時間。福島県からは <a class="ln" href="tel:0120279226">0120-279-226</a></span></li>
+  </ul>
+  <h3>働く人向け（時間が決まっています）</h3>
+  <ul class="hl">
+    <li><b>こころの耳電話相談</b><a href="tel:0120565455">0120-565-455</a><span><strong>平日17〜22時、土日10〜16時。</strong>祝日と12月29日〜1月3日は休みです。番号を通知してかけます。<a class="ln" href="https://kokoro.mhlw.go.jp/sns-soudan/" rel="noopener">LINE相談</a>も同じ時間です。</span></li>
+  </ul>
+  <p class="hs">ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/" rel="noopener">まもろうよ こころ（厚生労働省）</a>にまとまっています。2026年12月時点の情報です。</p>
+</aside></div>
 </main>
 
 <footer class="foot">
@@ -141,14 +156,14 @@
       <dl>
         <div><dt>失業保険・職業訓練</dt><dd>お住まいの地域の<a href="https://www.hellowork.mhlw.go.jp/" rel="noopener">ハローワーク</a></dd></div>
         <div><dt>健康保険・年金・住民税</dt><dd>市区町村の窓口、年金事務所、加入している健康保険</dd></div>
-        <div><dt>とてもつらいとき</dt><dd>こころの健康相談統一ダイヤル 0570-064-556<br>よりそいホットライン 0120-279-338（24時間）</dd></div>
+        <div><dt>とてもつらいとき</dt><dd>24時間・無料<br>#いのちSOS <a href="tel:0120061338">0120-061-338</a><br>よりそいホットライン <a href="tel:0120279338">0120-279-338</a></dd></div>
       </dl>
     </div>
     <div class="fmeta">
-      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、見本のため未実施）　<a href="money.html#check">根拠と確認の状況</a></p>
+      <p class="upd">制度の情報：2026年12月時点の制度をもとにした目安（専門家の確認は、まだです）　<a href="money.html#check">根拠と確認の状況</a></p>
       <p>金額や期限は目安です。実際の金額と手続きは、ハローワーク、市区町村、加入している健康保険が決めます。このサイトは求人を紹介せず、紹介料も受け取っていません。</p>
       <p><a href="about.html">このサイトについて</a>　<a href="about.html#data">入力した情報の扱い</a>　<a href="about.html#policy">プライバシーポリシー</a>　<a href="about.html#keep">記録の控え</a>　<a href="index.html#help">つらいときの相談先</a></p>
-      <p class="sample">このサイトは試作です。</p>
+      <p class="sample">試作版として公開しています。専門家の確認は、まだ受けていません。</p>
     </div>
   </div>
 </footer>
@@ -186,7 +201,12 @@
   }
   function evs(d){return [{d,t:'辞める日',s:'ここまで、本当におつかれさまでした。'},{d:add(d,14),t:'健康保険と年金を切り替える（期限の目安）',s:'国民健康保険か家族の扶養、国民年金への切り替え。市区町村の窓口で。'},{d:add(d,20),t:'任意継続の申し込み期限',s:'任意継続にする場合だけ。1日でも過ぎると申し込めません。'}]}
   window.Yameru.bindCal(out,()=>{const d=parse(st.day);return d?evs(d):[]});
-  day.addEventListener('change',()=>{st.day=day.value;save();draw()});
+  day.addEventListener('change',()=>{st.day=day.value;save();show();draw()});
+  /* トップの日数を隠している人には、戻すボタンを出す */
+  const cdon=document.getElementById('cdon');
+  function show(){try{localStorage.removeItem('madobe-cdoff')}catch(e){}cdon.hidden=true}
+  cdon.hidden=!window.Yameru.get('madobe-cdoff');
+  cdon.addEventListener('click',()=>{show();day.focus()});
   out.addEventListener('click',e=>{
     if(e.target.id!=='tonavi')return;
     try{const n=JSON.parse(localStorage.getItem('madobe-sim')||'{}');n.day=st.day;localStorage.setItem('madobe-sim',JSON.stringify(n))}catch(x){}

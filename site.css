@@ -330,3 +330,9 @@ main .vs .near{background:none;border-radius:0;padding:0;color:var(--sub)}
 .more>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--deep);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .more[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .more[open]>summary{margin-bottom:14px}
+
+/* 相談先：24時間の窓口を先に */
+.help h3{font-size:16px;line-height:1.6;color:var(--ink);margin-top:6px}
+.help .hl span .ln{font:inherit;font-weight:700;letter-spacing:0;min-height:0;display:inline;white-space:nowrap}
+.foot dd a{color:inherit}
+.btn[hidden]{display:none}
