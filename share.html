@@ -106,7 +106,6 @@
         <button class="btn ghost" type="button" id="native" hidden>ほかのアプリで送る</button>
       </div>
       <p class="note" id="copied" role="status"></p>
-      <p class="sample">見本のため、URLは本番で入ります。</p>
     </section>
 
     <section class="sec" aria-labelledby="p-h">
@@ -174,7 +173,7 @@
 
 <script>
 {
-  const URL_TOP='https://（本番のURL）/',URL_PATHS='https://（本番のURL）/paths.html';
+  const URL_TOP=new URL('./',location.href).href,URL_PATHS=new URL('paths.html',location.href).href;
   const M={
     think:['辞める前に見ておくといいことが、まとまったサイトがあったので送っておくね。','辞めたら貯金で何か月暮らせるかとか、転職以外の道とか。','決めるのはまだ先でも、見るだけで大丈夫そうだったよ。',URL_TOP],
     tired:['最近しんどそうだったから、送っておくね。','辞めるかどうかの前に、休職とか働き方を変える道もまとめてあるサイト。','返事はいらないよ。気が向いたときにでも。',URL_PATHS]

@@ -1,7 +1,9 @@
 (function(){
   var d=document.documentElement,BASE=375;
-  function fit(){ d.style.zoom=''; var w=d.clientWidth||window.innerWidth;
-    d.style.zoom=w>BASE*1.1?String(w/BASE):''; }
+  /* 幅600pxを超える画面（パソコン・タブレット）では引き伸ばさず、スマホの幅のまま中央に出す */
+  function fit(){ d.style.zoom=''; var w=d.clientWidth||window.innerWidth,wide=w>600;
+    d.classList.toggle('wide',wide);
+    d.style.zoom=wide?'1.1':w>BASE*1.1?String(w/BASE):''; }
   fit(); addEventListener('resize',fit);
   addEventListener('beforeprint',function(){d.style.zoom=''});
   addEventListener('afterprint',fit);

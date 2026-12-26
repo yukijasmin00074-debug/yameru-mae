@@ -316,3 +316,11 @@ main .vs .near{background:none;border-radius:0;padding:0;color:var(--sub)}
 /* 結果を送る */
 .shr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
 .shr .small{flex-basis:100%}
+/* パソコン・タブレット：スマホの幅のまま中央に（fit.js が .wide をつける） */
+@media screen{
+  .wide{background:color-mix(in srgb,var(--bg) 93%,var(--ink))}
+  .wide body{max-width:430px;margin-inline:auto;min-height:100vh;border-inline:1px solid var(--line)}
+  .wide .nav{width:428px;margin-inline:auto}
+  .wide .upd-toast,.wide .inst{width:406px;margin-inline:auto}
+  .wide .peek{width:410px;margin-inline:auto}
+}
